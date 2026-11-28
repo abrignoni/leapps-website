@@ -31,7 +31,7 @@ The tools that run outside the LEAPP repositories are public in [leapps-org/leap
 
 *Figure 1. The pipeline. The colours mean the same thing in every diagram, and each diagram's legend lists the ones it uses.*
 
-There is a video series that goes with this post. Episode 0 is one real run, start to finish: I type one request, and an agent works an ALEAPP issue from the first look at the code to a merged PR, through the checks on the way. The other episodes take each step apart.
+There is a video series that goes with this post. [Episode 0](https://youtu.be/5skMwkb4Ce4) is one real run, start to finish: I type one request, and an agent works an ALEAPP issue from the first look at the code to a merged PR, through the checks on the way. The other episodes take each step apart.
 
 <div style="position:relative;aspect-ratio:16/9;margin:1.5rem 0;">
 <iframe src="https://www.youtube-nocookie.com/embed/5skMwkb4Ce4" title="A real run, start to finish | LEAPPs episode 0" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
