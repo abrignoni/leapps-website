@@ -31,6 +31,12 @@ The tools that run outside the LEAPP repositories are public in [leapps-org/leap
 
 *Figure 1. The pipeline. The colours mean the same thing in every diagram, and each diagram's legend lists the ones it uses.*
 
+There is a video series that goes with this post. Episode 0 is one real run, start to finish: I type one request, and an agent works an ALEAPP issue from the first look at the code to a merged PR, through the checks on the way. The other episodes take each step apart.
+
+<div style="position:relative;aspect-ratio:16/9;margin:1.5rem 0;">
+<iframe src="https://www.youtube-nocookie.com/embed/5skMwkb4Ce4" title="A real run, start to finish | LEAPPs episode 0" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+</div>
+
 ## 1. Building the artifact
 
 Artifact work follows a skill: a written procedure, `leapp-new-artifact`, that an agent or a person follows step by step. The canonical copy lives in `leapps-parity` and is synced into all five cores. The field reference for the metadata block is [`admin/docs/artifact_info_block.md`](https://github.com/abrignoni/iLEAPP/blob/main/admin/docs/artifact_info_block.md) in iLEAPP.
