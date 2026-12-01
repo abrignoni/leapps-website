@@ -1,18 +1,18 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "window_days": 45,
   "items": [
     {
-      "name": "developerVerifierInstalls",
-      "query": "developerVerifierInstalls",
-      "tool": "ALEAPP",
-      "date": "2026-11-30"
+      "name": "screenTimeActivitySegments",
+      "query": "screenTimeActivitySegments",
+      "tool": "iLEAPP",
+      "date": "2026-12-01"
     },
     {
-      "name": "findMySearchpartyd",
-      "query": "findMySearchpartyd",
-      "tool": "iLEAPP",
-      "date": "2026-11-26"
+      "name": "soraSearchRecents",
+      "query": "soraSearchRecents",
+      "tool": "ALEAPP",
+      "date": "2026-11-30"
     },
     {
       "name": "exodusWallet",
@@ -33,16 +33,16 @@
       "date": "2026-10-30"
     },
     {
-      "name": "kakaoTalk",
-      "query": "kakaoTalk",
-      "tool": "ALEAPP",
-      "date": "2026-11-29"
+      "name": "googleAuthenticator",
+      "query": "googleAuthenticator",
+      "tool": "iLEAPP",
+      "date": "2026-11-30"
     },
     {
-      "name": "chromeFavicons",
-      "query": "chromeFavicons",
-      "tool": "iLEAPP",
-      "date": "2026-11-26"
+      "name": "samsungFinderSearchHistory",
+      "query": "samsungFinderSearchHistory",
+      "tool": "ALEAPP",
+      "date": "2026-11-30"
     },
     {
       "name": "windowsDefenderHistoryStore",
@@ -57,16 +57,16 @@
       "date": "2026-11-14"
     },
     {
-      "name": "appOpsHistoryXml",
-      "query": "appOpsHistoryXml",
-      "tool": "ALEAPP",
-      "date": "2026-11-28"
+      "name": "findMySearchpartyd",
+      "query": "findMySearchpartyd",
+      "tool": "iLEAPP",
+      "date": "2026-11-26"
     },
     {
-      "name": "googleTasks",
-      "query": "googleTasks",
-      "tool": "iLEAPP",
-      "date": "2026-11-25"
+      "name": "developerVerifierInstalls",
+      "query": "developerVerifierInstalls",
+      "tool": "ALEAPP",
+      "date": "2026-11-30"
     },
     {
       "name": "pidginOtr",
