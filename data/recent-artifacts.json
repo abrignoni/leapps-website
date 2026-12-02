@@ -1,10 +1,64 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "window_days": 45,
   "items": [
     {
-      "name": "screenTimeActivitySegments",
-      "query": "screenTimeActivitySegments",
+      "name": "biomeDKMicroLocationVisit",
+      "query": "biomeDKMicroLocationVisit",
+      "tool": "iLEAPP",
+      "date": "2026-12-01"
+    },
+    {
+      "name": "unitedInternetCloud",
+      "query": "unitedInternetCloud",
+      "tool": "ALEAPP",
+      "date": "2026-12-01"
+    },
+    {
+      "name": "rocketChatServerArchive",
+      "query": "rocketChatServerArchive",
+      "tool": "RLEAPP",
+      "date": "2026-12-01"
+    },
+    {
+      "name": "chromiumExtensionApps",
+      "query": "chromiumExtensionApps",
+      "tool": "DLEAPP",
+      "date": "2026-12-01"
+    },
+    {
+      "name": "bmw nbt navigation",
+      "query": "bmw_nbt_navigation",
+      "tool": "VLEAPP",
+      "date": "2026-10-30"
+    },
+    {
+      "name": "biomeDeviceTLS",
+      "query": "biomeDeviceTLS",
+      "tool": "iLEAPP",
+      "date": "2026-12-01"
+    },
+    {
+      "name": "botim",
+      "query": "botim",
+      "tool": "ALEAPP",
+      "date": "2026-12-01"
+    },
+    {
+      "name": "binanceReturns",
+      "query": "binanceReturns",
+      "tool": "RLEAPP",
+      "date": "2026-11-20"
+    },
+    {
+      "name": "chromiumExtensionData",
+      "query": "chromiumExtensionData",
+      "tool": "DLEAPP",
+      "date": "2026-12-01"
+    },
+    {
+      "name": "siriPreviousConversation",
+      "query": "siriPreviousConversation",
       "tool": "iLEAPP",
       "date": "2026-12-01"
     },
@@ -15,64 +69,10 @@
       "date": "2026-11-30"
     },
     {
-      "name": "exodusWallet",
-      "query": "exodusWallet",
-      "tool": "DLEAPP",
-      "date": "2026-11-22"
-    },
-    {
-      "name": "binanceReturns",
-      "query": "binanceReturns",
-      "tool": "RLEAPP",
-      "date": "2026-11-20"
-    },
-    {
-      "name": "bmw nbt navigation",
-      "query": "bmw_nbt_navigation",
-      "tool": "VLEAPP",
-      "date": "2026-10-30"
-    },
-    {
-      "name": "googleAuthenticator",
-      "query": "googleAuthenticator",
-      "tool": "iLEAPP",
-      "date": "2026-11-30"
-    },
-    {
-      "name": "samsungFinderSearchHistory",
-      "query": "samsungFinderSearchHistory",
-      "tool": "ALEAPP",
-      "date": "2026-11-30"
-    },
-    {
-      "name": "windowsDefenderHistoryStore",
-      "query": "windowsDefenderHistoryStore",
-      "tool": "DLEAPP",
-      "date": "2026-11-22"
-    },
-    {
       "name": "chromeSyncSettings",
       "query": "chromeSyncSettings",
       "tool": "RLEAPP",
       "date": "2026-11-14"
-    },
-    {
-      "name": "findMySearchpartyd",
-      "query": "findMySearchpartyd",
-      "tool": "iLEAPP",
-      "date": "2026-11-26"
-    },
-    {
-      "name": "developerVerifierInstalls",
-      "query": "developerVerifierInstalls",
-      "tool": "ALEAPP",
-      "date": "2026-11-30"
-    },
-    {
-      "name": "pidginOtr",
-      "query": "pidginOtr",
-      "tool": "DLEAPP",
-      "date": "2026-11-22"
     }
   ]
 }
