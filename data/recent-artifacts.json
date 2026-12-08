@@ -1,18 +1,18 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "window_days": 45,
   "items": [
     {
-      "name": "googlePasswordManager",
-      "query": "googlePasswordManager",
+      "name": "copilot",
+      "query": "copilot",
       "tool": "ALEAPP",
-      "date": "2026-12-06"
+      "date": "2026-12-08"
     },
     {
-      "name": "jamiPreferences",
-      "query": "jamiPreferences",
+      "name": "depop",
+      "query": "depop",
       "tool": "iLEAPP",
-      "date": "2026-12-01"
+      "date": "2026-12-07"
     },
     {
       "name": "rocketChatServerArchive",
@@ -33,14 +33,14 @@
       "date": "2026-10-30"
     },
     {
-      "name": "playProtectVerifyApps",
-      "query": "playProtectVerifyApps",
+      "name": "sessionMessages",
+      "query": "sessionMessages",
       "tool": "ALEAPP",
-      "date": "2026-12-06"
+      "date": "2026-12-07"
     },
     {
-      "name": "biomeDKMicroLocationVisit",
-      "query": "biomeDKMicroLocationVisit",
+      "name": "jamiPreferences",
+      "query": "jamiPreferences",
       "tool": "iLEAPP",
       "date": "2026-12-01"
     },
@@ -57,14 +57,14 @@
       "date": "2026-12-01"
     },
     {
-      "name": "bunq",
-      "query": "bunq",
+      "name": "huarenjie",
+      "query": "huarenjie",
       "tool": "ALEAPP",
-      "date": "2026-12-06"
+      "date": "2026-12-07"
     },
     {
-      "name": "biomeDeviceTLS",
-      "query": "biomeDeviceTLS",
+      "name": "biomeDKMicroLocationVisit",
+      "query": "biomeDKMicroLocationVisit",
       "tool": "iLEAPP",
       "date": "2026-12-01"
     },
