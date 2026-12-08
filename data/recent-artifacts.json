@@ -3,27 +3,27 @@
   "window_days": 45,
   "items": [
     {
-      "name": "copilot",
-      "query": "copilot",
+      "name": "globalPreferences",
+      "query": "globalPreferences",
+      "tool": "iLEAPP",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "telephonyTrafficStats",
+      "query": "telephonyTrafficStats",
       "tool": "ALEAPP",
       "date": "2026-12-08"
     },
     {
-      "name": "depop",
-      "query": "depop",
-      "tool": "iLEAPP",
-      "date": "2026-12-07"
+      "name": "ciscoAsaSyslog",
+      "query": "ciscoAsaSyslog",
+      "tool": "DLEAPP",
+      "date": "2026-12-08"
     },
     {
       "name": "rocketChatServerArchive",
       "query": "rocketChatServerArchive",
       "tool": "RLEAPP",
-      "date": "2026-12-01"
-    },
-    {
-      "name": "chromiumExtensionApps",
-      "query": "chromiumExtensionApps",
-      "tool": "DLEAPP",
       "date": "2026-12-01"
     },
     {
@@ -33,15 +33,21 @@
       "date": "2026-10-30"
     },
     {
-      "name": "sessionMessages",
-      "query": "sessionMessages",
-      "tool": "ALEAPP",
+      "name": "depop",
+      "query": "depop",
+      "tool": "iLEAPP",
       "date": "2026-12-07"
     },
     {
-      "name": "jamiPreferences",
-      "query": "jamiPreferences",
-      "tool": "iLEAPP",
+      "name": "uiccLog",
+      "query": "uiccLog",
+      "tool": "ALEAPP",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "chromiumExtensionApps",
+      "query": "chromiumExtensionApps",
+      "tool": "DLEAPP",
       "date": "2026-12-01"
     },
     {
@@ -51,28 +57,22 @@
       "date": "2026-11-20"
     },
     {
-      "name": "chromiumExtensionData",
-      "query": "chromiumExtensionData",
-      "tool": "DLEAPP",
-      "date": "2026-12-01"
-    },
-    {
-      "name": "huarenjie",
-      "query": "huarenjie",
-      "tool": "ALEAPP",
-      "date": "2026-12-07"
-    },
-    {
-      "name": "biomeDKMicroLocationVisit",
-      "query": "biomeDKMicroLocationVisit",
+      "name": "jamiPreferences",
+      "query": "jamiPreferences",
       "tool": "iLEAPP",
       "date": "2026-12-01"
     },
     {
-      "name": "chromeSyncSettings",
-      "query": "chromeSyncSettings",
-      "tool": "RLEAPP",
-      "date": "2026-11-14"
+      "name": "copilot",
+      "query": "copilot",
+      "tool": "ALEAPP",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "chromiumExtensionData",
+      "query": "chromiumExtensionData",
+      "tool": "DLEAPP",
+      "date": "2026-12-01"
     }
   ]
 }
