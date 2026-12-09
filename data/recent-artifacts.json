@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "window_days": 45,
   "items": [
     {
-      "name": "globalPreferences",
-      "query": "globalPreferences",
+      "name": "unitedInternetMail",
+      "query": "unitedInternetMail",
       "tool": "iLEAPP",
       "date": "2026-12-08"
     },
     {
-      "name": "telephonyTrafficStats",
-      "query": "telephonyTrafficStats",
+      "name": "calculatorPlusVault",
+      "query": "calculatorPlusVault",
       "tool": "ALEAPP",
       "date": "2026-12-08"
     },
@@ -33,14 +33,14 @@
       "date": "2026-10-30"
     },
     {
-      "name": "depop",
-      "query": "depop",
+      "name": "globalPreferences",
+      "query": "globalPreferences",
       "tool": "iLEAPP",
-      "date": "2026-12-07"
+      "date": "2026-12-08"
     },
     {
-      "name": "uiccLog",
-      "query": "uiccLog",
+      "name": "telephonyTrafficStats",
+      "query": "telephonyTrafficStats",
       "tool": "ALEAPP",
       "date": "2026-12-08"
     },
@@ -57,14 +57,14 @@
       "date": "2026-11-20"
     },
     {
-      "name": "jamiPreferences",
-      "query": "jamiPreferences",
+      "name": "depop",
+      "query": "depop",
       "tool": "iLEAPP",
-      "date": "2026-12-01"
+      "date": "2026-12-07"
     },
     {
-      "name": "copilot",
-      "query": "copilot",
+      "name": "uiccLog",
+      "query": "uiccLog",
       "tool": "ALEAPP",
       "date": "2026-12-08"
     },
