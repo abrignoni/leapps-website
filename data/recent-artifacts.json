@@ -1,18 +1,18 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "window_days": 45,
   "items": [
     {
-      "name": "unitedInternetMail",
-      "query": "unitedInternetMail",
-      "tool": "iLEAPP",
-      "date": "2026-12-08"
+      "name": "cellBroadcasts",
+      "query": "cellBroadcasts",
+      "tool": "ALEAPP",
+      "date": "2026-12-10"
     },
     {
-      "name": "calculatorPlusVault",
-      "query": "calculatorPlusVault",
-      "tool": "ALEAPP",
-      "date": "2026-12-08"
+      "name": "locationdWalkingBouts",
+      "query": "locationdWalkingBouts",
+      "tool": "iLEAPP",
+      "date": "2026-12-09"
     },
     {
       "name": "ciscoAsaSyslog",
@@ -33,16 +33,16 @@
       "date": "2026-10-30"
     },
     {
-      "name": "globalPreferences",
-      "query": "globalPreferences",
-      "tool": "iLEAPP",
-      "date": "2026-12-08"
+      "name": "hiya",
+      "query": "hiya",
+      "tool": "ALEAPP",
+      "date": "2026-12-09"
     },
     {
-      "name": "telephonyTrafficStats",
-      "query": "telephonyTrafficStats",
-      "tool": "ALEAPP",
-      "date": "2026-12-08"
+      "name": "routinedSafetyCacheLocations",
+      "query": "routinedSafetyCacheLocations",
+      "tool": "iLEAPP",
+      "date": "2026-12-09"
     },
     {
       "name": "chromiumExtensionApps",
@@ -57,16 +57,16 @@
       "date": "2026-11-20"
     },
     {
-      "name": "depop",
-      "query": "depop",
-      "tool": "iLEAPP",
-      "date": "2026-12-07"
-    },
-    {
-      "name": "uiccLog",
-      "query": "uiccLog",
+      "name": "calculatorPlusVault",
+      "query": "calculatorPlusVault",
       "tool": "ALEAPP",
       "date": "2026-12-08"
+    },
+    {
+      "name": "botimPoseidon",
+      "query": "botimPoseidon",
+      "tool": "iLEAPP",
+      "date": "2026-12-09"
     },
     {
       "name": "chromiumExtensionData",
