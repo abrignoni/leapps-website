@@ -2628,6 +2628,28 @@
         "regfprobe": 146,
         "pstprobe": 219
       }
+    },
+    {
+      "date": "2026-12-11",
+      "totals": {
+        "ileapp": 110545,
+        "aleapp": 87773,
+        "rleapp": 8173,
+        "vleapp": 4526,
+        "lava": 7086,
+        "dleapp": 3558,
+        "gleapp": 2287,
+        "batchleapp": 1230
+      },
+      "probes": {
+        "qnxprobe": 1265,
+        "ewfprobe": 630,
+        "exoprobe": 219,
+        "chromiumcacheprobe": 88,
+        "mediacarve": 133,
+        "regfprobe": 146,
+        "pstprobe": 223
+      }
     }
   ]
 }
