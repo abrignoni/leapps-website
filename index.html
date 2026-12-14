@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261125" />
+  <link rel="stylesheet" href="/css/global.css?v=20261214" />
   <style>
 img { max-width: 100%; display: block; }
 .lp-hero {
@@ -765,6 +765,13 @@ img { max-width: 100%; display: block; }
 .lp-video-dialog video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
 .lp-dl-compact { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .lp-dl-compact .lp-dl-os { margin-top: 0; }
+.lp-dl-launcher { grid-template-columns: auto minmax(0, 1fr) auto; margin-bottom: 1.25rem; border-left: 2px solid var(--color-launcher); }
+.lp-dl-launcher > img { width: 88px; height: 88px; }
+.lp-dl-launcher h3 { color: var(--color-launcher-text); line-height: 1.15; margin-bottom: .6rem; }
+.lp-dl-launcher p { max-width: 560px; }
+.lp-dl-launcher p + p { margin-top: .6rem; font-size: .8rem; }
+.lp-dl-launcher .lp-dl-btn { border-color: rgba(var(--color-launcher-rgb),.4); color: var(--color-launcher-text) !important; }
+.lp-dl-launcher .lp-dl-btn:hover { border-color: var(--color-launcher) !important; color: var(--color-launcher-text) !important; }
 .lp-faq-item[hidden="until-found"] { position: absolute; width: 1px; height: 1px; overflow: hidden; }
 .lp-faq-more { display: inline-flex; align-items: center; gap: .5rem; min-height: 36px; margin-top: 1rem; padding: .4rem .9rem; background: none; border: 1px solid var(--border); color: var(--text); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; cursor: pointer; }
 .lp-faq-more[hidden] { display: none; }
@@ -783,7 +790,7 @@ img { max-width: 100%; display: block; }
   .lp-tool-desc { line-height: 1.5; margin-bottom: .65rem; }
   .lp-features { padding: 2rem 1rem; }
   .lp-features-inner { gap: 1.25rem; }
-  .lp-dl-compact { grid-template-columns: minmax(0, 1fr); }
+  .lp-dl-compact, .lp-dl-launcher { grid-template-columns: minmax(0, 1fr); }
   .lp-mentions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-mention-card { padding: .85rem; }
   .lp-mention-ext { display: none; }
@@ -864,6 +871,7 @@ img { max-width: 100%; display: block; }
         <div class="lp-nav-dropdown-menu">
           <a href="#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
           <a href="#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
+          <a href="https://leapps.org/releases#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
           <a href="https://leapps.org/releases"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
           <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
           <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
@@ -913,6 +921,7 @@ img { max-width: 100%; display: block; }
       <summary>Tools</summary>
       <a href="#tools" onclick="closeMobileMenu()">All Tools</a>
       <a href="#lava" onclick="closeMobileMenu()">LAVA</a>
+      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
       <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
       <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
       <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
@@ -1129,6 +1138,18 @@ img { max-width: 100%; display: block; }
   <section class="lp-section" id="download">
     <span class="lp-section-label">Releases</span>
     <h2 class="lp-section-title">Download the Tools</h2>
+    <div class="lp-dl-card lp-dl-compact lp-dl-launcher">
+      <img src="/logos/LEAPP-Launcher_icon.png" alt="LEAPP Launcher logo" width="256" height="256">
+      <div>
+        <h3>Want all the LEAPPs? Start with the launcher.</h3>
+        <p>The LEAPP Launcher opens, gets and updates iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP and GLEAPP from one window.</p>
+        <p>Windows and macOS. It does not get LAVA or Batch LEAPP, and you do not need it to use a LEAPP. Every tool has its own download too.</p>
+      </div>
+      <div class="lp-dl-os">
+        <a href="https://leapps.org/releases#section-launcher" class="lp-dl-btn"><i class="ti ti-download"></i>Download</a>
+        <a href="/videos/launcher-intro.mp4?v=20261214" class="lp-dl-btn lp-video-open" data-video="launcher" data-v="20261214" data-title="The LEAPP Launcher in under a minute"><i class="ti ti-player-play"></i>Watch</a>
+      </div>
+    </div>
     <div class="lp-dl-card lp-dl-compact">
       <p>Get the latest stable version of every tool from the Releases page.</p>
       <div class="lp-dl-os">
@@ -1798,10 +1819,10 @@ img { max-width: 100%; display: block; }
     document.querySelectorAll('.lp-video-open').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        var k = a.getAttribute('data-video');
+        var k = a.getAttribute('data-video'), ver = a.getAttribute('data-v') || '20261015';
         title.textContent = a.getAttribute('data-title') || '';
-        v.poster = '/videos/' + k + '-intro.jpg?v=20261015';
-        v.src = '/videos/' + k + '-intro.mp4?v=20261015';
+        v.poster = '/videos/' + k + '-intro.jpg?v=' + ver;
+        v.src = '/videos/' + k + '-intro.mp4?v=' + ver;
         dlg.showModal();
         var p = v.play(); if (p && p.catch) p.catch(function () {});
       });

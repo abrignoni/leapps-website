@@ -68,13 +68,14 @@ TRAFFIC_KINDS = ("views", "clones", "referrers", "paths")
 # --------------------------------------------------------------------------------------------
 
 def load_repo_lists(workflow_path: Path = SNAPSHOT_WORKFLOW) -> dict[str, dict[str, str]]:
-    """Read the REPOS and PROBES dicts out of the download snapshot workflow.
+    """Read the REPOS, PROBES and LAUNCHER dicts out of the download snapshot workflow.
 
-    Returns {"tool": {key: "owner/repo"}, "probe": {key: "owner/repo"}}.
+    Returns {"tool": {key: "owner/repo"}, "probe": {key: "owner/repo"},
+    "launcher": {key: "owner/repo"}}.
     """
     text = workflow_path.read_text(encoding="utf-8")
     lists = {}
-    for name, group in (("REPOS", "tool"), ("PROBES", "probe")):
+    for name, group in (("REPOS", "tool"), ("PROBES", "probe"), ("LAUNCHER", "launcher")):
         match = re.search(rf"^\s*{name}\s*=\s*(\{{.*?\}})", text, re.S | re.M)
         if not match:
             raise ValueError(f"{name} not found in {workflow_path}")

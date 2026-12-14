@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261125" />
+  <link rel="stylesheet" href="/css/global.css?v=20261214" />
   <style>
 .lp-header { padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
 .lp-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(245,192,32,.06) 0%, transparent 70%); pointer-events: none; }
@@ -58,6 +58,12 @@
 .lp-section { margin-bottom: 3rem; }
 /* Probes: counted on their own, in the probes' family color, never in the totals above. */
 .lp-probes { --gold: var(--color-probes); --gold-text: var(--color-probes-text); padding-top: 2.5rem; border-top: 1px solid var(--border); }
+/* LEAPP Launcher: its own section and scale, like the probes. */
+.lp-launcher { --gold: var(--color-launcher); --gold-text: var(--color-launcher-text); padding-top: 2.5rem; border-top: 1px solid var(--border); }
+.lp-launcher .lp-metric-grid, .lp-launcher .lp-table { margin-bottom: 1.5rem; }
+.lp-launcher .lp-chart-card { border: 1px solid var(--border); }
+.lp-launcher .lp-footnote { margin: 1rem 0 0; }
+.lp-launcher .lp-probes-note a { color: var(--color-launcher-text); }
 .lp-probes-note { font-size: .85rem; color: var(--muted); line-height: 1.6; max-width: 640px; margin-bottom: 1.5rem; }
 .lp-probes-note a { color: var(--color-probes-text); text-decoration: none; }
 .lp-probes .lp-metric-grid { margin-bottom: 1.5rem; }
@@ -186,6 +192,7 @@
         <div class="lp-nav-dropdown-menu">
           <a href="https://leapps.org#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
           <a href="https://leapps.org#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
+          <a href="https://leapps.org/releases#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
           <a href="https://leapps.org/releases"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
           <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
           <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
@@ -235,6 +242,7 @@
       <summary>Tools</summary>
       <a href="https://leapps.org#tools" onclick="closeMobileMenu()">All Tools</a>
       <a href="https://leapps.org#lava" onclick="closeMobileMenu()">LAVA</a>
+      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
       <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
       <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
       <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
@@ -323,7 +331,7 @@
         <div class="lp-metric-sub">GitHub repos, last 14 days</div>
       </div>
     </div>
-    <p class="lp-footnote">Download totals include checksum file downloads (under 1% for iLEAPP and ALEAPP). Unique visitors and cloners are GitHub&rsquo;s 14-day figures added across the tool repositories, so a person who visits two repositories counts twice.</p>
+    <p class="lp-footnote">Download totals include checksum file downloads (under 1% for iLEAPP and ALEAPP). They also include downloads and updates made through the <a href="#launcher">LEAPP Launcher</a>, which GitHub&rsquo;s counts do not separate. Unique visitors and cloners are GitHub&rsquo;s 14-day figures added across the tool repositories, so a person who visits two repositories counts twice.</p>
 
     <!-- CHARTS -->
     <div class="lp-section">
@@ -452,6 +460,55 @@
       <div id="guides-content">
         <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);">Loading…</p>
       </div>
+    </div>
+
+    <!-- LAUNCHER: its own section, own scale, not in any total above -->
+    <div class="lp-section lp-launcher" id="launcher">
+      <span class="lp-section-label">Opens the LEAPPs</span>
+      <h2 class="lp-section-title">LEAPP Launcher</h2>
+      <p class="lp-probes-note">Downloads of the launcher itself. They are counted here on their own and are not part of any total or chart above. The LEAPPs it downloads and updates are counted with each LEAPP, and GitHub&rsquo;s counts do not say which of those came through the launcher. <a href="/releases#section-launcher">Get the launcher</a></p>
+      <div class="lp-metric-grid">
+        <div class="lp-metric-card">
+          <i class="ti ti-download lp-metric-icon" aria-hidden="true"></i>
+          <div class="lp-metric-label">Launcher downloads</div>
+          <div class="lp-metric-value loading" id="lm-downloads">&mdash;</div>
+          <div class="lp-metric-sub">program files, all releases</div>
+        </div>
+        <div class="lp-metric-card">
+          <i class="ti ti-brand-windows lp-metric-icon" aria-hidden="true"></i>
+          <div class="lp-metric-label">Windows</div>
+          <div class="lp-metric-value loading" id="lm-windows">&mdash;</div>
+          <div class="lp-metric-sub" id="lm-windows-sub">x64 and ARM</div>
+        </div>
+        <div class="lp-metric-card">
+          <i class="ti ti-brand-apple lp-metric-icon" aria-hidden="true"></i>
+          <div class="lp-metric-label">macOS</div>
+          <div class="lp-metric-value loading" id="lm-macos">&mdash;</div>
+          <div class="lp-metric-sub" id="lm-macos-sub">Apple silicon and Intel</div>
+        </div>
+        <div class="lp-metric-card">
+          <i class="ti ti-package lp-metric-icon" aria-hidden="true"></i>
+          <div class="lp-metric-label">Latest release</div>
+          <div class="lp-metric-value loading" id="lm-latest">&mdash;</div>
+          <div class="lp-metric-sub" id="lm-released">&nbsp;</div>
+        </div>
+      </div>
+      <table class="lp-table">
+        <thead>
+          <tr><th>Computer</th><th>Downloads</th><th>Latest release only</th></tr>
+        </thead>
+        <tbody id="launcher-tbody">
+          <tr class="lp-loading-row"><td colspan="3">Loading&hellip;</td></tr>
+        </tbody>
+      </table>
+      <div class="lp-probes-history">
+        <h3>Download history</h3>
+        <div class="lp-chart-card" id="launcher-history-card" style="display:none">
+          <div style="position:relative;height:180px"><canvas id="launcherChart" role="img" aria-label="Total LEAPP Launcher downloads over time"></canvas></div>
+        </div>
+        <div id="launcher-history-note" class="lp-dl-pending">Loading&hellip;</div>
+      </div>
+      <p class="lp-footnote">Counts only the Windows and Mac program files. Downloads of SHA256SUMS.txt are left out.</p>
     </div>
 
     <!-- PROBES: their own section, own scale, not in any total above -->
@@ -1414,6 +1471,91 @@
         });
       }
     }
+
+    // LEAPP Launcher: its own figures. Nothing here feeds the LEAPP totals or the probes.
+    const LAUNCHER_REPO = 'abrignoni/leapp-launcher';
+    const LAUNCHER_FILES = [
+      { os: 'windows', label: 'Windows, 64-bit Intel or AMD', match: n => /windows/.test(n) && !/arm64/.test(n) },
+      { os: 'windows', label: 'Windows on ARM', match: n => /windows/.test(n) && /arm64/.test(n) },
+      { os: 'macos', label: 'Mac, Apple silicon', match: n => /macos/.test(n) && /arm64/.test(n) },
+      { os: 'macos', label: 'Mac, Intel', match: n => /macos/.test(n) && !/arm64/.test(n) },
+    ];
+    let launcherChart = null, launcherPoints = [];
+
+    function launcherColor() {
+      return getComputedStyle(document.documentElement).getPropertyValue('--color-launcher').trim() || '#2FD6BE';
+    }
+
+    async function fetchLauncherStats() {
+      const tbody = document.getElementById('launcher-tbody');
+      try {
+        const res = await fetch(`https://leapps-api.4n6-198.workers.dev/repos/${LAUNCHER_REPO}/releases?per_page=100`);
+        if (!res.ok) throw new Error('HTTP');
+        const releases = (await res.json()).filter(r => !r.draft);
+        const latest = releases.find(r => !r.prerelease) || releases[0] || null;
+        const count = (list, f) => list.reduce((sum, r) => sum + (r.assets || [])
+          .filter(a => f.match(a.name.toLowerCase())).reduce((s, a) => s + (a.download_count || 0), 0), 0);
+        const rows = LAUNCHER_FILES.map(f => ({ ...f, total: count(releases, f), latest: latest ? count([latest], f) : 0 }));
+        const sum = os => rows.filter(r => !os || r.os === os).reduce((s, r) => s + r.total, 0);
+        const set = (id, v) => { const el = document.getElementById(id); el.textContent = v; el.classList.remove('loading'); };
+        const total = sum();
+        set('lm-downloads', fmt(total));
+        set('lm-windows', fmt(sum('windows')));
+        set('lm-macos', fmt(sum('macos')));
+        if (total) {
+          ['windows', 'macos'].forEach(os => {
+            const el = document.getElementById(`lm-${os}-sub`);
+            el.textContent = `${Math.round(sum(os) / total * 100)}% of downloads`;
+          });
+        }
+        set('lm-latest', latest ? latest.tag_name : '\u2014');
+        if (latest) document.getElementById('lm-released').textContent = new Date(latest.published_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+        const max = Math.max(...rows.map(r => r.total), 1);
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><div class="lp-tool-platform">${r.label}</div></td>
+            <td class="lp-td-with-bar">${fmt(r.total)}
+              <div class="lp-bar-wrap"><div class="lp-bar-fill" style="width:${Math.round(r.total / max * 100)}%;background:var(--color-launcher)"></div></div>
+            </td>
+            <td>${fmt(r.latest)}</td>
+          </tr>`).join('');
+      } catch (e) {
+        tbody.innerHTML = `<tr class="lp-loading-row"><td colspan="3">Could not load the launcher figures. <a href="https://github.com/${LAUNCHER_REPO}/releases" style="color: var(--color-launcher-text)">See the releases on GitHub</a></td></tr>`;
+      }
+    }
+
+    function renderLauncherChart() {
+      if (launcherPoints.length < 2) return;
+      const color = launcherColor();
+      launcherChart = lineChart('launcherChart', launcherChart, launcherPoints.map(p => fmtDate(p.date)),
+        [{ label: 'Downloads', data: launcherPoints.map(p => p.total), borderColor: color, backgroundColor: color }]);
+    }
+
+    // The daily snapshot records the launcher under its own "launcher" key, beside "totals" and "probes".
+    async function fetchLauncherHistory() {
+      const note = document.getElementById('launcher-history-note');
+      try {
+        launcherPoints = ((await getJson('downloads.json')).snapshots || [])
+          .filter(s => s.launcher && Number.isFinite(s.launcher.launcher))
+          .map(s => ({ date: s.date, total: s.launcher.launcher }));
+        if (launcherPoints.length < 2) {
+          note.textContent = launcherPoints.length
+            ? `Recorded with each daily snapshot, starting ${launcherPoints[0].date}. The chart appears after the next one.`
+            : 'Recorded with each daily snapshot. The chart appears once there are two.';
+          return;
+        }
+        document.getElementById('launcher-history-card').style.display = '';
+        note.className = 'lp-fresh';
+        note.textContent = `Total downloads at each daily snapshot, from ${launcherPoints[0].date} to ${launcherPoints[launcherPoints.length - 1].date}.`;
+        renderLauncherChart();
+      } catch (e) {
+        note.textContent = 'Could not load the launcher download history.';
+      }
+    }
+
+    fetchLauncherStats();
+    fetchLauncherHistory();
+    new MutationObserver(renderLauncherChart).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     loadGitHubStats();
     new MutationObserver(() => {
