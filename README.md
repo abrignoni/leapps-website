@@ -288,8 +288,8 @@ by [`scripts/collect_github_stats.py`](scripts/collect_github_stats.py), run by
 `data/downloads.json` and the Download Snapshot workflow are separate and unchanged; the two
 workflows share a concurrency group so they never push to `main` at the same time.
 
-**What it collects**, for the 8 tools and 5 probes listed in `download-snapshot.yml` (the
-collector reads its `REPOS` and `PROBES`, so that file stays the one list):
+**What it collects**, for the 8 tools, 7 probes and the LEAPP Launcher listed in
+`download-snapshot.yml` (the collector reads its `REPOS`, `PROBES` and `LAUNCHER`, so that file stays the one list):
 
 | Data | Source | Kept as |
 |---|---|---|

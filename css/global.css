@@ -26,6 +26,8 @@
   /* LAVA blue is too dark for text on the dark theme. */
   --color-lava-text: #5AB0E6;
   --color-kdl-text: #EC6A66;
+  --color-launcher: #2FD6BE; --color-launcher-rgb: 47,214,190;
+  --color-launcher-text: var(--color-launcher);
   /* The probes share one family color: a steel blue-grey that sits clear of every tool hue. */
   --color-probes: #8FA9BF; --color-probes-rgb: 143,169,191;
   --rank-1: #6CB4E4;
@@ -318,6 +320,7 @@ a { color: inherit; }
 [data-theme="light"] {
   --color-lava-text: #0D5F90;
   --color-kdl-text: #A82C28;
+  --color-launcher-text: #11655B;
   --gold-text: #6E560E;
   --color-ileapp-text: #B70005;
   --color-aleapp-text: #2A660D;
@@ -339,6 +342,7 @@ a { color: inherit; }
   --color-vleapp: #69717E; --color-vleapp-rgb: 105,113,126;
   --color-dleapp: #933EDC; --color-dleapp-rgb: 147,62,220;
   --color-gleapp: #A4530F; --color-gleapp-rgb: 164,83,15;
+  --color-launcher: #1B8F80; --color-launcher-rgb: 27,143,128;
   --color-probes: #46627A; --color-probes-rgb: 70,98,122;
 }
 [data-theme="light"] body, [data-theme="light"] #lp-root, [data-theme="light"] section,
@@ -394,6 +398,7 @@ main:focus { outline: none; }
 [data-theme="light"] [data-tool="dleapp"] { --accent-ink: var(--color-dleapp-text); }
 [data-theme="light"] [data-tool="gleapp"] { --accent-ink: var(--color-gleapp-text); }
 [data-theme="light"] [data-tool="batch"] { --accent-ink: #11655B; }
+[data-theme="light"] [data-tool="launcher"] { --accent-ink: var(--color-launcher-text); }
 [data-theme="light"] [data-tool="kdl"] { --accent-ink: var(--color-kdl-text); }
 [data-theme="light"] [data-tool="appwalk"] { --accent-ink: #13645C; }
 

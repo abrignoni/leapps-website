@@ -53,6 +53,7 @@ TOOLS = (
     ("DLEAPP", "abrignoni/DLEAPP", "releases#section-dleapp"),
     ("GLEAPP", "abrignoni/GLEAPP", "releases#section-gleapp"),
     ("LAVA", "leapps-org/LAVA-releases", "releases#section-lava"),
+    ("LEAPP Launcher", "abrignoni/leapp-launcher", "releases#section-launcher"),
     ("Batch LEAPP", "abrignoni/batch-leapp", "releases#section-batch-leapp"),
     ("GLEAPP Map Downloader", "abrignoni/GLEAPP-MapDownloader", "releases#section-gleapp-map-downloader"),
     ("qnxprobe", "abrignoni/qnxprobe", "probes#section-qnxprobe"),

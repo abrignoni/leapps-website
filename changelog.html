@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261125" />
+  <link rel="stylesheet" href="/css/global.css?v=20261214" />
   <style>
 .lp-header { padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
 .lp-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(245,192,32,.06) 0%, transparent 70%); pointer-events: none; }
@@ -55,6 +55,7 @@
 .lp-filter-btn[data-tool="rleapp"].active { border-color: var(--color-rleapp); color: var(--color-rleapp-text); background: rgba(var(--color-rleapp-rgb),.08); }
 .lp-filter-btn[data-tool="vleapp"].active { border-color: var(--color-vleapp); color: var(--color-vleapp-text); background: rgba(var(--color-vleapp-rgb),.08); }
 .lp-filter-btn[data-tool="lava"].active { border-color: var(--color-lava); color: var(--color-lava-text); background: rgba(var(--color-lava-rgb),.08); }
+.lp-filter-btn[data-tool="launcher"].active { border-color: var(--color-launcher); color: var(--color-launcher-text); background: rgba(var(--color-launcher-rgb),.08); }
 .lp-filter-btn[data-tool="batch"].active { border-color: #1FB8A6; color: #1FB8A6; background: rgba(31,184,166,.08); }
 .lp-filter-btn[data-tool="dleapp"].active { border-color: var(--color-dleapp); color: var(--color-dleapp-text); background: rgba(var(--color-dleapp-rgb),.08); }
 .lp-filter-btn[data-tool="gleapp"].active { border-color: var(--color-gleapp); color: var(--color-gleapp-text); background: rgba(var(--color-gleapp-rgb),.08); }
@@ -81,6 +82,7 @@
 .lp-cl-tool.rleapp { border-color: rgba(var(--color-rleapp-rgb),.3); color: var(--color-rleapp-text); }
 .lp-cl-tool.vleapp { border-color: rgba(var(--color-vleapp-rgb),.3); color: var(--color-vleapp-text); }
 .lp-cl-tool.lava { border-color: rgba(var(--color-lava-rgb),.3); color: var(--color-lava-text); }
+.lp-cl-tool.launcher { border-color: rgba(var(--color-launcher-rgb),.3); color: var(--color-launcher-text); }
 .lp-cl-tool.batch { border-color: rgba(31,184,166,.3); color: #1FB8A6; }
 .lp-cl-tool.dleapp { border-color: rgba(var(--color-dleapp-rgb),.3); color: var(--color-dleapp-text); }
 .lp-cl-tool.gleapp { border-color: rgba(var(--color-gleapp-rgb),.3); color: var(--color-gleapp-text); }
@@ -135,6 +137,7 @@
 .lp-latest-chip-tool.rleapp { color: var(--color-rleapp-text); }
 .lp-latest-chip-tool.vleapp { color: var(--color-vleapp-text); }
 .lp-latest-chip-tool.lava { color: var(--color-lava-text); }
+.lp-latest-chip-tool.launcher { color: var(--color-launcher-text); }
 .lp-latest-chip-tool.batch { color: #1FB8A6; }
 .lp-latest-chip-tool.dleapp { color: var(--color-dleapp-text); }
 .lp-latest-chip-tool.gleapp { color: var(--color-gleapp-text); }
@@ -176,6 +179,7 @@
         <div class="lp-nav-dropdown-menu">
           <a href="https://leapps.org#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
           <a href="https://leapps.org#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
+          <a href="https://leapps.org/releases#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
           <a href="https://leapps.org/releases"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
           <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
           <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
@@ -225,6 +229,7 @@
       <summary>Tools</summary>
       <a href="https://leapps.org#tools" onclick="closeMobileMenu()">All Tools</a>
       <a href="https://leapps.org#lava" onclick="closeMobileMenu()">LAVA</a>
+      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
       <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
       <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
       <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
@@ -299,6 +304,7 @@
       <button class="lp-filter-btn" data-tool="vleapp" data-group="suite" onclick="filterTool('vleapp', this)">VLEAPP</button>
       <button class="lp-filter-btn" data-tool="dleapp" data-group="suite" onclick="filterTool('dleapp', this)">DLEAPP</button>
       <button class="lp-filter-btn" data-tool="gleapp" data-group="suite" onclick="filterTool('gleapp', this)">GLEAPP</button>
+      <button class="lp-filter-btn" data-tool="launcher" data-group="companion" onclick="filterTool('launcher', this)">LEAPP Launcher</button>
       <button class="lp-filter-btn" data-tool="batch" data-group="companion" onclick="filterTool('batch', this)">Batch LEAPP</button>
       <button class="lp-filter-btn" data-tool="mapdl" data-group="companion" onclick="filterTool('mapdl', this)">GLEAPP Map Downloader</button>
       <button class="lp-filter-btn" data-tool="qnxprobe" data-group="probe" onclick="filterTool('qnxprobe', this)">qnxprobe</button>
@@ -380,6 +386,7 @@
       { id: 'vleapp', name: 'VLEAPP', repo: 'abrignoni/VLEAPP', group: 'suite' },
       { id: 'dleapp', name: 'DLEAPP', repo: 'abrignoni/DLEAPP', group: 'suite' },
       { id: 'gleapp', name: 'GLEAPP', repo: 'abrignoni/GLEAPP', group: 'suite' },
+      { id: 'launcher', name: 'LEAPP Launcher', repo: 'abrignoni/leapp-launcher', group: 'companion' },
       { id: 'batch', name: 'Batch LEAPP', repo: 'abrignoni/batch-leapp', group: 'companion' },
       { id: 'mapdl', name: 'GLEAPP Map Downloader', repo: 'abrignoni/GLEAPP-MapDownloader', group: 'companion' },
       { id: 'qnxprobe', name: 'qnxprobe', repo: 'abrignoni/qnxprobe', group: 'probe' },

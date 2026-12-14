@@ -32,7 +32,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'EOF'
-          import json, os, urllib.request, urllib.error
+          import json, os, re, urllib.request, urllib.error
           from datetime import datetime, timezone
 
           REPOS = {
@@ -58,10 +58,17 @@ jobs:
             'pstprobe': 'abrignoni/pstprobe',
           }
 
+          # The LEAPP Launcher has its own key too. It downloads the LEAPPs, so adding its own
+          # downloads to the LEAPP totals would mix the two. Only its program files are counted.
+          LAUNCHER = {
+            'launcher': 'abrignoni/leapp-launcher',
+          }
+          CHECKSUM_NAME = re.compile(r'sha\d*sums?\b|\.sha\d+$|checksums?', re.I)
+
           token = os.environ['GH_TOKEN']
           headers = {'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json'}
 
-          def fetch_downloads(repo):
+          def fetch_downloads(repo, program_files_only=False):
             total = 0
             page = 1
             while True:
@@ -73,12 +80,15 @@ jobs:
                 break
               for release in releases:
                 for asset in release.get('assets', []):
+                  if program_files_only and CHECKSUM_NAME.search(asset.get('name', '')):
+                    continue
                   total += asset.get('download_count', 0)
               page += 1
             return total
 
           totals = {key: fetch_downloads(repo) for key, repo in REPOS.items()}
           probes = {key: fetch_downloads(repo) for key, repo in PROBES.items()}
+          launcher = {key: fetch_downloads(repo, program_files_only=True) for key, repo in LAUNCHER.items()}
 
           snapshot_file = 'data/downloads.json'
           try:
@@ -92,14 +102,14 @@ jobs:
 
           # Replace today's entry if it already exists
           snapshots = [s for s in snapshots if s['date'] != today]
-          snapshots.append({'date': today, 'totals': totals, 'probes': probes})
+          snapshots.append({'date': today, 'totals': totals, 'probes': probes, 'launcher': launcher})
 
           data['snapshots'] = snapshots
 
           with open(snapshot_file, 'w') as f:
             json.dump(data, f, indent=2)
 
-          print(f"Snapshot saved for {today}: {totals} probes: {probes}")
+          print(f"Snapshot saved for {today}: {totals} probes: {probes} launcher: {launcher}")
           EOF
 
       - name: Regenerate recently-added artifacts

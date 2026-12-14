@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261125" />
+  <link rel="stylesheet" href="/css/global.css?v=20261214" />
   <style>
 .lp-page-header {
       padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border);
@@ -68,6 +68,13 @@
 [data-tool="dleapp"] { --accent: var(--color-dleapp); --accent-rgb: var(--color-dleapp-rgb); }
 [data-tool="gleapp"] { --accent: var(--color-gleapp); --accent-rgb: var(--color-gleapp-rgb); }
 [data-tool="batch"] { --accent: #1FB8A6; --accent-rgb: 31,184,166; }
+[data-tool="launcher"] { --accent: var(--color-launcher); --accent-rgb: var(--color-launcher-rgb); }
+[data-tool="launcher"] .lp-about-box li { font-size: .85rem; line-height: 1.6; color: var(--muted); }
+[data-tool="launcher"] .lp-about-box li a { font-size: inherit; text-decoration: underline; }
+[data-tool="launcher"] .lp-about-box p + p { margin-top: .75rem; }
+.lp-video { margin: 1.5rem 0 0; }
+.lp-video video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--border); border-radius: 8px; }
+.lp-video figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
 /* LAVA's blue is too dark to read as small text on the dark ground, so its text uses a lighter tint there. */
 [data-tool="lava"] { --accent-ink: color-mix(in srgb, var(--color-lava) 55%, #fff); }
 [data-theme="light"] [data-tool="lava"] { --accent-ink: var(--color-lava-text); }
@@ -360,6 +367,19 @@
       },
       {
         "@type": "SoftwareApplication",
+        "name": "LEAPP Launcher",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows, macOS",
+        "description": "One window that opens, gets and updates iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP and GLEAPP.",
+        "url": "https://leapps.org/releases#section-launcher",
+        "downloadUrl": "https://github.com/abrignoni/leapp-launcher/releases",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@type": "Person", "name": "Alexis Brignoni", "url": "https://github.com/abrignoni" }
+      },
+      {
+        "@type": "SoftwareApplication",
         "name": "iLEAPP",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows, macOS, Linux",
@@ -494,6 +514,7 @@
         <div class="lp-nav-dropdown-menu">
           <a href="https://leapps.org#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
           <a href="https://leapps.org#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
+          <a href="#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
           <a href="https://leapps.org/releases" class="active"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
           <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
           <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
@@ -525,7 +546,7 @@
       <input class="lp-search-input" id="lp-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
       <div class="lp-search-results" id="lp-search-results"></div>
     </div>
-    <a href="#section-lava" class="lp-nav-cta">Download</a>
+    <a href="#section-launcher" class="lp-nav-cta">Download</a>
     <button class="lp-theme-toggle" id="lp-theme-toggle" aria-label="Toggle theme"><i class="ti ti-sun" id="lp-theme-icon" aria-hidden="true"></i></button>
     <button class="lp-hamburger" id="lp-hamburger" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -540,6 +561,7 @@
 
     <details class="lp-mm-group">
       <summary>On this page</summary>
+      <a href="#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
       <a href="#section-lava" onclick="closeMobileMenu()">LAVA Releases</a>
       <a href="#section-aleapp" onclick="closeMobileMenu()">ALEAPP</a>
       <a href="#section-ileapp" onclick="closeMobileMenu()">iLEAPP</a>
@@ -554,6 +576,7 @@
       <summary>Tools</summary>
       <a href="https://leapps.org#tools" onclick="closeMobileMenu()">All Tools</a>
       <a href="https://leapps.org#lava" onclick="closeMobileMenu()">LAVA</a>
+      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
       <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
       <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
       <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
@@ -584,8 +607,9 @@
     <div class="lp-page-header-inner">
       <span class="lp-eyebrow">Latest Builds</span>
       <h1>Tool <span>Releases</span></h1>
-      <p>Download the latest versions of the LEAPPs forensic tools. All tools are free. The LEAPPs and Batch LEAPP are open source under MIT. LAVA is freeware under its own license.</p>
+      <p>Download the latest versions of the LEAPPs forensic tools. All tools are free. The LEAPPs, the LEAPP Launcher and Batch LEAPP are open source under MIT. LAVA is freeware under its own license.</p>
       <div class="lp-tool-nav">
+        <a href="#section-launcher" class="lp-tool-pill" data-tool="launcher">LEAPP Launcher</a>
         <a href="#section-lava" class="lp-tool-pill" data-tool="lava">LAVA</a>
         <a href="#section-aleapp" class="lp-tool-pill" data-tool="aleapp">ALEAPP</a>
         <a href="#section-ileapp" class="lp-tool-pill" data-tool="ileapp">iLEAPP</a>
@@ -603,7 +627,11 @@
 
     <!-- SIDEBAR -->
     <aside class="lp-sidebar">
-      <div class="lp-sidebar-title">Suite</div>
+      <div class="lp-sidebar-title">Start here</div>
+      <ul class="lp-sidebar-links">
+        <li><a href="#section-launcher" data-tool="launcher"><i class="ti ti-rocket"></i>LEAPP Launcher</a></li>
+      </ul>
+      <div class="lp-sidebar-title" style="margin-top:1.5rem">Suite</div>
       <ul class="lp-sidebar-links">
         <li><a href="#section-lava" data-tool="lava"><i class="ti ti-eye"></i>LAVA</a></li>
         <li><a href="#section-aleapp" data-tool="aleapp"><i class="ti ti-brand-android"></i>ALEAPP</a></li>
@@ -625,6 +653,52 @@
 
     <!-- CONTENT -->
     <div class="lp-main-content">
+
+      <!-- LEAPP LAUNCHER -->
+      <section class="lp-tool-section" id="section-launcher" data-tool="launcher">
+        <div class="lp-tool-header">
+          <div class="lp-tool-header-left">
+            <div class="lp-tool-platform">Start here &middot; Windows &middot; macOS</div>
+            <h2><img src="/logos/LEAPP-Launcher_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">LEAPP Launcher</h2>
+            <div class="lp-tool-fullname">One window that opens the LEAPPs</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-launcher"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-launcher"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/leapp-launcher" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+        </div>
+        <div class="lp-about-box">
+          <div>
+            <h3>What is the LEAPP Launcher?</h3>
+            <p>It opens, gets and updates iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP and GLEAPP from one window. Each one is still its own program with its own releases. Get and Update download from that tool&rsquo;s GitHub page and check the file against the SHA-256 GitHub publishes for it.</p>
+            <p>It can also list recent LEAPP reports and open them in LAVA. That is off until you turn it on, and turning it on makes the LEAPPs remember recent file and folder paths on that computer.</p>
+          </div>
+          <div>
+            <h3>Good to know</h3>
+            <ul>
+              <li>Windows and macOS only. There is no Linux version yet.</li>
+              <li>It does not get or update LAVA or Batch LEAPP. They are <a href="#section-lava">below</a>.</li>
+              <li>You do not need it. Every LEAPP still has its own download on this page.</li>
+              <li>It goes online only when you click Get, Update, Check for updates or a release page, and only to GitHub.</li>
+              <li>It parses nothing. You choose the evidence in the LEAPP&rsquo;s own window.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lp-status-bar">
+          <div class="lp-status-dot"></div>
+          <span class="lp-status-text">Live releases</span>
+          <span class="lp-status-sep">&middot;</span>
+          <span class="lp-status-sub">Windows &middot; macOS</span>
+        </div>
+        <div id="releases-launcher" class="lp-releases-list">
+          <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
+        </div>
+        <a href="https://github.com/abrignoni/leapp-launcher/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all LEAPP Launcher releases on GitHub</a>
+        <figure class="lp-video">
+          <video controls preload="none" playsinline poster="/videos/launcher-intro.jpg?v=20261214" width="1280" height="720" aria-label="The LEAPP Launcher in under a minute">
+            <source src="/videos/launcher-intro.mp4?v=20261214" type="video/mp4">
+            <a href="/videos/launcher-intro.mp4?v=20261214">Watch the LEAPP Launcher video (MP4)</a>
+          </video>
+          <figcaption>The LEAPP Launcher in under a minute.</figcaption>
+        </figure>
+      </section>
 
       <!-- LAVA -->
       <section class="lp-tool-section" id="section-lava" data-tool="lava">
@@ -1029,6 +1103,10 @@
       // flavor and its filenames carry no GUI/CLI token — LAVA is a GUI-only
       // viewer app. Do not infer from extensions: older LEAPP releases shipped
       // the CLI as an AppImage too, so a guess would mislabel it.
+      // programFilesOnly: leave checksum files out of the download counts, so they
+      // agree with the launcher's figures on the stats page. skipNotesTable: its notes
+      // open with a table of the files, which the download buttons already show.
+      { id: 'launcher', name: 'LEAPP Launcher', repo: 'abrignoni/leapp-launcher', programFilesOnly: true, skipNotesTable: true },
       { id: 'lava',   name: 'LAVA',   repo: 'leapps-org/LAVA-releases', flavor: 'GUI' },
       { id: 'aleapp', name: 'ALEAPP', repo: 'abrignoni/ALEAPP' },
       { id: 'ileapp', name: 'iLEAPP', repo: 'abrignoni/iLEAPP' },
@@ -1086,6 +1164,12 @@
       if (n.endsWith('.deb') || n.endsWith('.rpm') || n.includes('linux') || n.endsWith('.tar.gz') || n.endsWith('.appimage')) return '<i class="ti ti-brand-ubuntu"></i>';
       if (n.endsWith('.zip')) return '<i class="ti ti-file-zip"></i>';
       return '<i class="ti ti-download"></i>';
+    }
+
+    // Downloads that count toward a tool's figures on this page.
+    function countedDownloads(a, tool) {
+      if (tool.programFilesOnly && /sha\d*sums?\b|\.sha\d+$|checksums?/i.test(a.name)) return 0;
+      return a.download_count || 0;
     }
 
     function formatBytes(bytes) {
@@ -1182,8 +1266,9 @@
         } else {
           assetBtns = parsed.map((x, k) => assetBtn(x.a, x.ai, null, k === 0)).join('');
         }
-        const body = truncateBody(r.body);
-        const releaseDlCount = assets.reduce((sum, a) => sum + (a.download_count || 0), 0);
+        const notes = tool.skipNotesTable ? (r.body || '').replace(/^\|.*$\n?/gm, '').replace(/\n{3,}/g, '\n\n') : r.body;
+        const body = truncateBody(notes);
+        const releaseDlCount = assets.reduce((sum, a) => sum + countedDownloads(a, tool), 0);
         const releaseDlStr = releaseDlCount > 0 ? `<span class="lp-release-dl-count"><i class="ti ti-download"></i>${formatStars(releaseDlCount)}</span>` : '';
         const releaseUrl = `https://github.com/${tool.repo}/releases/tag/${r.tag_name}`;
         const shareText = encodeURIComponent(`${tool.name} ${r.tag_name} just released! Download the latest forensics tools from LEAPPs. ${releaseUrl}`);
@@ -1320,10 +1405,10 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const releases = (await res.json()).filter(r => !r.draft);
         const total = releases.reduce((sum, r) => {
-          return sum + (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0);
+          return sum + (r.assets || []).reduce((s, a) => s + countedDownloads(a, tool), 0);
         }, 0);
         if (total > 0) {
-          el.innerHTML = `<i class="ti ti-download"></i>${formatStars(total)} downloads`;
+          el.innerHTML = `<i class="ti ti-download"></i>${formatStars(total)} download${total === 1 ? '' : 's'}`;
           el.classList.remove('loading');
         } else {
           el.style.display = 'none';

@@ -135,6 +135,8 @@ class RepoList(unittest.TestCase):
         lists = cgs.load_repo_lists()
         self.assertEqual(len(lists["tool"]), 8)
         self.assertEqual(len(lists["probe"]), 7)
+        self.assertEqual(lists["launcher"], {"launcher": "abrignoni/leapp-launcher"})
+        self.assertNotIn("launcher", lists["tool"])
         self.assertEqual(lists["tool"]["lava"], "leapps-org/LAVA-releases")
         self.assertNotIn("leapps-org/LAVA-beta", lists["tool"].values())
 
