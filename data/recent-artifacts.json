@@ -1,17 +1,23 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-14",
   "window_days": 45,
   "items": [
+    {
+      "name": "screenLockType",
+      "query": "screenLockType",
+      "tool": "ALEAPP",
+      "date": "2026-12-14"
+    },
+    {
+      "name": "applePrivacyExport",
+      "query": "applePrivacyExport",
+      "tool": "RLEAPP",
+      "date": "2026-12-14"
+    },
     {
       "name": "photosAssetChanges",
       "query": "photosAssetChanges",
       "tool": "iLEAPP",
-      "date": "2026-12-13"
-    },
-    {
-      "name": "googleHome",
-      "query": "googleHome",
-      "tool": "ALEAPP",
       "date": "2026-12-13"
     },
     {
@@ -21,16 +27,16 @@
       "date": "2026-12-13"
     },
     {
+      "name": "backupManager",
+      "query": "backupManager",
+      "tool": "ALEAPP",
+      "date": "2026-12-14"
+    },
+    {
       "name": "rocketChatServerArchive",
       "query": "rocketChatServerArchive",
       "tool": "RLEAPP",
       "date": "2026-12-01"
-    },
-    {
-      "name": "bmw nbt navigation",
-      "query": "bmw_nbt_navigation",
-      "tool": "VLEAPP",
-      "date": "2026-10-30"
     },
     {
       "name": "photosChangeHistory",
@@ -39,16 +45,16 @@
       "date": "2026-12-13"
     },
     {
-      "name": "wearOS",
-      "query": "wearOS",
-      "tool": "ALEAPP",
-      "date": "2026-12-13"
-    },
-    {
       "name": "fishHistory",
       "query": "fishHistory",
       "tool": "DLEAPP",
       "date": "2026-12-13"
+    },
+    {
+      "name": "colorOSGallery",
+      "query": "colorOSGallery",
+      "tool": "ALEAPP",
+      "date": "2026-12-14"
     },
     {
       "name": "binanceReturns",
@@ -60,12 +66,6 @@
       "name": "applePush",
       "query": "applePush",
       "tool": "iLEAPP",
-      "date": "2026-12-13"
-    },
-    {
-      "name": "samsungMpsCode",
-      "query": "samsungMpsCode",
-      "tool": "ALEAPP",
       "date": "2026-12-13"
     },
     {
