@@ -196,5 +196,4 @@ main .lp-more[open] summary::after { content: '\2212'; }
 main .lp-about-full { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-top: 1.1rem; }
 main .lp-about-full h4 { margin-bottom: .6rem; }
 @media (max-width: 768px) { main .lp-about-full { grid-template-columns: 1fr; } }
-/* A closed block would not print, so print always shows the full text. */
-@media print { main .lp-more::details-content { content-visibility: visible; display: block; height: auto; } main .lp-more summary::after { display: none; } }
+@media print { main .lp-more summary::after { display: none; } }
