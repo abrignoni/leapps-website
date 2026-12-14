@@ -23,147 +23,16 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
   <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
-  <meta name="theme-color" content="#F5C020" />
+  <meta name="theme-color" content="#11191F" />
   <meta name="author" content="Alexis Brignoni" />
   <meta name="google-site-verification" content="4NRgfrYq66eJKZVReVwQNbH_cyJI4bLQXXnrm8WuW9A" />
   <link rel="canonical" href="https://leapps.org/artifacts" />
   <link rel="alternate" type="application/rss+xml" title="LEAPPs Blog" href="https://leapps-api.4n6-198.workers.dev/blog/feed" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261214" />
-  <style>
-.lp-header { padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
-.lp-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(245,192,32,.06) 0%, transparent 70%); pointer-events: none; }
-.lp-header-inner { max-width: 1100px; margin: 0 auto; }
-.lp-eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 1rem; display: block; }
-.lp-header h1 { font-family: var(--font-head); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; text-transform: uppercase; line-height: .95; margin-bottom: 1rem; }
-.lp-header h1 span { color: var(--gold-text); }
-.lp-header p { color: var(--muted); font-size: 1rem; max-width: 520px; line-height: 1.7; }
-.lp-main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
-.lp-artifact-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
-.lp-recent-strip { display: none; margin: -0.5rem 0 2rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; }
-.lp-recent-head { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-text); margin-bottom: .6rem; display: flex; align-items: center; gap: .45rem; }
-.lp-recent-chips { display: flex; gap: .5rem; flex-wrap: wrap; }
-.lp-recent-chip { display: inline-flex; align-items: baseline; gap: .45rem; font-size: .8rem; color: var(--text); text-decoration: none; border: 1px solid var(--border); padding: .3rem .65rem; border-radius: 4px; transition: border-color .2s, color .2s; }
-.lp-recent-chip:hover { border-color: var(--gold); color: var(--gold-text); }
-.lp-recent-chip .t { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .05em; color: var(--muted); }
-.lp-artifact-stat-num { font-family: var(--font-head); font-size: 1.5rem; font-weight: 900; color: var(--gold-text); transition: color 0.3s ease; }
-.lp-artifact-stat-lbl { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: .1rem; }
-.lp-stat-filtered { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .75rem; display: none; }
-.lp-controls { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.25rem; }
-.lp-cat-select { background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; padding: .55rem .75rem; outline: none; cursor: pointer; transition: border-color .2s; }
-.lp-cat-select:focus { border-color: #444; }
-/* The catalog filter reuses .lp-search-wrap, which global.css hides below 1120px for the
-   header's site-wide search. This one is the catalog's only text filter, so it stays at every
-   width, and it needs its own input styling: nothing styles the bare .lp-search class. */
-.lp-controls .lp-search-wrap { display: flex; position: relative; flex: 1 1 340px; min-width: 0; }
-.lp-controls .lp-search-wrap .ti-search { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: .85rem; }
-.lp-controls .lp-search { width: 100%; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .05em; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: .55rem .75rem .55rem 2.1rem; outline: none; transition: border-color .2s; -webkit-appearance: none; appearance: none; }
-.lp-controls .lp-search:focus { border-color: var(--gold); }
-.lp-controls .lp-search::placeholder { color: var(--muted); }
-@media (max-width: 768px) { .lp-controls .lp-search-wrap { flex-basis: 100%; } }
-/* The select sizes itself to its longest category name, which is wider than a phone screen and
-   pushed the whole page sideways. Let it shrink and truncate instead. */
-.lp-controls .lp-cat-select { max-width: 100%; min-width: 0; }
-.lp-tool-filter { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-.lp-tool-btn { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; padding: .35rem .85rem; border: 1px solid var(--border); color: var(--muted); background: none; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
-.lp-tool-btn:hover { border-color: #444; color: var(--text); }
-.lp-tool-btn.active { border-color: var(--gold); color: var(--gold-text); background: rgba(245,192,32,.08); }
-.lp-tool-btn[data-tool="ileapp"].active { border-color: var(--color-ileapp); color: var(--color-ileapp-text); background: rgba(var(--color-ileapp-rgb),.08); }
-.lp-tool-btn[data-tool="aleapp"].active { border-color: var(--color-aleapp); color: var(--color-aleapp-text); background: rgba(var(--color-aleapp-rgb),.08); }
-.lp-tool-btn[data-tool="rleapp"].active { border-color: var(--color-rleapp); color: var(--color-rleapp-text); background: rgba(var(--color-rleapp-rgb),.08); }
-.lp-tool-btn[data-tool="vleapp"].active { border-color: var(--color-vleapp); color: var(--color-vleapp-text); background: rgba(var(--color-vleapp-rgb),.08); }
-.lp-tool-btn[data-tool="dleapp"].active { border-color: var(--color-dleapp); color: var(--color-dleapp-text); background: rgba(var(--color-dleapp-rgb),.08); }
-/* Operating system filter: shown only while DLEAPP is the selected tool, because only DLEAPP
-   artifacts declare a `platforms` value (Windows, macOS, Linux, Device). */
-.lp-os-filter { display: none; gap: .4rem; flex-wrap: wrap; align-items: center; margin: -.75rem 0 1.5rem; }
-.lp-os-filter.visible { display: flex; }
-.lp-os-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: .25rem; }
-.lp-os-btn.active { border-color: var(--color-dleapp); color: var(--color-dleapp-text); background: rgba(var(--color-dleapp-rgb),.08); }
-.lp-os-btn .n { opacity: .6; margin-left: .35rem; }
-.lp-os-btn[hidden] { display: none; }
-.lp-platforms { display: flex; flex-wrap: wrap; gap: .25rem; }
-/* With DLEAPP selected every Tool cell says DLEAPP, so the OS column takes its place. */
-.lp-table:not(.os-view) .lp-col-os, .lp-table.os-view .lp-col-tool { display: none; }
-.lp-os-none { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
-.lp-platform { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--border); padding: .1rem .35rem; white-space: nowrap; }
-.lp-results-meta { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--muted); margin-bottom: 1rem; min-height: 1.2rem; }
-.lp-results-meta span { color: var(--gold-text); }
-.lp-progress-bar-wrap { height: 2px; background: var(--border); margin-bottom: 1.5rem; overflow: hidden; }
-.lp-progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width .3s ease; }
-.lp-progress-label { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); margin-bottom: .75rem; letter-spacing: .06em; }
-.lp-progress-label span { color: var(--gold-text); }
-.lp-table-wrap { overflow-x: auto; }
-.lp-table { width: 100%; border-collapse: collapse; }
-.lp-table th { text-align: left; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: .6rem 1rem; border-bottom: 1px solid var(--border); font-weight: 400; white-space: nowrap; }
-.lp-table td { padding: .9rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: .875rem; }
-.lp-table tr:last-child td { border-bottom: none; }
-.lp-table tr:hover td { background: var(--surface); }
-.lp-table tr.hidden { display: none; }
-.lp-art-name { font-family: var(--font-head); font-size: 1rem; font-weight: 700; text-transform: uppercase; color: var(--text); line-height: 1.15; }
-.lp-art-desc { font-size: .78rem; color: var(--muted); margin-top: .2rem; line-height: 1.5; }
-.lp-art-author { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .05em; color: var(--muted); margin-top: .3rem; display: flex; align-items: center; gap: .3rem; }
-.lp-art-author .ti { font-size: .8rem; }
-.lp-art-author a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.25); text-underline-offset: 2px; transition: color .2s; }
-.lp-art-author a:hover { color: var(--gold-text); text-decoration-color: var(--gold); }
-.lp-tool-tag { display: inline-block; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; padding: .2rem .5rem; border: 1px solid; white-space: nowrap; }
-.lp-tool-tag.ileapp { color: var(--color-ileapp-text); border-color: rgba(var(--color-ileapp-rgb),.3); }
-.lp-tool-tag.aleapp { color: var(--color-aleapp-text); border-color: rgba(var(--color-aleapp-rgb),.3); }
-.lp-tool-tag.rleapp { color: var(--color-rleapp-text); border-color: rgba(var(--color-rleapp-rgb),.3); }
-.lp-tool-tag.vleapp { color: var(--color-vleapp-text); border-color: rgba(var(--color-vleapp-rgb),.3); }
-.lp-tool-tag.dleapp { color: var(--color-dleapp-text); border-color: rgba(var(--color-dleapp-rgb),.3); }
-.lp-output-types { display: flex; gap: .3rem; flex-wrap: wrap; }
-.lp-output-badge { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; padding: .1rem .4rem; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
-.lp-output-badge.lava { border-color: rgba(var(--color-lava-rgb),.3); color: var(--color-lava-text); }
-.lp-output-badge.html { border-color: rgba(75,163,199,.3); color: #4BA3C7; }
-.lp-output-badge.tsv { border-color: rgba(164,198,57,.3); color: #A4C639; }
-.lp-output-badge.timeline { border-color: rgba(83,29,171,.3); color: #B48CF2; }
-[data-theme="light"] .lp-output-badge.timeline { color: #531dab; }
-.lp-output-badge.kml { border-color: rgba(232,118,45,.35); color: #E8762D; }
-.lp-output-badge.none { border-style: dashed; color: var(--muted); }
-.lp-th-sort { cursor: pointer; user-select: none; transition: color .15s; }
-.lp-th-sort:hover { color: var(--gold-text); }
-.lp-th-sort.sorted { color: var(--gold-text); }
-.lp-sort-ind { font-size: .95rem; line-height: 1; vertical-align: -.16em; margin-left: .2rem; }
-.lp-th-sort:not(.sorted) .lp-sort-ind { opacity: .5; }
-.lp-th-sort:hover .lp-sort-ind { opacity: 1; }
-.lp-updated { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .03em; color: var(--muted); white-space: nowrap; }
-.lp-updated-none { color: var(--muted); }
-.lp-catalog-updated { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .7rem; }
-.lp-paths-toggle { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; color: var(--muted); cursor: pointer; background: none; border: none; padding: 0; display: inline-flex; align-items: center; gap: .3rem; transition: color .2s; margin-top: .35rem; }
-.lp-paths-toggle + .lp-paths-list + .lp-paths-toggle,
-    .lp-paths-toggle + .lp-sample-list + .lp-paths-toggle { margin-left: 1rem; } /* breathing room between the paths and samples toggles */
-.lp-paths-toggle:hover { color: var(--gold-text); }
-.lp-paths-list { display: none; margin-top: .4rem; }
-.lp-paths-list.open { display: block; }
-.lp-path-item { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); padding: .15rem 0; word-break: break-all; }
-.lp-sample-list { display: none; margin-top: .4rem; }
-.lp-sample-list.open { display: block; }
-.lp-sample-item { font-family: var(--font-mono); font-size: .75rem; padding: .15rem 0; display: flex; gap: .4rem; align-items: baseline; flex-wrap: wrap; }
-.lp-sample-key { color: var(--muted); }
-.lp-sample-sep { color: var(--border); }
-.lp-sample-val { color: #9a9a9a; }
-@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
-.lp-skel { display: block; border-radius: 2px; background: linear-gradient(90deg, var(--border) 25%, var(--surface) 50%, var(--border) 75%); background-size: 800px 100%; animation: shimmer 1.5s infinite; }
-.lp-tool-error { font-family: var(--font-mono); font-size: .75rem; color: #cc7777; padding: .5rem 1rem; border: 1px solid #5a2020; background: rgba(90,32,32,.1); margin-bottom: .5rem; display: flex; align-items: center; gap: .5rem; }
-.lp-tool-error i { font-size: .9rem; flex-shrink: 0; }
-.lp-no-results { text-align: center; padding: 3rem 2rem; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); border: 1px solid var(--border); background: var(--surface); display: none; }
-.lp-no-results.visible { display: block; }
-@media (max-width: 768px) {
-  /* hide Output Types and Updated on narrow screens */
-  .lp-table .lp-col-types, .lp-table .lp-col-updated { display: none; }
-}
-#lp-root { margin: 0 8px; }
-[data-theme="light"] body, [data-theme="light"] #lp-root, [data-theme="light"] section,
-    [data-theme="light"] main, [data-theme="light"] footer, [data-theme="light"] #canvas,
-    [data-theme="light"] #page, [data-theme="light"] #content, [data-theme="light"] .page-section,
-    [data-theme="light"] .page-section-wrapper,
-    [data-theme="light"] .sqs-layout { background-color: #F5F2EC !important; }
-  </style>
-  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('lp-theme') || 'dark');</script>
+  <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/field.css?v=20261215" />
+  <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -176,1068 +45,626 @@
   </script>
 </head>
 <body>
-<a class="lp-skip-link" href="#main">Skip to content</a>
-<div id="lp-root">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav id="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#tools">Tools</a><a href="/artifacts" aria-current="page">Artifacts</a><a href="/blog">Blog</a><a href="/docs">Docs</a><a href="/about#contributors">Community</a><a class="menu-only" href="/releases">Releases</a><a class="menu-only" href="/stats">Stats</a><a class="menu-only" href="/changelog">Changelog</a><a class="menu-only" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <a class="gh" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <button type="button" class="find"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> Search</button>
+  <button type="button" class="theme-switch" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.5 4.5l2 2m11 11 2 2m-15 0 2-2m11-11 2-2"/></g><path class="moon" d="M20.3 14a8.74 8.74 0 0 1-10.5-11A9.1 9.1 0 1 0 20.3 14Z"/></svg></button>
+  <button type="button" class="menu" aria-label="Open menu" aria-controls="mainnav" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap">
+<section class="pageintro"><div><h1 class="serif">Artifact <em>catalog</em></h1>
+<p><span id="total">Every definition</span> across five tools. Select a row for file paths and parser code.</p></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" aria-label="A magnifying glass over a stack of artifact records" role="img"><defs>
+<pattern id="catalog-hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(38)"><path d="M1 0V4" stroke="#152633" stroke-width=".85"/></pattern>
+<pattern id="catalog-dots" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="2" cy="2" r=".75" fill="#152633"/></pattern>
+<pattern id="catalog-cross" patternUnits="userSpaceOnUse" width="31" height="31"><path d="M15 12v6m-3-3h6" stroke="#152633" stroke-width="1" opacity=".24"/></pattern>
+</defs><rect width="100%" height="100%" fill="url(#catalog-cross)"/><g stroke="#152633" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="#faf9f4"><g transform="translate(80 9) skewX(-17)"><rect x="0" y="0" width="244" height="116" rx="6" fill="#152633" transform="translate(0 4)"/><rect x="0" y="0" width="244" height="116" rx="6" fill="#faf9f4" /><path d="M10 8H234" stroke-width="1.4" stroke="#152633" fill="none" /><path d="M12 5h6" stroke-width="1.8" stroke="#c43d24" fill="none" /><path d="M24 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M36 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M48 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M60 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M72 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M84 5h6" stroke-width="1.8" stroke="#152633" fill="none" /></g><g transform="translate(88 22) skewX(-17)"><rect x="0" y="0" width="244" height="116" rx="6" fill="#152633" transform="translate(0 4)"/><rect x="0" y="0" width="244" height="116" rx="6" fill="#faf9f4" /><path d="M10 8H234" stroke-width="1.4" stroke="#152633" fill="none" /><path d="M12 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M24 5h6" stroke-width="1.8" stroke="#c43d24" fill="none" /><path d="M36 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M48 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M60 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M72 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M84 5h6" stroke-width="1.8" stroke="#152633" fill="none" /></g><g transform="translate(96 35) skewX(-17)"><rect x="0" y="0" width="244" height="116" rx="6" fill="#152633" transform="translate(0 4)"/><rect x="0" y="0" width="244" height="116" rx="6" fill="#faf9f4" /><path d="M10 8H234" stroke-width="1.4" stroke="#152633" fill="none" /><path d="M12 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M24 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M36 5h6" stroke-width="1.8" stroke="#c43d24" fill="none" /><path d="M48 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M60 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M72 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M84 5h6" stroke-width="1.8" stroke="#152633" fill="none" /></g><g transform="translate(104 48) skewX(-17)"><rect x="0" y="0" width="244" height="116" rx="6" fill="#152633" transform="translate(0 4)"/><rect x="0" y="0" width="244" height="116" rx="6" fill="#faf9f4" /><path d="M10 8H234" stroke-width="1.4" stroke="#152633" fill="none" /><path d="M12 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M24 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M36 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M48 5h6" stroke-width="1.8" stroke="#c43d24" fill="none" /><path d="M60 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M72 5h6" stroke-width="1.8" stroke="#152633" fill="none" /><path d="M84 5h6" stroke-width="1.8" stroke="#152633" fill="none" /></g><g transform="translate(104 48) skewX(-17)"><rect x="11" y="15" width="48" height="91" rx="1" fill="url(#catalog-hatch)" /><path d="M68 21h38" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M140 21h30" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M192 21h19" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M68 32h45" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M140 32h31" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M192 32h23" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M68 43h49" stroke-width="2.3" stroke="#c43d24" fill="none" /><path d="M140 43h37" stroke-width="2.3" stroke="#c43d24" fill="none" /><path d="M192 43h24" stroke-width="2.3" stroke="#c43d24" fill="none" /><path d="M68 54h42" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M140 54h28" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M192 54h34" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M68 65h51" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M140 65h25" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M192 65h23" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M68 76h46" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M140 76h30" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M192 76h37" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M68 87h41" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M140 87h29" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M192 87h36" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M68 98h62" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M140 98h34" stroke-width="1.25" stroke="#152633" fill="none" /><path d="M192 98h24" stroke-width="1.25" stroke="#152633" fill="none" /></g><path d="M305 119l83 52" stroke-width="24" stroke="#152633" fill="none" /><path d="M305 119l83 52" stroke-width="20" stroke="#faf9f4" fill="none" /><path d="M314 125l74 46" stroke-width="16" stroke="#152633" fill="none" /><path d="M325 129l65 41" stroke-width="2.1" stroke="#faf9f4" fill="none" /><path d="M316 140l11-17" stroke-width="2" stroke="#faf9f4" fill="none" /><path d="M323 144l11-17" stroke-width="2" stroke="#faf9f4" fill="none" /><path d="M373 176l11-17" stroke-width="2" stroke="#faf9f4" fill="none" /><ellipse cx="264" cy="85" rx="67" ry="67" fill="#152633" stroke-width="2" stroke="#152633"/><ellipse cx="264" cy="80" rx="67" ry="67" fill="#faf9f4" stroke-width="2" stroke="#152633"/><ellipse cx="264" cy="80" rx="63" ry="63" fill="url(#catalog-hatch)" stroke-width="2" stroke="#152633"/><ellipse cx="264" cy="80" rx="56" ry="56" fill="#152633" stroke-width="2" stroke="#152633"/><ellipse cx="264" cy="82" rx="51" ry="51" fill="#faf9f4" stroke-width="2" stroke="#152633"/><path d="M240 49h48" stroke-width="1.8" stroke="#152633" fill="none" stroke-dasharray="12 6 7 6"/><path d="M227 65h74" stroke-width="1.8" stroke="#152633" fill="none" stroke-dasharray="12 6 7 6"/><path d="M223 81h82" stroke-width="3.5" stroke="#c43d24" fill="none" stroke-dasharray="12 6 7 6"/><path d="M227 97h74" stroke-width="1.8" stroke="#152633" fill="none" stroke-dasharray="12 6 7 6"/><path d="M239 113h50" stroke-width="1.8" stroke="#152633" fill="none" stroke-dasharray="12 6 7 6"/><path d="M209 81H142L101 40H21" stroke-width="1.5" stroke="#c43d24" fill="none" /><ellipse cx="210" cy="81" rx="4" ry="4" fill="#c43d24" stroke-width="0" stroke="#152633"/></g></svg></section>
+<section class="controls" aria-label="Filters">
+  <div class="toolgroup" role="group" aria-label="Tool"><button type="button" data-tool="all" aria-pressed="true">All tools</button><button type="button" data-tool="ileapp" aria-pressed="false">iLEAPP</button><button type="button" data-tool="aleapp" aria-pressed="false">ALEAPP</button><button type="button" data-tool="rleapp" aria-pressed="false">RLEAPP</button><button type="button" data-tool="vleapp" aria-pressed="false">VLEAPP</button><button type="button" data-tool="dleapp" aria-pressed="false">DLEAPP</button></div>
+  <div class="formrow"><label class="searchbox"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search by artifact, file path or author" aria-label="Search by artifact, file path or author" autocomplete="off" spellcheck="false"></label>
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="os" aria-label="Operating system" hidden></select>
+  <button type="button" class="clear">Reset</button></div>
+</section>
+<div class="alerts" id="alerts" role="status"></div>
+<div class="loading" id="loading"><span class="mono" id="progress">Loading the parser files…</span><div class="bar"><i id="bar"></i></div></div>
+<section id="matches" aria-label="Artifacts">
+  <div class="csummary"><span role="status" id="count"></span><label><span>Sort by</span> <select id="order" aria-label="Sort by"><option value="updated">Recently updated</option><option value="name">Artifact name</option><option value="tool">Tool</option><option value="category">Category</option></select></label></div>
+  <p class="note" id="only" hidden></p>
+  <div class="colhead align"><button type="button" data-sort="name">Artifact</button><button type="button" data-sort="tool" id="toolhead">Tool</button><button type="button" data-sort="category">Category</button><button type="button" data-sort="updated">Updated</button><span></span></div>
+  <div id="records"><noscript><p class="empty">This catalog is built in the browser. The same parsers are on <a class="underline" href="https://github.com/abrignoni">GitHub</a>.</p></noscript></div>
+  <div class="pager" hidden><button type="button" class="prev">Previous</button><span></span><button type="button" class="next">Next</button></div>
+  <p class="note snapshot" id="snapshot" hidden></p>
+</section>
+<section class="recent" id="recent" hidden><h2>Recently added parsers</h2><div></div></section>
+</div></main>
+<footer class="foot"><div class="wrap">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav class="flinks" aria-label="Site pages"><a href="/about">About</a><a href="/releases">Releases</a><a href="/releases#section-launcher">LEAPP Launcher</a><a href="/#lava">LAVA</a><a href="/probes">Probes</a><a href="/device-tools">Device tools</a><a href="/artifacts" aria-current="page">Artifacts</a><a href="/docs">Docs</a><a href="/stats">Stats</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a><a href="/guides">Guides</a><a href="/resources">Resources</a><a href="/designs">Design reviews</a><a href="/scoreboard">Scoreboard</a><a href="/about#contributors">Contributors</a><a href="/about#translators">Translators</a><a href="/#faq">FAQ</a><a href="/#mentions">Featured</a><a href="/mailing">Mailing list</a><a href="/releases#code-signing-policy">Code signing policy</a></nav>
+  <div class="flinks"><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer">RSS</a></div>
+  <p class="legal">© 2026 LEAPPs. Free tools, built by the community. LEAPPs under MIT, LAVA is freeware.</p>
+</div></footer>
+<button type="button" class="totop" aria-label="Back to top"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m-6 6 6-6 6 6"/></svg></button>
+<dialog id="search" aria-labelledby="search-title"><div class="inner">
+  <div class="dialogtitle"><h2 id="search-title">Search LEAPPs</h2><button type="button" class="close">Close</button></div>
+  <div class="searchbox"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search artifacts, posts and pages" aria-label="Search artifacts, posts and pages" autocomplete="off" spellcheck="false"></div>
+  <div class="examples">Try <button type="button">WhatsApp</button><button type="button">sms.db</button><button type="button">Find My</button><button type="button">Chrome</button></div>
+  <div class="results" hidden><p role="status"></p><div class="matches"></div><a class="deeper" href="/artifacts"></a></div>
+</div></dialog>
+<script src="/js/field.js?v=20261215"></script>
+<script>
+(function () {
+  const { API, TOOLS, RESEARCH, esc, norm, terms, stem, postUrl, moduleUrl } = window.Field;
+  const ARTIFACTS_PATH = 'scripts/artifacts', PAGE_SIZE = 18;
+  const $ = id => document.getElementById(id);
+  const toolOf = id => TOOLS.find(t => t.id === id);
+  const num = n => n.toLocaleString('en-US');
 
-  <nav class="lp-nav">
-    <a href="https://leapps.org" class="lp-nav-logo">LEAPPs</a>
-    <ul class="lp-nav-links">
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Tools <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
-          <a href="https://leapps.org#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
-          <a href="https://leapps.org/releases#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
-          <a href="https://leapps.org/releases"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
-          <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
-          <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
-          <a href="https://leapps.org/artifacts" class="active"><i class="ti ti-database" aria-hidden="true"></i>Artifacts</a>
-          <a href="https://leapps.org/docs"><i class="ti ti-book" aria-hidden="true"></i>Docs</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/stats">Stats</a></li>
-      <li><a href="https://leapps.org/changelog">Changelog</a></li>
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Community <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#faq"><i class="ti ti-help-circle" aria-hidden="true"></i>FAQ</a>
-          <a href="https://leapps.org#mentions"><i class="ti ti-award" aria-hidden="true"></i>Featured</a>
-          <a href="https://leapps.org/about#contributors"><i class="ti ti-users" aria-hidden="true"></i>Contributors</a>
-          <a href="https://leapps.org/scoreboard"><i class="ti ti-trophy" aria-hidden="true"></i>Scoreboard</a>
-          <a href="https://leapps.org/mailing"><i class="ti ti-mail" aria-hidden="true"></i>Mailing List</a>
-          <a href="https://leapps.org/designs"><i class="ti ti-notes" aria-hidden="true"></i>Design Reviews</a>
-          <a href="https://leapps.org/guides"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>Guides</a>
-          <a href="https://leapps.org/resources"><i class="ti ti-books" aria-hidden="true"></i>Resources</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/blog">Blog</a></li>
-      <li><a href="https://leapps.org/about">About</a></li>
-      <li><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-    </ul>
-    <a href="https://leapps.org/releases" class="lp-nav-cta">Download</a>
-    <button class="lp-theme-toggle" id="lp-theme-toggle" aria-label="Toggle theme"><i class="ti ti-sun" id="lp-theme-icon" aria-hidden="true"></i></button>
-    <button class="lp-hamburger" id="lp-hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  // The values a DLEAPP artifact's `platforms` tuple may hold (DLEAPP's
+  // admin/test/scripts/test_artifact_platforms.py enforces the same set),
+  // mapped to the id used in the ?os= link.
+  const PLATFORM_IDS = { Windows: 'windows', macOS: 'macos', Linux: 'linux', Device: 'device' };
 
-  <div class="lp-mobile-menu" id="lp-mobile-menu">
-    <div class="lp-mobile-search">
-      <svg class="lp-mobile-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-mobile-search-input" id="lp-mobile-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-mobile-search-results" id="lp-mobile-search-results"></div>
-    </div>
+  // ── PARSER ──────────────────────────────────────────────────────────────
 
-    <details class="lp-mm-group">
-      <summary>Tools</summary>
-      <a href="https://leapps.org#tools" onclick="closeMobileMenu()">All Tools</a>
-      <a href="https://leapps.org#lava" onclick="closeMobileMenu()">LAVA</a>
-      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
-      <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
-      <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
-      <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
-      <a href="https://leapps.org/artifacts" onclick="closeMobileMenu()">Artifacts</a>
-      <a href="https://leapps.org/docs" onclick="closeMobileMenu()">Docs</a>
-    </details>
-    <a href="https://leapps.org/stats" onclick="closeMobileMenu()">Stats</a>
-    <a href="https://leapps.org/changelog" onclick="closeMobileMenu()">Changelog</a>
-    <details class="lp-mm-group">
-      <summary>Community</summary>
-      <a href="https://leapps.org#faq" onclick="closeMobileMenu()">FAQ</a>
-      <a href="https://leapps.org#mentions" onclick="closeMobileMenu()">Featured</a>
-      <a href="https://leapps.org/about#contributors" onclick="closeMobileMenu()">Contributors</a>
-      <a href="https://leapps.org/scoreboard" onclick="closeMobileMenu()">Scoreboard</a>
-      <a href="https://leapps.org/mailing" onclick="closeMobileMenu()">Mailing List</a>
-      <a href="https://leapps.org/designs" onclick="closeMobileMenu()">Design Reviews</a>
-      <a href="https://leapps.org/guides" onclick="closeMobileMenu()">Guides</a>
-      <a href="https://leapps.org/resources" onclick="closeMobileMenu()">Resources</a>
-    </details>
-    <a href="https://leapps.org/blog" onclick="closeMobileMenu()">Blog</a>
-    <a href="https://leapps.org/about" onclick="closeMobileMenu()">About</a>
-    <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()">GitHub</a>
-  </div>
+  // The metadata block (`__artifacts_v2__`) is Python source, not JSON, so we
+  // scan it with a small string-aware reader instead of brittle regexes. This
+  // correctly handles single- OR double-quoted keys/values, the *other* quote
+  // appearing inside a string (e.g. user's), `\`-newline line continuations,
+  // implicit "a" "b" concatenation, and ( ... )-wrapped values — all of which
+  // previously left descriptions blank or produced phantom rows.
 
-  <main id="main" tabindex="-1">
-  <header class="lp-header">
-    <div class="lp-header-inner">
-      <span class="lp-eyebrow">Live from GitHub</span>
-      <h1>Artifact <span>Browser</span></h1>
-      <p>Browse and search every artifact supported across iLEAPP, ALEAPP, RLEAPP, VLEAPP, and DLEAPP — pulled live from the source code.</p>
-      <p class="lp-catalog-updated" id="catalog-updated"></p>
-    </div>
-  </header>
-
-  <div class="lp-main">
-
-    <!-- STATS -->
-    <div class="lp-artifact-stats">
-      <div>
-        <div class="lp-artifact-stat-num" id="stat-total">—</div>
-        <div class="lp-artifact-stat-lbl">Total artifacts</div>
-      </div>
-      <div>
-        <div class="lp-artifact-stat-num" id="stat-categories">—</div>
-        <div class="lp-artifact-stat-lbl">Categories</div>
-      </div>
-      <div>
-        <div class="lp-artifact-stat-num" id="stat-tools">5</div>
-        <div class="lp-artifact-stat-lbl">Tools</div>
-      </div>
-      <div class="lp-stat-filtered" id="stat-filtered-label">Filtered view</div>
-    </div>
-
-    <!-- RECENTLY ADDED (populated from /data/recent-artifacts.json; hidden if unavailable) -->
-    <div class="lp-recent-strip" id="recent-strip">
-      <div class="lp-recent-head"><i class="ti ti-sparkles"></i>Recently added parsers</div>
-      <div class="lp-recent-chips" id="recent-chips"></div>
-    </div>
-
-    <!-- ERRORS (populated if any tool fails) -->
-    <div id="error-container"></div>
-
-    <!-- PROGRESS -->
-    <div id="progress-wrap">
-      <div class="lp-progress-label" id="progress-label">Loading artifacts… <span id="progress-text"></span></div>
-      <div class="lp-progress-bar-wrap"><div class="lp-progress-bar" id="progress-bar"></div></div>
-    </div>
-
-    <!-- TOOL FILTER -->
-    <div class="lp-tool-filter">
-      <button class="lp-tool-btn active" data-tool="all">All Tools</button>
-      <button class="lp-tool-btn" data-tool="ileapp">iLEAPP</button>
-      <button class="lp-tool-btn" data-tool="aleapp">ALEAPP</button>
-      <button class="lp-tool-btn" data-tool="rleapp">RLEAPP</button>
-      <button class="lp-tool-btn" data-tool="vleapp">VLEAPP</button>
-      <button class="lp-tool-btn" data-tool="dleapp">DLEAPP</button>
-    </div>
-
-    <!-- OPERATING SYSTEM FILTER (DLEAPP only) -->
-    <div class="lp-os-filter" id="os-filter" role="group" aria-label="Filter DLEAPP artifacts by operating system">
-      <span class="lp-os-label">Operating system</span>
-      <button class="lp-tool-btn lp-os-btn active" data-os="all">All</button>
-      <button class="lp-tool-btn lp-os-btn" data-os="windows">Windows</button>
-      <button class="lp-tool-btn lp-os-btn" data-os="macos">macOS</button>
-      <button class="lp-tool-btn lp-os-btn" data-os="linux">Linux</button>
-      <button class="lp-tool-btn lp-os-btn" data-os="device" title="Firmware of devices that are not computers: TVs, cameras, doorbells">Devices</button>
-      <button class="lp-tool-btn lp-os-btn" data-os="unset" title="Artifacts that do not declare an operating system yet" hidden>Not set</button>
-    </div>
-
-    <!-- SEARCH + CATEGORY -->
-    <div class="lp-controls">
-      <div class="lp-search-wrap">
-        <i class="ti ti-search" aria-hidden="true"></i>
-        <input class="lp-search" id="search-input" type="search" placeholder="Search artifact name, category, author, or file path…" />
-      </div>
-      <select class="lp-cat-select" id="cat-select" aria-label="Filter by category">
-        <option value="all">All Categories</option>
-      </select>
-    </div>
-
-    <!-- RESULTS META -->
-    <div class="lp-results-meta" id="results-meta"></div>
-
-    <!-- TABLE -->
-    <div class="lp-table-wrap">
-      <table class="lp-table" aria-label="Artifact list">
-        <thead>
-          <tr>
-            <th class="lp-th-sort" data-sort="name" aria-sort="ascending" title="Sort by name">Artifact <i class="lp-sort-ind ti ti-arrows-sort" aria-hidden="true"></i></th>
-            <th class="lp-th-sort lp-col-tool" data-sort="tool" aria-sort="none" title="Sort by tool, then operating system">Tool <i class="lp-sort-ind ti ti-arrows-sort" aria-hidden="true"></i></th>
-            <th class="lp-th-sort lp-col-os" data-sort="os" aria-sort="none" title="Sort by operating system">OS <i class="lp-sort-ind ti ti-arrows-sort" aria-hidden="true"></i></th>
-            <th>Category</th>
-            <th class="lp-col-types">Output Types</th>
-            <th class="lp-th-sort lp-col-updated" data-sort="updated" aria-sort="none" title="Sort by last updated date">Updated <i class="lp-sort-ind ti ti-arrows-sort" aria-hidden="true"></i></th>
-          </tr>
-        </thead>
-        <tbody id="artifacts-tbody">
-          <tr><td><span class="lp-skel" style="height:1rem;width:160px;margin-bottom:.3rem"></span><span class="lp-skel" style="height:.75rem;width:240px"></span></td><td><span class="lp-skel" style="height:.75rem;width:60px"></span></td><td><span class="lp-skel" style="height:.75rem;width:90px"></span></td><td class="lp-col-types"><span class="lp-skel" style="height:.75rem;width:80px"></span></td><td class="lp-col-updated"><span class="lp-skel" style="height:.75rem;width:70px"></span></td></tr>
-          <tr><td><span class="lp-skel" style="height:1rem;width:140px;margin-bottom:.3rem"></span><span class="lp-skel" style="height:.75rem;width:200px"></span></td><td><span class="lp-skel" style="height:.75rem;width:60px"></span></td><td><span class="lp-skel" style="height:.75rem;width:80px"></span></td><td class="lp-col-types"><span class="lp-skel" style="height:.75rem;width:80px"></span></td><td class="lp-col-updated"><span class="lp-skel" style="height:.75rem;width:70px"></span></td></tr>
-          <tr><td><span class="lp-skel" style="height:1rem;width:180px;margin-bottom:.3rem"></span><span class="lp-skel" style="height:.75rem;width:220px"></span></td><td><span class="lp-skel" style="height:.75rem;width:60px"></span></td><td><span class="lp-skel" style="height:.75rem;width:100px"></span></td><td class="lp-col-types"><span class="lp-skel" style="height:.75rem;width:80px"></span></td><td class="lp-col-updated"><span class="lp-skel" style="height:.75rem;width:70px"></span></td></tr>
-          <tr><td><span class="lp-skel" style="height:1rem;width:130px;margin-bottom:.3rem"></span><span class="lp-skel" style="height:.75rem;width:190px"></span></td><td><span class="lp-skel" style="height:.75rem;width:60px"></span></td><td><span class="lp-skel" style="height:.75rem;width:75px"></span></td><td class="lp-col-types"><span class="lp-skel" style="height:.75rem;width:80px"></span></td><td class="lp-col-updated"><span class="lp-skel" style="height:.75rem;width:70px"></span></td></tr>
-          <tr><td><span class="lp-skel" style="height:1rem;width:170px;margin-bottom:.3rem"></span><span class="lp-skel" style="height:.75rem;width:210px"></span></td><td><span class="lp-skel" style="height:.75rem;width:60px"></span></td><td><span class="lp-skel" style="height:.75rem;width:85px"></span></td><td class="lp-col-types"><span class="lp-skel" style="height:.75rem;width:80px"></span></td><td class="lp-col-updated"><span class="lp-skel" style="height:.75rem;width:70px"></span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="lp-no-results" id="no-results">No artifacts match your search.</div>
-
-  </div>
-  </main>
-
-    <footer class="lp-footer">
-    <div class="lp-footer-inner">
-      <div class="lp-footer-brand">
-        <a href="https://leapps.org/" class="lp-footer-wordmark">LEAPPs</a>
-        <p class="lp-footer-tagline">Free, open-source digital forensics tools for practitioners worldwide.</p>
-        <div class="lp-footer-connect">Connect</div>
-        <div class="lp-footer-social">
-          <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ti ti-brand-github"></i></a>
-          <a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ti ti-brand-discord"></i></a>
-          <a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
-          <a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
-          <a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed"><i class="ti ti-rss"></i></a>
-        </div>
-      </div>
-      <div class="lp-footer-cols">
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Explore</div>
-          <a href="https://leapps.org/releases">Releases</a>
-          <a href="https://leapps.org/probes">Probes</a>
-          <a href="https://leapps.org/device-tools">Device Tools</a>
-          <a href="https://leapps.org/artifacts">Artifacts</a>
-          <a href="https://leapps.org/docs">Docs</a>
-          <a href="https://leapps.org/changelog">Changelog</a>
-          <a href="https://leapps.org/stats">Stats</a>
-          <a href="https://leapps.org/releases#code-signing-policy">Code signing policy</a>
-        </div>
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Community</div>
-          <a href="https://leapps.org/blog">Blog</a>
-          <a href="https://leapps.org/scoreboard">Scoreboard</a>
-          <a href="https://leapps.org/resources">Resources</a>
-          <a href="https://leapps.org/designs">Design Reviews</a>
-          <a href="https://leapps.org/guides">Guides</a>
-          <a href="https://leapps.org/mailing">Mailing List</a>
-          <a href="https://leapps.org/about">About</a>
-        </div>
-      </div>
-    </div>
-    <div class="lp-footer-bottom">
-      <span>© 2026 LEAPPs · Free tools · LEAPPs under MIT · LAVA is freeware</span>
-      <span>Built by the community</span>
-    </div>
-  </footer>
-
-  <script>
-    const TOOLS = [
-      { id: 'ileapp', name: 'iLEAPP', repo: 'abrignoni/iLEAPP' },
-      { id: 'aleapp', name: 'ALEAPP', repo: 'abrignoni/ALEAPP' },
-      { id: 'rleapp', name: 'RLEAPP', repo: 'abrignoni/RLEAPP' },
-      { id: 'vleapp', name: 'VLEAPP', repo: 'abrignoni/VLEAPP' },
-      { id: 'dleapp', name: 'DLEAPP', repo: 'abrignoni/DLEAPP' },
-    ];
-
-    const API = 'https://leapps-api.4n6-198.workers.dev';
-    const ARTIFACTS_PATH = 'scripts/artifacts';
-
-    // The values a DLEAPP artifact's `platforms` tuple may hold (DLEAPP's
-    // admin/test/scripts/test_artifact_platforms.py enforces the same set),
-    // mapped to the id used in the filter buttons and the ?os= link.
-    const PLATFORM_IDS = { Windows: 'windows', macOS: 'macos', Linux: 'linux', Device: 'device' };
-    const PLATFORM_ORDER = ['Windows', 'macOS', 'Linux', 'Device'];
-
-    // ── PARSER ──────────────────────────────────────────────────────────────
-
-    // The metadata block (`__artifacts_v2__`) is Python source, not JSON, so we
-    // scan it with a small string-aware reader instead of brittle regexes. This
-    // correctly handles single- OR double-quoted keys/values, the *other* quote
-    // appearing inside a string (e.g. user's), `\`-newline line continuations,
-    // implicit "a" "b" concatenation, and ( ... )-wrapped values — all of which
-    // previously left descriptions blank or produced phantom rows.
-
-    // Skip whitespace and Python `#` comments.
-    function skipWs(s, i) {
-      while (i < s.length) {
-        const c = s[i];
-        if (c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f' || c === '\v') { i++; continue; }
-        if (c === '#') { while (i < s.length && s[i] !== '\n') i++; continue; }
-        break;
+  // Skip whitespace and Python `#` comments.
+  function skipWs(s, i) {
+    while (i < s.length) {
+      const c = s[i];
+      if (c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f' || c === '\v') { i++; continue; }
+      if (c === '#') { while (i < s.length && s[i] !== '\n') i++; continue; }
+      break;
+    }
+    return i;
+  }
+  // If a (possibly r/b/f/u-prefixed) string literal starts at i, return the
+  // index of its opening quote; else -1.
+  function strStart(s, i) {
+    let j = i, k = 0;
+    while (k < 2 && j < s.length && /[rbfuRBFU]/.test(s[j])) { j++; k++; }
+    return (s[j] === '"' || s[j] === "'") ? j : -1;
+  }
+  // Read a Python string literal at s[i] (a quote). Returns {value, end}.
+  function readStr(s, i) {
+    const q = s[i];
+    const triple = s.substr(i, 3) === q + q + q;
+    let j = i + (triple ? 3 : 1), val = '';
+    const esc = { n: '\n', t: '\t', r: '\r', '"': '"', "'": "'", '\\': '\\', '0': '\0', a: '\x07', b: '\b', f: '\f', v: '\v' };
+    while (j < s.length) {
+      const c = s[j];
+      if (c === '\\') {
+        const n = s[j + 1];
+        if (n === '\n') { j += 2; continue; }                    // line continuation
+        if (n === '\r' && s[j + 2] === '\n') { j += 3; continue; }
+        val += (n in esc ? esc[n] : n); j += 2; continue;
       }
-      return i;
+      if (triple) { if (s.substr(j, 3) === q + q + q) return { value: val, end: j + 3 }; }
+      else { if (c === q) return { value: val, end: j + 1 }; if (c === '\n') return { value: val, end: j }; }
+      val += c; j++;
     }
-    // If a (possibly r/b/f/u-prefixed) string literal starts at i, return the
-    // index of its opening quote; else -1.
-    function strStart(s, i) {
-      let j = i, k = 0;
-      while (k < 2 && j < s.length && /[rbfuRBFU]/.test(s[j])) { j++; k++; }
-      return (s[j] === '"' || s[j] === "'") ? j : -1;
+    return { value: val, end: j };
+  }
+  // Advance past a (), [] or {} region at s[i], skipping strings/comments so
+  // brackets inside them don't miscount. Returns the index after the close.
+  function scanBalanced(s, i) {
+    let depth = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === '"' || c === "'") { i = readStr(s, i).end; continue; }
+      if (c === '#') { while (i < s.length && s[i] !== '\n') i++; continue; }
+      if (c === '{' || c === '[' || c === '(') depth++;
+      else if (c === '}' || c === ']' || c === ')') { depth--; if (depth === 0) return i + 1; }
+      i++;
     }
-    // Read a Python string literal at s[i] (a quote). Returns {value, end}.
-    function readStr(s, i) {
-      const q = s[i];
-      const triple = s.substr(i, 3) === q + q + q;
-      let j = i + (triple ? 3 : 1), val = '';
-      const esc = { n: '\n', t: '\t', r: '\r', '"': '"', "'": "'", '\\': '\\', '0': '\0', a: '\x07', b: '\b', f: '\f', v: '\v' };
-      while (j < s.length) {
-        const c = s[j];
-        if (c === '\\') {
-          const n = s[j + 1];
-          if (n === '\n') { j += 2; continue; }                    // line continuation
-          if (n === '\r' && s[j + 2] === '\n') { j += 3; continue; }
-          val += (n in esc ? esc[n] : n); j += 2; continue;
-        }
-        if (triple) { if (s.substr(j, 3) === q + q + q) return { value: val, end: j + 3 }; }
-        else { if (c === q) return { value: val, end: j + 1 }; if (c === '\n') return { value: val, end: j }; }
-        val += c; j++;
-      }
-      return { value: val, end: j };
-    }
-    // Advance past a (), [] or {} region at s[i], skipping strings/comments so
-    // brackets inside them don't miscount. Returns the index after the close.
-    function scanBalanced(s, i) {
-      let depth = 0;
-      while (i < s.length) {
-        const c = s[i];
-        if (c === '"' || c === "'") { i = readStr(s, i).end; continue; }
-        if (c === '#') { while (i < s.length && s[i] !== '\n') i++; continue; }
-        if (c === '{' || c === '[' || c === '(') depth++;
-        else if (c === '}' || c === ']' || c === ')') { depth--; if (depth === 0) return i + 1; }
-        i++;
-      }
-      return i;
-    }
-    // Position just after `"field":` within a metadata-dict body (key only).
-    function findValueStart(body, field) {
-      const m = new RegExp(`(?:^|[\\s,{])['"]${field}['"]\\s*:\\s*`).exec(body);
-      return m ? m.index + m[0].length : -1;
-    }
-    // A single string value (name, category).
-    function extractStr(body, field) {
-      let i = findValueStart(body, field);
-      if (i < 0) return '';
+    return i;
+  }
+  // Position just after `"field":` within a metadata-dict body (key only).
+  function findValueStart(body, field) {
+    const m = new RegExp(`(?:^|[\\s,{])['"]${field}['"]\\s*:\\s*`).exec(body);
+    return m ? m.index + m[0].length : -1;
+  }
+  // A single string value (name, category).
+  function extractStr(body, field) {
+    let i = findValueStart(body, field);
+    if (i < 0) return '';
+    i = skipWs(body, i);
+    const ss = strStart(body, i);
+    return ss === -1 ? '' : readStr(body, ss).value.replace(/\s+/g, ' ').trim();
+  }
+  // A value that may be implicitly concatenated and/or ( ... )-wrapped
+  // (description, author).
+  function extractStrJoined(body, field) {
+    let i = findValueStart(body, field);
+    if (i < 0) return '';
+    i = skipWs(body, i);
+    if (body[i] === '(') i++;
+    const parts = [];
+    while (i < body.length) {
       i = skipWs(body, i);
       const ss = strStart(body, i);
-      return ss === -1 ? '' : readStr(body, ss).value.replace(/\s+/g, ' ').trim();
+      if (ss === -1) break;
+      const r = readStr(body, ss); parts.push(r.value); i = r.end;
     }
-    // A value that may be implicitly concatenated and/or ( ... )-wrapped
-    // (description, author).
-    function extractStrJoined(body, field) {
-      let i = findValueStart(body, field);
-      if (i < 0) return '';
-      i = skipWs(body, i);
-      if (body[i] === '(') i++;
-      const parts = [];
-      while (i < body.length) {
-        i = skipWs(body, i);
-        const ss = strStart(body, i);
-        if (ss === -1) break;
-        const r = readStr(body, ss); parts.push(r.value); i = r.end;
-      }
-      return parts.join('').replace(/\s+/g, ' ').trim();
-    }
-    // A list/tuple/single-string value -> array of strings (paths, output_types).
-    function extractStrList(body, field) {
-      let i = findValueStart(body, field);
-      if (i < 0) return [];
-      i = skipWs(body, i);
-      const out = [];
-      if (body[i] === '(' || body[i] === '[') {
-        const end = scanBalanced(body, i);
-        let j = i + 1;
-        while (j < end - 1) {
-          j = skipWs(body, j);
-          const ss = strStart(body, j);
-          if (ss === -1) { j++; continue; }
-          const r = readStr(body, ss); out.push(r.value); j = r.end;
-        }
-      } else {
-        const ss = strStart(body, i);
-        if (ss !== -1) out.push(readStr(body, ss).value);
-      }
-      return out;
-    }
-
-    // sample_data is a dict: { 'sample_image_key': 'human description', ... },
-    // e.g. { 'iphone11_ios17': 'iOS 17.3 | 64 rows' }. Returns [{key, value}].
-    function extractSampleData(body) {
-      let i = findValueStart(body, 'sample_data');
-      if (i < 0) return [];
-      i = skipWs(body, i);
-      if (body[i] !== '{') return [];
-      const end = scanBalanced(body, i);        // index after the closing }
+    return parts.join('').replace(/\s+/g, ' ').trim();
+  }
+  // A list/tuple/single-string value -> array of strings (paths, output_types).
+  function extractStrList(body, field) {
+    let i = findValueStart(body, field);
+    if (i < 0) return [];
+    i = skipWs(body, i);
+    const out = [];
+    if (body[i] === '(' || body[i] === '[') {
+      const end = scanBalanced(body, i);
       let j = i + 1;
-      const out = [];
       while (j < end - 1) {
         j = skipWs(body, j);
-        if (body[j] === ',') { j++; continue; }
-        if (body[j] === '}') break;
-        const ks = strStart(body, j);
-        if (ks === -1) { j++; continue; }
-        const kr = readStr(body, ks);
-        j = skipWs(body, kr.end);
-        if (body[j] !== ':') { j = kr.end; continue; }
-        j = skipWs(body, j + 1);
-        const vs = strStart(body, j);
-        if (vs !== -1) {
-          const vr = readStr(body, vs);
-          out.push({ key: kr.value, value: vr.value.replace(/\s+/g, ' ').trim() });
-          j = vr.end;
-        } else if (body[j] === '{' || body[j] === '[' || body[j] === '(') {
-          j = scanBalanced(body, j);            // non-string value: skip safely
-        } else { j++; }
+        const ss = strStart(body, j);
+        if (ss === -1) { j++; continue; }
+        const r = readStr(body, ss); out.push(r.value); j = r.end;
       }
-      return out;
+    } else {
+      const ss = strStart(body, i);
+      if (ss !== -1) out.push(readStr(body, ss).value);
     }
+    return out;
+  }
 
-    // Mirrors the framework's check_output_types (ilapfuncs.py): the shorthand
-    // strings 'standard' and 'all' expand to concrete output types, so they
-    // render as badges instead of leaving the column blank.
-    const OUTPUT_STANDARD = ['html', 'tsv', 'timeline', 'lava'];        // all but kml
-    const OUTPUT_ALL = ['html', 'tsv', 'timeline', 'lava', 'kml'];
-    function expandOutputTypes(list) {
-      const out = [];
-      const add = t => { if (t && !out.includes(t)) out.push(t); };
-      for (const raw of list) {
-        const t = String(raw).toLowerCase().trim();
-        if (t === 'all') OUTPUT_ALL.forEach(add);
-        else if (t === 'standard') OUTPUT_STANDARD.forEach(add);
-        else if (t === 'lava_only') add('lava');
-        else if (t === 'none') { /* produces no report output */ }
-        else add(t);
-      }
-      return out;
+  // sample_data is a dict: { 'sample_image_key': 'human description', ... },
+  // e.g. { 'iphone11_ios17': 'iOS 17.3 | 64 rows' }. Returns [{key, value}].
+  function extractSampleData(body) {
+    let i = findValueStart(body, 'sample_data');
+    if (i < 0) return [];
+    i = skipWs(body, i);
+    if (body[i] !== '{') return [];
+    const end = scanBalanced(body, i);        // index after the closing }
+    let j = i + 1;
+    const out = [];
+    while (j < end - 1) {
+      j = skipWs(body, j);
+      if (body[j] === ',') { j++; continue; }
+      if (body[j] === '}') break;
+      const ks = strStart(body, j);
+      if (ks === -1) { j++; continue; }
+      const kr = readStr(body, ks);
+      j = skipWs(body, kr.end);
+      if (body[j] !== ':') { j = kr.end; continue; }
+      j = skipWs(body, j + 1);
+      const vs = strStart(body, j);
+      if (vs !== -1) {
+        const vr = readStr(body, vs);
+        out.push({ key: kr.value, value: vr.value.replace(/\s+/g, ' ').trim() });
+        j = vr.end;
+      } else if (body[j] === '{' || body[j] === '[' || body[j] === '(') {
+        j = scanBalanced(body, j);            // non-string value: skip safely
+      } else { j++; }
     }
-    // An ABSENT output_types key defaults to all types, matching the framework
-    // (ilapfuncs.py: artifact_info.get('output_types', ['html','tsv','timeline',
-    // 'lava','kml'])). A present 'none' / [] correctly yields no badges.
-    function extractOutputTypes(body) {
-      if (findValueStart(body, 'output_types') < 0) return OUTPUT_ALL.slice();
-      return expandOutputTypes(extractStrList(body, 'output_types'));
+    return out;
+  }
+
+  // Mirrors the framework's check_output_types (ilapfuncs.py): the shorthand
+  // strings 'standard' and 'all' expand to concrete output types, so they
+  // render as badges instead of leaving the column blank.
+  const OUTPUT_STANDARD = ['html', 'tsv', 'timeline', 'lava'];        // all but kml
+  const OUTPUT_ALL = ['html', 'tsv', 'timeline', 'lava', 'kml'];
+  function expandOutputTypes(list) {
+    const out = [];
+    const add = t => { if (t && !out.includes(t)) out.push(t); };
+    for (const raw of list) {
+      const t = String(raw).toLowerCase().trim();
+      if (t === 'all') OUTPUT_ALL.forEach(add);
+      else if (t === 'standard') OUTPUT_STANDARD.forEach(add);
+      else if (t === 'lava_only') add('lava');
+      else if (t === 'none') { /* produces no report output */ }
+      else add(t);
     }
+    return out;
+  }
+  // An ABSENT output_types key defaults to all types, matching the framework
+  // (ilapfuncs.py: artifact_info.get('output_types', ['html','tsv','timeline',
+  // 'lava','kml'])). A present 'none' / [] correctly yields no badges.
+  function extractOutputTypes(body) {
+    if (findValueStart(body, 'output_types') < 0) return OUTPUT_ALL.slice();
+    return expandOutputTypes(extractStrList(body, 'output_types'));
+  }
 
-    // Normalize a last_update_date to YYYY-MM-DD (tolerating YYYY/MM/DD and
-    // single-digit month/day). Returns '' if absent or unparseable.
-    function normalizeDate(s) {
-      const m = String(s || '').trim().match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
-      if (!m) return '';
-      return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  // Normalize a last_update_date to YYYY-MM-DD (tolerating YYYY/MM/DD and
+  // single-digit month/day). Returns '' if absent or unparseable.
+  function normalizeDate(s) {
+    const m = String(s || '').trim().match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+    if (!m) return '';
+    return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  }
+
+  function parseV2(content, toolId, filename) {
+    const results = [];
+    const startIdx = content.indexOf('__artifacts_v2__');
+    if (startIdx === -1) return results;
+    let i = content.indexOf('{', startIdx);
+    if (i === -1) return results;
+    i++; // step past outer opening brace
+
+    while (i < content.length) {
+      i = skipWs(content, i);
+      if (i >= content.length) break;
+      if (content[i] === ',') { i++; continue; }
+      if (content[i] === '}') break;                    // end of outer dict
+
+      // Key — single- or double-quoted.
+      const ks = strStart(content, i);
+      if (ks === -1) { i++; continue; }
+      const keyR = readStr(content, ks);
+      const key = keyR.value;
+      let k = skipWs(content, keyR.end);
+      if (content[k] !== ':') { i = keyR.end; continue; }
+      k = skipWs(content, k + 1);
+      if (content[k] !== '{') { i = k; continue; }       // value isn't a dict
+
+      const bodyStart = k + 1;
+      const bodyEnd = scanBalanced(content, k);          // index after matching }
+      const body = content.slice(bodyStart, bodyEnd - 1);
+      i = bodyEnd;
+
+      const name = extractStr(body, 'name') || key;
+      const category = extractStr(body, 'category');
+      if (!name && !category) continue;
+
+      results.push({
+        key, name, toolId, filename,
+        description: extractStrJoined(body, 'description'),
+        category: category || 'Uncategorized',
+        author: extractStrJoined(body, 'author'),
+        paths: extractStrList(body, 'paths'),
+        sampleData: extractSampleData(body),
+        outputTypes: extractOutputTypes(body),
+        lastUpdated: normalizeDate(extractStr(body, 'last_update_date')),
+        platforms: extractStrList(body, 'platforms').filter(p => PLATFORM_IDS[p]),
+      });
     }
+    return results;
+  }
 
-    function parseV2(content, toolId, filename) {
-      const results = [];
-      const startIdx = content.indexOf('__artifacts_v2__');
-      if (startIdx === -1) return results;
-      let i = content.indexOf('{', startIdx);
-      if (i === -1) return results;
-      i++; // step past outer opening brace
+  function parseV1(content, toolId, filename) {
+    const results = [];
+    const startIdx = content.indexOf('__artifacts__');
+    if (startIdx === -1) return results;
+    const block = content.slice(startIdx);
+    // Match "ArtifactKey": ( "Category", ...
+    const re = /"([^"]+)"\s*:\s*\(\s*\n?\s*"([^"]+)"/g;
+    let m;
+    while ((m = re.exec(block)) !== null) {
+      results.push({
+        key: m[1], name: m[1], toolId, filename,
+        description: '', category: m[2] || 'Uncategorized',
+        author: '', paths: [], sampleData: [], outputTypes: [], lastUpdated: '', platforms: [],
+      });
+    }
+    return results;
+  }
 
-      while (i < content.length) {
-        i = skipWs(content, i);
-        if (i >= content.length) break;
-        if (content[i] === ',') { i++; continue; }
-        if (content[i] === '}') break;                    // end of outer dict
+  function parseFile(content, toolId, filename) {
+    if (content.includes('__artifacts_v2__')) return parseV2(content, toolId, filename);
+    if (content.includes('__artifacts__')) return parseV1(content, toolId, filename);
+    return [];
+  }
 
-        // Key — single- or double-quoted.
-        const ks = strStart(content, i);
-        if (ks === -1) { i++; continue; }
-        const keyR = readStr(content, ks);
-        const key = keyR.value;
-        let k = skipWs(content, keyR.end);
-        if (content[k] !== ':') { i = keyR.end; continue; }
-        k = skipWs(content, k + 1);
-        if (content[k] !== '{') { i = k; continue; }       // value isn't a dict
 
-        const bodyStart = k + 1;
-        const bodyEnd = scanBalanced(content, k);          // index after matching }
-        const body = content.slice(bodyStart, bodyEnd - 1);
-        i = bodyEnd;
+  // ── FETCH ────────────────────────────────────────────────────────────────
 
-        const name = extractStr(body, 'name') || key;
-        const category = extractStr(body, 'category');
-        if (!name && !category) continue;
+  let totalFiles = 0, loadedFiles = 0;
+  function updateProgress() {
+    loadedFiles++;
+    $('bar').style.width = (totalFiles ? loadedFiles / totalFiles * 100 : 0) + '%';
+    $('progress').textContent = `Loading ${num(loadedFiles)} of ${num(totalFiles)} parser files. Counts are partial until this finishes.`;
+  }
+  function alertLine(html) { $('alerts').insertAdjacentHTML('beforeend', `<p>${html}</p>`); }
 
-        results.push({
-          key, name, toolId, filename,
-          description: extractStrJoined(body, 'description'),
-          category: category || 'Uncategorized',
-          author: extractStrJoined(body, 'author'),
-          paths: extractStrList(body, 'paths'),
-          sampleData: extractSampleData(body),
-          outputTypes: extractOutputTypes(body),
-          lastUpdated: normalizeDate(extractStr(body, 'last_update_date')),
-          platforms: extractStrList(body, 'platforms').filter(p => PLATFORM_IDS[p]),
+  // All five tools are fetched together, about 2,100 files. Started at once, the
+  // browser refuses most of them (net::ERR_INSUFFICIENT_RESOURCES) and the tool
+  // listed last loses nearly all its files, so downloads share one small pool.
+  const MAX_CONCURRENT_FILES = 24;
+  let activeDownloads = 0;
+  const downloadQueue = [];
+  function limited(task) {
+    return new Promise((resolve, reject) => {
+      const run = () => {
+        activeDownloads++;
+        task().then(resolve, reject).finally(() => {
+          activeDownloads--;
+          const next = downloadQueue.shift();
+          if (next) next();
         });
-      }
-      return results;
-    }
-
-    function parseV1(content, toolId, filename) {
-      const results = [];
-      const startIdx = content.indexOf('__artifacts__');
-      if (startIdx === -1) return results;
-      const block = content.slice(startIdx);
-      // Match "ArtifactKey": ( "Category", ...
-      const re = /"([^"]+)"\s*:\s*\(\s*\n?\s*"([^"]+)"/g;
-      let m;
-      while ((m = re.exec(block)) !== null) {
-        results.push({
-          key: m[1], name: m[1], toolId, filename,
-          description: '', category: m[2] || 'Uncategorized',
-          author: '', paths: [], sampleData: [], outputTypes: [], lastUpdated: '', platforms: [],
-        });
-      }
-      return results;
-    }
-
-    function parseFile(content, toolId, filename) {
-      if (content.includes('__artifacts_v2__')) return parseV2(content, toolId, filename);
-      if (content.includes('__artifacts__')) return parseV1(content, toolId, filename);
-      return [];
-    }
-
-    // ── FETCH ────────────────────────────────────────────────────────────────
-
-    let totalFiles = 0;
-    let loadedFiles = 0;
-
-    function updateProgress(label) {
-      loadedFiles++;
-      const pct = totalFiles > 0 ? Math.round((loadedFiles / totalFiles) * 100) : 0;
-      document.getElementById('progress-bar').style.width = pct + '%';
-      document.getElementById('progress-text').textContent = `${loadedFiles} / ${totalFiles} files`;
-    }
-
-    // All five tools are fetched together, about 2,100 files. Started at once, the
-    // browser refuses most of them (net::ERR_INSUFFICIENT_RESOURCES) and the tool
-    // listed last loses nearly all its files, so downloads share one small pool.
-    const MAX_CONCURRENT_FILES = 24;
-    let activeDownloads = 0;
-    const downloadQueue = [];
-    function limited(task) {
-      return new Promise((resolve, reject) => {
-        const run = () => {
-          activeDownloads++;
-          task().then(resolve, reject).finally(() => {
-            activeDownloads--;
-            const next = downloadQueue.shift();
-            if (next) next();
-          });
-        };
-        if (activeDownloads < MAX_CONCURRENT_FILES) run(); else downloadQueue.push(run);
-      });
-    }
-
-    async function fetchToolArtifacts(tool) {
-      const listRes = await fetch(`${API}/repos/${tool.repo}/contents/${ARTIFACTS_PATH}`);
-      if (!listRes.ok) throw new Error(`HTTP ${listRes.status}`);
-      const files = await listRes.json();
-      if (!Array.isArray(files)) throw new Error('Unexpected response');
-
-      const pyFiles = files.filter(f => f.name.endsWith('.py') && f.name !== '__init__.py' && f.type === 'file');
-      totalFiles += pyFiles.length;
-
-      const artifacts = [];
-      let failedFiles = 0;
-      await Promise.all(pyFiles.map(async f => {
-        try {
-          const text = await limited(async () => {
-            const res = await fetch(f.download_url);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            return res.text();
-          });
-          parseFile(text, tool.id, f.name).forEach(a => artifacts.push(a));
-        } catch (_) { failedFiles++; } finally {
-          updateProgress();
-        }
-      }));
-
-      // Counted, not hidden: a file that fails to download drops its artifacts from
-      // every count on the page.
-      if (failedFiles) {
-        document.getElementById('error-container').insertAdjacentHTML('beforeend',
-          `<div class="lp-tool-error"><i class="ti ti-alert-circle"></i>
-           ${failedFiles} of ${pyFiles.length} <strong>${escHtml(tool.name)}</strong> artifact files could not be loaded, so the counts below are short. Reload the page to try again.</div>`);
-      }
-      return artifacts;
-    }
-
-    // ── RENDER ───────────────────────────────────────────────────────────────
-
-    let allArtifacts = [];
-    let activeTool = 'all';
-    let activeCategory = 'all';
-    let activeOs = 'all';
-    let searchQuery = '';
-
-    function escHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-
-    // Render an author string: link any site/URL it contains, and — matching
-    // the convention where authors embed a {site}/(site) — append Alexis
-    // Brignoni's site when his handle appears and no site is already present.
-    // Alexis's older Linq link-in-bio (linqapp.com/abrignoni) is rewritten to
-    // his current site (abrignoni.github.io) wherever it appears.
-    const SITE_TLDS = 'com|org|net|io|blog|dev|me|co|app|xyz|info|us|page|site';
-    function authorHtml(raw) {
-      let s = escHtml(raw);
-      // Substitute Alexis's retired Linq link for his GitHub Pages site
-      s = s.replace(/(?:https?:\/\/)?(?:www\.)?linqapp\.com\/abrignoni\/?/gi, 'abrignoni.github.io');
-      // full URLs
-      s = s.replace(/\bhttps?:\/\/[^\s{}()]+/g, u =>
-        `<a href="${u}" target="_blank" rel="noopener noreferrer">${u.replace(/^https?:\/\//, '')}</a>`);
-      // bare domains (not part of an email: must be preceded by start/space/brace/paren)
-      s = s.replace(new RegExp(`(^|[\\s{(])((?:[a-z0-9-]+\\.)+(?:${SITE_TLDS})(?:\\/[^\\s{}()]*)?)`, 'gi'),
-        (m, pre, dom) => `${pre}<a href="https://${dom}" target="_blank" rel="noopener noreferrer">${dom}</a>`);
-      const isAlexis = /alexis(?:\s*'?brigs'?)?\s*brignoni|@?alexisbrignoni|@abrignoni/i.test(raw);
-      const hasSite = /<a\s/.test(s) || /\{[^}]*\}/.test(raw);
-      if (isAlexis && !hasSite) {
-        s += ` {<a href="https://abrignoni.github.io" target="_blank" rel="noopener noreferrer">abrignoni.github.io</a>}`;
-      }
-      return s;
-    }
-
-    function buildRow(a, idx) {
-      const toolLabel = TOOLS.find(t => t.id === a.toolId)?.name || a.toolId;
-      // An empty list here means output_types was explicitly 'none' (an absent
-      // key defaults to all types in the parser) — show a muted 'none' pill so
-      // it reads as "no report output by design", not a parsing gap.
-      const outputBadges = a.outputTypes.length
-        ? a.outputTypes.map(t =>
-            `<span class="lp-output-badge ${escHtml(t.toLowerCase())}">${escHtml(t)}</span>`
-          ).join('')
-        : `<span class="lp-output-badge none">none</span>`;
-      const pathsHtml = a.paths.length
-        ? `<button class="lp-paths-toggle" onclick="togglePaths(this)" aria-expanded="false">
-            <i class="ti ti-file-code" aria-hidden="true"></i>${a.paths.length} path${a.paths.length > 1 ? 's' : ''}
-           </button>
-           <div class="lp-paths-list">
-             ${a.paths.map(p => `<div class="lp-path-item">${escHtml(p)}</div>`).join('')}
-           </div>` : '';
-      const sampleHtml = a.sampleData.length
-        ? `<button class="lp-paths-toggle" onclick="togglePaths(this)" aria-expanded="false">
-            <i class="ti ti-flask" aria-hidden="true"></i>${a.sampleData.length} sample${a.sampleData.length > 1 ? 's' : ''}
-           </button>
-           <div class="lp-sample-list">
-             ${a.sampleData.map(s => `<div class="lp-sample-item"><span class="lp-sample-key">${escHtml(s.key)}</span><span class="lp-sample-sep">·</span><span class="lp-sample-val">${escHtml(s.value)}</span></div>`).join('')}
-           </div>` : '';
-
-      const ghBase = `https://github.com/${TOOLS.find(t => t.id === a.toolId)?.repo}/blob/main/${ARTIFACTS_PATH}/${escHtml(a.filename)}`;
-      const platformIds = a.platforms.map(p => PLATFORM_IDS[p]).join(' ');
-      const platformsHtml = a.platforms.length
-        ? `<div class="lp-platforms">${a.platforms.map(p => `<span class="lp-platform">${escHtml(p)}</span>`).join('')}</div>`
-        : '';
-
-      return `<tr data-tool="${escHtml(a.toolId)}" data-category="${escHtml(a.category)}" data-updated="${escHtml(a.lastUpdated)}" data-platforms="${escHtml(platformIds)}" data-search="${escHtml((a.name + ' ' + a.category + ' ' + a.description + ' ' + a.author + ' ' + a.paths.join(' ') + ' ' + a.sampleData.map(s => s.key + ' ' + s.value).join(' ') + ' ' + a.filename + ' ' + a.lastUpdated + ' ' + a.platforms.join(' ')).toLowerCase())}">
-        <td>
-          <div class="lp-art-name"><a href="${ghBase}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color=''">${escHtml(a.name)}</a></div>
-          ${a.description ? `<div class="lp-art-desc">${escHtml(a.description)}</div>` : ''}
-          ${a.author ? `<div class="lp-art-author"><i class="ti ti-user" aria-hidden="true"></i><span>${authorHtml(a.author)}</span></div>` : ''}
-          ${pathsHtml}
-          ${sampleHtml}
-        </td>
-        <td class="lp-col-tool"><span class="lp-tool-tag ${escHtml(a.toolId)}">${escHtml(toolLabel)}</span></td>
-        <td class="lp-col-os">${platformsHtml || '<span class="lp-os-none">Not set</span>'}</td>
-        <td style="font-size:.82rem;color:var(--muted)">${escHtml(a.category)}</td>
-        <td class="lp-col-types"><div class="lp-output-types">${outputBadges}</div></td>
-        <td class="lp-updated lp-col-updated">${a.lastUpdated ? escHtml(a.lastUpdated) : '<span class="lp-updated-none">—</span>'}</td>
-      </tr>`;
-    }
-
-    function populateCategorySelect(artifacts) {
-      const cats = [...new Set(artifacts.map(a => a.category))].sort();
-      const sel = document.getElementById('cat-select');
-      cats.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c; opt.textContent = c;
-        sel.appendChild(opt);
-      });
-    }
-
-    function applyFilters() {
-      const rows = document.querySelectorAll('#artifacts-tbody tr[data-tool]');
-      let visible = 0;
-      const visibleCats = new Set();
-      const visibleTools = new Set();
-      // The OS filter applies only while DLEAPP is selected (see setTool).
-      const osOn = activeTool === 'dleapp';
-      document.getElementById('os-filter').classList.toggle('visible', osOn);
-      document.querySelector('.lp-table').classList.toggle('os-view', osOn);
-      const osCounts = { all: 0, windows: 0, macos: 0, linux: 0, device: 0, unset: 0 };
-      rows.forEach(row => {
-        const toolMatch = activeTool === 'all' || row.dataset.tool === activeTool;
-        const catMatch = activeCategory === 'all' || row.dataset.category === activeCategory;
-        const searchMatch = !searchQuery || row.dataset.search.includes(searchQuery);
-        const ids = row.dataset.platforms ? row.dataset.platforms.split(' ') : [];
-        if (osOn && toolMatch && catMatch && searchMatch) {
-          osCounts.all++;
-          if (ids.length) ids.forEach(id => { osCounts[id]++; }); else osCounts.unset++;
-        }
-        const osMatch = !osOn || activeOs === 'all'
-          || (activeOs === 'unset' ? ids.length === 0 : ids.includes(activeOs));
-        const show = toolMatch && catMatch && searchMatch && osMatch;
-        row.classList.toggle('hidden', !show);
-        if (show) {
-          visible++;
-          visibleCats.add(row.dataset.category);
-          visibleTools.add(row.dataset.tool);
-        }
-      });
-
-      if (osOn) {
-        document.querySelectorAll('.lp-os-btn').forEach(btn => {
-          const id = btn.dataset.os;
-          let n = btn.querySelector('.n');
-          if (!n) { n = document.createElement('span'); n.className = 'n'; btn.appendChild(n); }
-          n.textContent = osCounts[id].toLocaleString();
-          if (id === 'unset') btn.hidden = osCounts.unset === 0 && activeOs !== 'unset';
-        });
-      }
-
-      const statColor = activeTool === 'all' ? 'var(--gold-text)' : `var(--color-${activeTool}-text)`;
-
-      const meta = document.getElementById('results-meta');
-      meta.innerHTML = `Showing <span style="color: ${statColor}; transition: color .3s;">${visible}</span> of <span style="color: ${statColor}; transition: color .3s;">${allArtifacts.length}</span> artifacts`;
-      document.getElementById('no-results').classList.toggle('visible', visible === 0 && allArtifacts.length > 0);
-
-      const isFiltered = activeTool !== 'all' || activeCategory !== 'all' || searchQuery || (osOn && activeOs !== 'all');
-      document.getElementById('stat-total').textContent = visible.toLocaleString();
-      document.getElementById('stat-categories').textContent = visibleCats.size.toLocaleString();
-      document.getElementById('stat-tools').textContent = visibleTools.size.toLocaleString();
-      document.getElementById('stat-filtered-label').style.display = isFiltered ? 'block' : 'none';
-
-      document.querySelectorAll('.lp-artifact-stat-num').forEach(el => {
-        el.style.color = statColor;
-        el.style.transition = 'color .3s';
-      });
-    }
-
-    let currentSort = { key: 'name', dir: 'asc' };
-
-    function sortArtifacts(list) {
-      const { key, dir } = currentSort;
-      const mul = dir === 'asc' ? 1 : -1;
-      return [...list].sort((a, b) => {
-        if (key === 'updated') {
-          const av = a.lastUpdated || '', bv = b.lastUpdated || '';
-          if (av !== bv) {
-            if (!av) return 1;               // artifacts with no date always sort last
-            if (!bv) return -1;
-            return (av < bv ? -1 : 1) * mul;
-          }
-          return a.name.localeCompare(b.name); // tie-break by name
-        }
-        if (key === 'os') {
-          // Windows, macOS, Linux, Device order; artifacts with no value last.
-          const rank = x => x.platforms.length
-            ? x.platforms.map(p => PLATFORM_ORDER.indexOf(p)).join('.') : '9';
-          const ra = rank(a), rb = rank(b);
-          if (ra !== rb) return (ra < rb ? -1 : 1) * mul;
-          return a.name.localeCompare(b.name);
-        }
-        if (key === 'tool') {
-          // Tool name, then operating system (Windows, macOS, Linux, Device; artifacts
-          // with none last), then artifact name.
-          const tl = id => TOOLS.find(t => t.id === id)?.name || id;
-          const byTool = tl(a.toolId).localeCompare(tl(b.toolId));
-          if (byTool) return byTool * mul;
-          const rank = x => x.platforms.length
-            ? x.platforms.map(p => PLATFORM_ORDER.indexOf(p)).join('.') : '9';
-          const ra = rank(a), rb = rank(b);
-          if (ra !== rb) return (ra < rb ? -1 : 1) * mul;
-          return a.name.localeCompare(b.name);
-        }
-        return a.name.localeCompare(b.name) * mul;
-      });
-    }
-
-    function updateSortIndicators() {
-      document.querySelectorAll('.lp-table th[data-sort]').forEach(th => {
-        const active = th.dataset.sort === currentSort.key;
-        th.classList.toggle('sorted', active);
-        th.setAttribute('aria-sort', active ? (currentSort.dir === 'asc' ? 'ascending' : 'descending') : 'none');
-        const ind = th.querySelector('.lp-sort-ind');
-        // active column shows a directional arrow; other sortable columns show
-        // the neutral up/down "sortable" icon (same Tabler family + size)
-        if (ind) {
-          const icon = !active ? 'ti-arrows-sort'
-            : currentSort.dir === 'asc' ? 'ti-arrow-up' : 'ti-arrow-down';
-          ind.className = `lp-sort-ind ti ${icon}`;
-        }
-      });
-    }
-
-    function renderRows() {
-      document.getElementById('artifacts-tbody').innerHTML =
-        sortArtifacts(allArtifacts).map((a, i) => buildRow(a, i)).join('');
-      updateSortIndicators();
-      applyFilters();
-    }
-
-    function setSort(key) {
-      if (currentSort.key === key) {
-        currentSort.dir = currentSort.dir === 'asc' ? 'desc' : 'asc';
-      } else {
-        currentSort.key = key;
-        currentSort.dir = key === 'updated' ? 'desc' : 'asc'; // dates default to newest-first
-      }
-      renderRows();
-    }
-
-    function renderAll() {
-      populateCategorySelect(allArtifacts);
-      const cats = new Set(allArtifacts.map(a => a.category));
-      document.getElementById('stat-total').textContent = allArtifacts.length.toLocaleString();
-      document.getElementById('stat-categories').textContent = cats.size.toLocaleString();
-
-      // "Catalog last updated" = most recent last_update_date across all
-      // artifacts, ignoring any date past today (a few artifacts carry typo'd
-      // future dates that would otherwise skew the stamp).
-      const today = new Date().toISOString().slice(0, 10);
-      const maxDate = allArtifacts.reduce((m, a) =>
-        (a.lastUpdated && a.lastUpdated <= today && a.lastUpdated > m ? a.lastUpdated : m), '');
-      const cu = document.getElementById('catalog-updated');
-      if (cu && maxDate) cu.textContent = `Catalog last updated ${maxDate}`;
-
-      document.getElementById('progress-wrap').style.display = 'none';
-      renderRows();
-    }
-
-    // Generic collapsible toggle — flips the button's next sibling (paths list,
-    // sample list, …) open/closed. Each button keeps its own icon.
-    function togglePaths(btn) {
-      const list = btn.nextElementSibling;
-      const open = list.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open);
-    }
-
-    // ── INIT ─────────────────────────────────────────────────────────────────
-
-    async function init() {
-      const errContainer = document.getElementById('error-container');
-      const toolErrors = [];
-
-      const results = await Promise.allSettled(TOOLS.map(fetchToolArtifacts));
-
-      results.forEach((r, i) => {
-        if (r.status === 'fulfilled') {
-          allArtifacts.push(...r.value);
-        } else {
-          toolErrors.push({ tool: TOOLS[i], reason: r.reason?.message || 'Unknown error' });
-        }
-      });
-
-      if (toolErrors.length) {
-        errContainer.insertAdjacentHTML('beforeend', toolErrors.map(e =>
-          `<div class="lp-tool-error"><i class="ti ti-alert-circle"></i>
-           Could not load <strong>${escHtml(e.tool.name)}</strong> artifacts: ${escHtml(e.reason)}.
-           <a href="https://github.com/${escHtml(e.tool.repo)}/tree/main/${ARTIFACTS_PATH}" target="_blank" rel="noopener noreferrer" style="color: var(--gold-text);margin-left:.5rem">View on GitHub →</a></div>`
-        ).join(''));
-      }
-
-      if (allArtifacts.length === 0) {
-        document.getElementById('progress-wrap').style.display = 'none';
-        document.getElementById('artifacts-tbody').innerHTML =
-          `<tr><td colspan="5" style="text-align:center;padding:3rem;font-family:var(--font-mono);font-size:.8rem;color:var(--muted)">No artifacts loaded. <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" style="color: var(--gold-text)">View on GitHub →</a></td></tr>`;
-        return;
-      }
-
-      renderAll();
-      applyDeepLink();
-    }
-
-    // Pre-filter from a deep link: ?tool= and ?os= (see syncUrl), and ?q= (e.g.
-    // arriving from the global navbar search)
-    function applyDeepLink() {
-      const params = new URLSearchParams(location.search);
-      const tool = params.get('tool');
-      if (tool) {
-        setTool(tool.toLowerCase());
-        if (activeTool === 'dleapp') setOs((params.get('os') || 'all').toLowerCase());
-        applyFilters();
-      }
-      const q = params.get('q');
-      if (!q) return;
-      searchQuery = q.trim().toLowerCase();
-      const input = document.getElementById('search-input');
-      if (input) input.value = q;
-      applyFilters();
-      if (input) input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    // ── EVENT LISTENERS ──────────────────────────────────────────────────────
-
-    // Keep the tool and OS choice in the address bar (?tool=dleapp&os=macos) so a
-    // filtered view can be linked. Other parameters (such as ?q=) are left alone.
-    function syncUrl() {
-      const params = new URLSearchParams(location.search);
-      if (activeTool === 'all') params.delete('tool'); else params.set('tool', activeTool);
-      if (activeTool === 'dleapp' && activeOs !== 'all') params.set('os', activeOs); else params.delete('os');
-      const qs = params.toString();
-      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
-    }
-
-    function setTool(tool) {
-      if (!TOOLS.some(t => t.id === tool)) tool = 'all';
-      activeTool = tool;
-      document.querySelectorAll('.lp-tool-filter .lp-tool-btn').forEach(b =>
-        b.classList.toggle('active', b.dataset.tool === tool));
-      if (tool !== 'dleapp') setOs('all');
-      // The OS column exists only in the DLEAPP view; leaving it while sorted by OS
-      // falls back to sorting by name. Returns true when the rows need re-sorting.
-      if (tool !== 'dleapp' && currentSort.key === 'os') {
-        currentSort = { key: 'name', dir: 'asc' };
-        return true;
-      }
-      return false;
-    }
-
-    function setOs(os) {
-      const ids = ['all', 'unset', ...Object.values(PLATFORM_IDS)];
-      activeOs = ids.includes(os) ? os : 'all';
-      document.querySelectorAll('.lp-os-btn').forEach(b =>
-        b.classList.toggle('active', b.dataset.os === activeOs));
-    }
-
-    document.querySelectorAll('.lp-tool-filter .lp-tool-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const resort = setTool(btn.dataset.tool);
-        syncUrl();
-        if (resort) renderRows(); else applyFilters();
-      });
+      };
+      if (activeDownloads < MAX_CONCURRENT_FILES) run(); else downloadQueue.push(run);
     });
+  }
 
-    document.querySelectorAll('.lp-os-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        setOs(btn.dataset.os);
-        syncUrl();
-        applyFilters();
-      });
-    });
-
-    document.querySelectorAll('.lp-table th[data-sort]').forEach(th => {
-      th.addEventListener('click', () => setSort(th.dataset.sort));
-    });
-
-    document.getElementById('cat-select').addEventListener('change', e => {
-      activeCategory = e.target.value;
-      applyFilters();
-    });
-
-    document.getElementById('search-input').addEventListener('input', e => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      applyFilters();
-    });
-
-    // Mobile menu
-    const hamburger = document.getElementById('lp-hamburger');
-    const mobileMenu = document.getElementById('lp-mobile-menu');
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-    });
-    function closeMobileMenu() {
-      hamburger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-    }
-    document.addEventListener('click', e => {
-      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMobileMenu();
-    });
-
-    init();
-
-    // Recently added parsers — from data/recent-artifacts.json (regenerated by
-    // the daily snapshot Action). Strip stays hidden if the file is missing.
-    (async function () {
+  async function fetchTool(tool) {
+    const listRes = await fetch(`${API}/repos/${tool.repo}/contents/${ARTIFACTS_PATH}`);
+    if (!listRes.ok) throw new Error(`HTTP ${listRes.status}`);
+    const files = await listRes.json();
+    if (!Array.isArray(files)) throw new Error('Unexpected response');
+    const pyFiles = files.filter(f => f.name.endsWith('.py') && f.name !== '__init__.py' && f.type === 'file');
+    totalFiles += pyFiles.length;
+    const found = [];
+    let failed = 0;
+    await Promise.all(pyFiles.map(async f => {
       try {
-        const res = await fetch('/data/recent-artifacts.json');
-        if (!res.ok) return;
-        const data = await res.json();
-        const items = (data.items || []).slice(0, 12);
-        if (!items.length) return;
-        const daysAgo = (iso) => {
-          const d = Math.max(0, Math.round((Date.now() - new Date(iso + 'T00:00:00Z')) / 86400000));
-          return d === 0 ? 'today' : d === 1 ? '1d ago' : `${d}d ago`;
-        };
-        document.getElementById('recent-chips').innerHTML = items.map(i =>
-          `<a class="lp-recent-chip" href="?q=${encodeURIComponent(i.query)}" title="Search for ${i.name}">${i.name}<span class="t">${i.tool} · ${daysAgo(i.date)}</span></a>`
-        ).join('');
-        document.getElementById('recent-strip').style.display = 'block';
-      } catch (_) { /* strip stays hidden */ }
-    })();
-  </script>
-  <script>
-    (function() {
-      var btn = document.getElementById('lp-theme-toggle');
-      var icon = document.getElementById('lp-theme-icon');
-      var t = localStorage.getItem('lp-theme') || 'dark';
-      function apply(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        icon.className = theme === 'light' ? 'ti ti-moon' : 'ti ti-sun';
-      }
-      apply(t);
-      btn.addEventListener('click', () => { t = t === 'dark' ? 'light' : 'dark'; localStorage.setItem('lp-theme', t); apply(t); });
-    })();
-  </script>
+        const text = await limited(async () => {
+          const res = await fetch(f.download_url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.text();
+        });
+        parseFile(text, tool.id, f.name).forEach(a => found.push(a));
+      } catch (_) { failed++; } finally { updateProgress(); }
+    }));
+    // Counted, not hidden: a file that fails to download drops its artifacts from every count.
+    if (failed) alertLine(`${failed} of ${pyFiles.length} <strong>${esc(tool.name)}</strong> parser files could not be loaded, so the counts below are short. Reload the page to try again.`);
+    return found;
+  }
 
-</div>
-  <script>
-    // Footer active state
-    (function() {
-      var path = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-      document.querySelectorAll('.lp-footer-col a').forEach(function(a) {
-        var href = a.getAttribute('href') || '';
-        var ap = href.replace(/https:\/\/leapps\.org/, '').replace(/\/+$/, '') || '/';
-        if (ap === path) { a.style.color = 'var(--gold-text)'; a.setAttribute('aria-current', 'page'); }
-      });
-    })();
-  </script>
-  <script>
-    // Back to top button
-    (function() {
-      var btn = document.createElement('button');
-      btn.setAttribute('aria-label', 'Back to top');
-      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
-      btn.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;width:48px;height:48px;background:#F5C020;color:#0E0E0E;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s,background .2s;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.4);';
-      document.body.appendChild(btn);
-      function getScrollTop() { return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0; }
-      function onScroll() {
-        if (getScrollTop() > 200) { btn.style.opacity='1'; btn.style.pointerEvents='auto'; }
-        else { btn.style.opacity='0'; btn.style.pointerEvents='none'; }
+  // ── STATE ────────────────────────────────────────────────────────────────
+
+  let all = [], finished = false, page = 1, results = [];
+  const open = new Set();                     // records the reader has open, kept across redraws
+  const today = new Date().toISOString().slice(0, 10);
+  const state = { tool: 'all', os: '', cat: '', q: '', module: '', sort: 'updated', dir: -1, sorted: false };
+
+  // ?tool= ?os= ?q= ?cat= ?module= . A module is the parser's file name without .py.
+  (function readUrl() {
+    const p = new URLSearchParams(location.search);
+    const tool = (p.get('tool') || '').toLowerCase();
+    if (toolOf(tool)) state.tool = tool;
+    const os = (p.get('os') || '').toLowerCase();
+    if (state.tool === 'dleapp' && ['unset', ...Object.values(PLATFORM_IDS)].includes(os)) state.os = os;
+    state.q = (p.get('q') || '').trim();
+    state.cat = p.get('cat') || '';
+    state.module = (p.get('module') || '').replace(/\.py$/i, '');
+    $('query').value = state.q;
+  })();
+  function syncUrl() {
+    const p = new URLSearchParams(location.search);
+    const put = (k, v) => { if (v) p.set(k, v); else p.delete(k); };
+    put('tool', state.tool === 'all' ? '' : state.tool);
+    put('os', state.tool === 'dleapp' ? state.os : '');
+    put('q', state.q); put('cat', state.cat); put('module', state.module);
+    const qs = p.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+
+  // ── FILTER AND SORT ──────────────────────────────────────────────────────
+
+  function prepare(a) {
+    const mod = a.filename.replace(/\.py$/, '');
+    a.mod = mod;
+    a.id = `${a.toolId}/${mod}/${a.key}`;
+    a.names = [norm(a.name), norm(mod)];
+    a.bases = a.paths.map(p => norm(p.split('/').pop()));
+    a.find = [a.name, a.category, a.description, a.author, a.filename, a.lastUpdated, toolOf(a.toolId).name, ...a.paths, ...a.platforms,
+      ...a.sampleData.map(s => s.key + ' ' + s.value)].map(norm).join(' ');
+    return a;
+  }
+  // Best match: the parser or artifact named exactly, then a name that starts that way,
+  // then a name that has it, then a path that ends in that file, then everything else.
+  function rank(a, q, base) {
+    if (a.names.some(n => n === q || n === base)) return 0;
+    if (a.names.some(n => n.startsWith(base))) return 1;
+    if (a.names.some(n => n.includes(base))) return 2;
+    return a.bases.some(b => b === q) ? 3 : 4;
+  }
+  // A few parsers carry a date in the future. They sort with the undated ones, at the end.
+  const when = a => (a.lastUpdated && a.lastUpdated <= today ? a.lastUpdated : '');
+  function compare(a, b) {
+    let d = 0;
+    if (state.sort === 'updated') {
+      const x = when(a), y = when(b);
+      if (!x !== !y) return x ? -1 : 1;
+      d = x < y ? -1 : x > y ? 1 : 0;
+    } else if (state.sort === 'name') d = a.name.localeCompare(b.name);
+    else if (state.sort === 'category') d = a.category.localeCompare(b.category);
+    else if (state.sort === 'tool') {
+      const os = x => x.platforms.map(p => Object.keys(PLATFORM_IDS).indexOf(p)).join('.') || '9';
+      d = toolOf(a.toolId).name.localeCompare(toolOf(b.toolId).name) || os(a).localeCompare(os(b));
+    }
+    return d * state.dir || a.name.localeCompare(b.name);
+  }
+  const matchesOs = (a, os) => !os || (os === 'unset' ? !a.platforms.length : a.platforms.some(p => PLATFORM_IDS[p] === os));
+
+  function update() {
+    const words = terms(state.q), q = norm(state.q), base = stem(state.q);
+    const base1 = all.filter(a => (state.tool === 'all' || a.toolId === state.tool)
+      && (!state.module || a.mod.toLowerCase() === state.module.toLowerCase())
+      && (!state.q || (words.length && words.every(w => a.find.includes(w)))));
+    fillCategories();
+    const inCat = base1.filter(a => !state.cat || a.category === state.cat);
+    fillOs(inCat);
+    results = inCat.filter(a => matchesOs(a, state.os));
+    results.sort((a, b) => (state.q && !state.sorted ? rank(a, q, base) - rank(b, q, base) : 0) || compare(a, b));
+    draw();
+  }
+  function fillCategories() {
+    const names = [...new Set(all.filter(a => state.tool === 'all' || a.toolId === state.tool).map(a => a.category))].sort((a, b) => a.localeCompare(b));
+    if (finished && state.cat && !names.includes(state.cat)) state.cat = '';
+    if (state.cat && !names.includes(state.cat)) names.push(state.cat);
+    $('cat').innerHTML = '<option value="">All categories</option>' + names.map(n => `<option>${esc(n)}</option>`).join('');
+    $('cat').value = state.cat;
+  }
+  function fillOs(list) {
+    const on = state.tool === 'dleapp', sel = $('os');
+    sel.hidden = !on;
+    sel.closest('.formrow').classList.toggle('platform', on);
+    if (!on) return;
+    const opts = [['', 'All platforms'], ['windows', 'Windows'], ['macos', 'macOS'], ['linux', 'Linux'], ['device', 'Devices (TVs, cameras, doorbells)'], ['unset', 'Not set']];
+    sel.innerHTML = opts.map(([id, label]) => {
+      const n = list.filter(a => matchesOs(a, id)).length;
+      return id === 'unset' && !n && state.os !== 'unset' ? '' : `<option value="${id}">${label}${id ? ` (${num(n)})` : ''}</option>`;
+    }).join('');
+    sel.value = state.os;
+  }
+
+  // ── RENDER ───────────────────────────────────────────────────────────────
+
+  // Render an author string: link any site/URL it contains, and — matching
+  // the convention where authors embed a {site}/(site) — append Alexis
+  // Brignoni's site when his handle appears and no site is already present.
+  // Alexis's older Linq link-in-bio (linqapp.com/abrignoni) is rewritten to
+  // his current site (abrignoni.github.io) wherever it appears.
+  const SITE_TLDS = 'com|org|net|io|blog|dev|me|co|app|xyz|info|us|page|site';
+  function authorHtml(raw) {
+    let s = esc(raw);
+    // Substitute Alexis's retired Linq link for his GitHub Pages site
+    s = s.replace(/(?:https?:\/\/)?(?:www\.)?linqapp\.com\/abrignoni\/?/gi, 'abrignoni.github.io');
+    // full URLs
+    s = s.replace(/\bhttps?:\/\/[^\s{}()]+/g, u =>
+      `<a href="${u}" target="_blank" rel="noopener noreferrer">${u.replace(/^https?:\/\//, '')}</a>`);
+    // bare domains (not part of an email: must be preceded by start/space/brace/paren)
+    s = s.replace(new RegExp(`(^|[\\s{(])((?:[a-z0-9-]+\\.)+(?:${SITE_TLDS})(?:\\/[^\\s{}()]*)?)`, 'gi'),
+      (m, pre, dom) => `${pre}<a href="https://${dom}" target="_blank" rel="noopener noreferrer">${dom}</a>`);
+    const isAlexis = /alexis(?:\s*'?brigs'?)?\s*brignoni|@?alexisbrignoni|@abrignoni/i.test(raw);
+    const hasSite = /<a\s/.test(s) || /\{[^}]*\}/.test(raw);
+    if (isAlexis && !hasSite) {
+      s += ` {<a href="https://abrignoni.github.io" target="_blank" rel="noopener noreferrer">abrignoni.github.io</a>}`;
+    }
+    return s;
+  }
+
+
+  const pathList = paths => paths.map(p => `<code>${esc(p)}</code>`).join('');
+  function record(a) {
+    const tool = toolOf(a.toolId), post = RESEARCH[`${a.toolId}/${a.mod}`];
+    const src = `https://github.com/${tool.repo}/blob/main/${ARTIFACTS_PATH}/${encodeURIComponent(a.filename)}`;
+    const second = state.tool === 'dleapp' ? esc(a.platforms.join(', ') || 'Not set')
+      : `<img src="/logos/${tool.name}_icon.png" width="27" height="27" alt="">${tool.name}`;
+    const row = (label, html) => `<dt>${label}</dt><dd>${html}</dd>`;
+    return `<details class="entry" data-id="${esc(a.id)}"${open.has(a.id) ? ' open' : ''}><summary class="align"><b>${esc(a.name)}</b><span class="toolname">${second}</span><span class="category">${esc(a.category)}</span><time>${esc(a.lastUpdated || 'No date')}</time></summary>
+      <div class="record"><div><p>${esc(a.description || 'The parser has no description.')}</p><div class="sourcelinks"><a href="${src}" target="_blank" rel="noopener noreferrer">View ${esc(a.filename)}</a>${post ? `<a href="${postUrl(post)}">Read the research</a>` : ''}<a href="${moduleUrl(a.toolId, a.mod)}">Link to this parser</a></div></div>
+      <dl>${row('Source paths', !a.paths.length ? 'See the parser code' : a.paths.length <= 8 ? pathList(a.paths) : `${pathList(a.paths.slice(0, 6))}<details><summary>${a.paths.length - 6} more paths</summary>${pathList(a.paths.slice(6))}</details>`)}${
+        a.platforms.length ? row('Platform', esc(a.platforms.join(', '))) : ''}${
+        row('Output', a.outputTypes.length ? esc(a.outputTypes.join(', ').toUpperCase()) : 'No report output')}${
+        row('Author', a.author ? authorHtml(a.author) : 'See the parser code')}${
+        a.sampleData.length ? row('Samples', a.sampleData.map(s => `<code>${esc(s.key)}: ${esc(s.value)}</code>`).join('')) : ''}</dl></div></details>`;
+  }
+  function draw() {
+    const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE)), pager = document.querySelector('.pager');
+    page = Math.min(page, pages);
+    $('count').textContent = all.length || finished ? `${num(results.length)} artifact${results.length === 1 ? '' : 's'}${finished ? '' : ' so far'}` : '';
+    $('only').hidden = !state.module;
+    if (state.module) $('only').innerHTML = `Only the parser ${esc(state.module)}.py. <button type="button" data-act="all">Show all artifacts</button>`;
+    document.querySelectorAll('.toolgroup button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === state.tool)));
+    const best = state.q && !state.sorted;
+    $('order').querySelector('[value=best]')?.remove();
+    if (best) $('order').insertAdjacentHTML('afterbegin', '<option value="best">Best match</option>');
+    $('order').value = best ? 'best' : state.sort;
+    document.querySelectorAll('.colhead button').forEach(b => {
+      if (!best && b.dataset.sort === state.sort) b.dataset.dir = state.dir; else delete b.dataset.dir;
+    });
+    $('toolhead').textContent = state.tool === 'dleapp' ? 'Platform' : 'Tool';
+    $('records').innerHTML = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(record).join('')
+      || (finished ? '<p class="empty">No matching artifacts. <button type="button" data-act="reset">Clear filters</button></p>' : '');
+    pager.hidden = pages === 1;
+    pager.querySelector('span').textContent = `Page ${num(page)} of ${num(pages)}`;
+    pager.querySelector('.prev').disabled = page <= 1;
+    pager.querySelector('.next').disabled = page >= pages;
+  }
+  $('records').addEventListener('toggle', e => {
+    const id = e.target.dataset.id;
+    if (id) { if (e.target.open) open.add(id); else open.delete(id); }
+  }, true);
+
+  // ── CONTROLS ─────────────────────────────────────────────────────────────
+
+  function change(patch) { Object.assign(state, patch); page = 1; syncUrl(); update(); }
+  function reset() { $('query').value = ''; change({ tool: 'all', os: '', cat: '', q: '', module: '', sort: 'updated', dir: -1, sorted: false }); }
+  document.querySelector('.toolgroup').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) change({ tool: b.dataset.tool, os: '', module: '' });
+  });
+  $('query').addEventListener('input', e => change({ q: e.target.value.trim(), module: '' }));
+  $('cat').addEventListener('change', e => change({ cat: e.target.value }));
+  $('os').addEventListener('change', e => change({ os: e.target.value }));
+  $('order').addEventListener('change', e => change(e.target.value === 'best' ? { sorted: false } : { sort: e.target.value, dir: e.target.value === 'updated' ? -1 : 1, sorted: true }));
+  document.querySelector('.colhead').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const key = b.dataset.sort, again = key === state.sort && b.dataset.dir;
+    change({ sort: key, dir: again ? -state.dir : key === 'updated' ? -1 : 1, sorted: true });
+  });
+  document.querySelector('.clear').addEventListener('click', reset);
+  $('matches').addEventListener('click', e => {
+    const act = e.target.dataset.act;
+    if (act === 'reset') reset();
+    if (act === 'all') change({ module: '', tool: 'all' });
+  });
+  document.querySelector('.pager').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    page += b.classList.contains('next') ? 1 : -1;
+    draw();
+    $('matches').scrollIntoView({ block: 'start', behavior: 'instant' });
+    const first = document.querySelector('#records summary');
+    if (first) first.focus({ preventScroll: true });
+  });
+
+  // ── LOAD ─────────────────────────────────────────────────────────────────
+
+  async function init() {
+    draw();
+    // The tool named in the address loads first, so its records show up soonest.
+    const order = [...TOOLS].sort((a, b) => (b.id === state.tool) - (a.id === state.tool));
+    await Promise.all(order.map(async tool => {
+      try {
+        all.push(...(await fetchTool(tool)).map(prepare));
+        if (state.module && state.tool === tool.id) {
+          const first = all.find(a => a.toolId === tool.id && a.mod.toLowerCase() === state.module.toLowerCase());
+          if (first) open.add(first.id);
+        }
+        update();
+      } catch (err) {
+        alertLine(`Could not load <strong>${esc(tool.name)}</strong> artifacts: ${esc(err.message || 'Unknown error')}. <a href="https://github.com/${esc(tool.repo)}/tree/main/${ARTIFACTS_PATH}" target="_blank" rel="noopener noreferrer">View them on GitHub</a>`);
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.addEventListener('scroll', onScroll, { passive: true });
-      btn.addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
-        document.body.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-      btn.addEventListener('mouseover', function() { btn.style.background='#D4A010'; });
-      btn.addEventListener('mouseout', function() { btn.style.background='#F5C020'; });
-    })();
-  </script>
-  <script>
-    // Mobile search
-    (function() {
-      const input = document.getElementById('lp-mobile-search-input');
-      const results = document.getElementById('lp-mobile-search-results');
-      if (!input) return;
-      let debounce;
-      input.addEventListener('input', () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderMobileResults(input.value, data);
-        }, 200);
-      });
-      function renderMobileResults(query, data) {
-        const q = query.toLowerCase().trim();
-        if (!q) { results.style.display = 'none'; return; }
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 4);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        if (!posts.length && !arts.length && !pages.length) {
-          results.innerHTML = '<div class="lp-search-empty" style="padding:.75rem;color:var(--muted);font-family:var(--font-mono);font-size:.75rem;text-align:center;">No results found.</div>';
-          results.style.display = 'block'; return;
-        }
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => { html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`; });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => { html += `<a class="lp-search-item" href="${a.url}">${a.name}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${a.tool}</span></a>`; });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => { html += `<a class="lp-search-item" href="${p.url}">${p.title}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${p.page}</span></a>`; });
-        }
-        results.innerHTML = html;
-        results.style.display = 'block';
-      }
-    })();
-  </script>
-  <script src="/analytics.js?v=20261123" defer></script>
+    }));
+    finished = true;
+    $('loading').hidden = true;
+    if (!all.length) {
+      $('records').innerHTML = '<p class="empty">No artifacts loaded. <a class="underline" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">View them on GitHub</a></p>';
+      return;
+    }
+    update();
+    $('total').textContent = `${num(all.length)} definitions`;
+    const newest = all.reduce((m, a) => (when(a) > m ? when(a) : m), '');
+    $('snapshot').textContent = `${num(new Set(all.map(a => a.category)).size)} categories, read live from each tool’s source code. Newest parser date ${newest}. Released builds may differ.`;
+    $('snapshot').hidden = false;
+  }
+  init();
+
+  // Recently added parsers, from data/recent-artifacts.json (the daily snapshot Action writes it).
+  // The section stays hidden if the file is missing.
+  (async function () {
+    try {
+      const res = await fetch('/data/recent-artifacts.json');
+      if (!res.ok) return;
+      const items = ((await res.json()).items || []).slice(0, 12);
+      if (!items.length) return;
+      const ago = iso => {
+        const d = Math.max(0, Math.round((Date.now() - new Date(iso + 'T00:00:00Z')) / 86400000));
+        return d === 0 ? 'today' : d === 1 ? '1 day ago' : `${d} days ago`;
+      };
+      document.querySelector('#recent div').innerHTML = items.map(i =>
+        `<a href="${moduleUrl(i.tool.toLowerCase(), i.query)}">${esc(i.name)}<span>${esc(i.tool)} / ${ago(i.date)}</span></a>`).join('');
+      $('recent').hidden = false;
+    } catch (_) { /* stays hidden */ }
+  })();
+})();
+</script>
+<script src="/analytics.js?v=20261123" defer></script>
 </body>
 </html>

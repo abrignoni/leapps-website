@@ -4,15 +4,15 @@
 Three outputs, all rebuilt from the posts on every push to main (see
 .github/workflows/generate-blog.yml), so contributors never edit them by hand:
 
-    blog/posts/index.json   what blog.html fetches to build the card grid
+    blog/posts/index.json   what blog.html fetches to build the archive
     sitemap.xml             one <url> per post, so search engines can find them
-    blog.html               the same cards as real <a href> links in the markup
+    blog.html               the same posts as real <a href> links in the markup
 
-The last two exist because the card grid is built client-side. Without them a
+The last two exist because the archive is built client-side. Without them a
 post is reachable only by executing JavaScript and is absent from the sitemap,
 so nothing links to it and nothing lists it — which is how the whole blog
-stayed unindexed. The static cards are the initial content of #post-list; the
-grid script replaces them on load, so JS and no-JS readers see the same posts
+stayed unindexed. The static rows are the initial content of #post-list; the
+page script replaces them on load, so JS and no-JS readers see the same posts
 at the same URLs.
 
 The same script runs in --check mode on pull requests to validate a post's
@@ -182,19 +182,19 @@ def entry(path: Path, meta) -> dict:
 
 
 def post_url(slug: str) -> str:
-    """The canonical post URL — must match slugToUrl() in blog.html and the
+    """The canonical post URL — must match postUrl() in js/field.js and the
     canonical the Worker injects, or the sitemap would nominate a different
     URL than the page claims for itself."""
     return f"{SITE}/blog-post?post={quote(slug, safe='')}"
 
 
 def pretty_date(iso: str) -> str:
-    """"2026-07-02" -> "July 2, 2026", matching formatDate() in blog.html.
+    """"2026-07-02" -> "Jul 2, 2026", matching shortDate() in js/field.js.
     Spelled out rather than via strftime so the output can't shift with the
     locale of whatever runner builds the site."""
     from datetime import date
     d = date.fromisoformat(iso)
-    return f"{MONTHS[d.month - 1]} {d.day}, {d.year}"
+    return f"{MONTHS[d.month - 1][:3]} {d.day}, {d.year}"
 
 
 def replace_block(text: str, begin: str, end: str, body: str, name: str) -> str:
@@ -222,30 +222,19 @@ def sitemap_block(posts: list) -> str:
 
 
 def cards_block(posts: list) -> str:
-    """The crawlable equivalent of postCard() in blog.html."""
+    """The crawlable equivalent of row() in blog.html."""
     e = html.escape
     lines = []
     for p in posts:
         author = e(p["author"], quote=True)
+        tag = "Pinned" if p.get("pinned") else (p.get("tags") or ["LEAPPs"])[0]
         lines += [
-            f'      <a class="post-card" href="{e(post_url(p["slug"]), quote=True)}">',
-            '        <div class="post-card-meta">',
-            f'          <span class="date">{e(pretty_date(p["date"]))}</span>',
-            f'          <span class="card-author" data-author="{author}"'
-            f' title="More by {author}">{author}</span>',
+            f'      <a class="postrow" href="{e(post_url(p["slug"]), quote=True)}">'
+            f'<time datetime="{p["date"]}">{e(pretty_date(p["date"]))}</time>'
+            f'<div><h3>{e(p["title"])}</h3>'
+            f'<span data-author="{author}" title="More by {author}">{author}</span></div>'
+            f'<span class="tag">{e(tag)}</span></a>',
         ]
-        if p.get("pinned"):
-            lines.append('          <span class="pin-badge">Pinned</span>')
-        lines += [
-            '        </div>',
-            f'        <h2>{e(p["title"])}</h2>',
-            f'        <p>{e(p["excerpt"])}</p>',
-        ]
-        tags = p.get("tags") or []
-        if tags:
-            spans = "".join(f'<span class="tag">{e(t)}</span>' for t in tags)
-            lines.append(f'        <div class="post-card-tags">{spans}</div>')
-        lines.append('      </a>')
     return "\n".join(lines) + "\n" if lines else ""
 
 

@@ -27,776 +27,15 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
   <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
-  <meta name="theme-color" content="#F5C020" />
+  <meta name="theme-color" content="#11191F" />
   <meta name="author" content="Alexis Brignoni" />
   <meta name="google-site-verification" content="4NRgfrYq66eJKZVReVwQNbH_cyJI4bLQXXnrm8WuW9A" />
   <link rel="canonical" href="https://leapps.org/" />
   <link rel="alternate" type="application/rss+xml" title="LEAPPs Blog" href="https://leapps-api.4n6-198.workers.dev/blog/feed" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261214" />
-  <style>
-img { max-width: 100%; display: block; }
-.lp-hero {
-      padding: 4rem 2rem 3rem;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-.lp-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 70% at 30% 50%, rgba(245,192,32,.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-.lp-hero-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 3rem;
-      align-items: center;
-    }
-.lp-eyebrow {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--gold-text);
-      margin-bottom: 1.25rem;
-    }
-.lp-hero h1 {
-      font-family: var(--font-head);
-      font-size: clamp(3rem, 7vw, 5.5rem);
-      font-weight: 900;
-      line-height: .95;
-      letter-spacing: -.01em;
-      margin-bottom: 1.25rem;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-.lp-hero h1 span { color: var(--gold-text); }
-.lp-hero-sub {
-      max-width: 480px;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.7;
-      margin-bottom: 2rem;
-    }
-.lp-hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
-.lp-btn-primary {
-      background: var(--gold);
-      color: var(--on-gold) !important;
-      padding: .75rem 2rem;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      text-decoration: none !important;
-      display: inline-block;
-      transition: background .2s;
-      border: none;
-      cursor: pointer;
-    }
-.lp-btn-primary:hover { background: var(--gold-dk) !important; }
-.lp-btn-outline {
-      background: transparent;
-      color: var(--text) !important;
-      padding: .75rem 2rem;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      border: 1px solid var(--border);
-      text-decoration: none !important;
-      display: inline-block;
-      transition: border-color .2s, color .2s;
-      cursor: pointer;
-    }
-.lp-btn-outline:hover { border-color: var(--gold) !important; color: var(--gold-text) !important; }
-.lp-hero-logo img {
-      width: 320px;
-      height: auto;
-      border-radius: 16px;
-      opacity: .92;
-    }
-.lp-hero-bar {
-      max-width: 1100px;
-      margin: 3rem auto 0;
-      border-top: 1px solid var(--border);
-      padding-top: 2rem;
-      display: flex;
-      gap: 3rem;
-      flex-wrap: wrap;
-    }
-.lp-stat-num {
-      font-family: var(--font-head);
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--gold-text);
-    }
-.lp-stat-lbl {
-      font-size: .75rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: .25rem;
-    }
-#lp-root { margin: 0 8px; }
-.lp-section {
-      padding: 4rem 2rem;
-    }
-.lp-section-label {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--gold-text);
-      margin-bottom: .75rem;
-      display: block;
-    }
-.lp-section-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      margin-bottom: 2.5rem;
-      color: var(--text);
-    }
-.lp-blog-inner { max-width: 1100px; margin: 0 auto; }
-.lp-blog-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-.lp-blog-head .lp-section-title { margin-bottom: 0; }
-.lp-blog-alllink {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      white-space: nowrap;
-      transition: color .2s;
-    }
-.lp-blog-alllink:hover { color: var(--gold-text); }
-.lp-blog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-.lp-blog-card {
-      background: var(--off-black);
-      padding: 1.5rem;
-      text-decoration: none !important;
-      display: flex;
-      flex-direction: column;
-      gap: .6rem;
-      transition: background .2s;
-    }
-.lp-blog-card:hover { background: var(--surface); }
-.lp-blog-card-meta {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .05em;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-    }
-.lp-blog-card-meta .date { color: var(--gold-text); }
-.lp-blog-card h3 {
-      font-family: var(--font-head);
-      font-size: 1.2rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      line-height: 1.2;
-      color: var(--text);
-    }
-.lp-blog-card p {
-      font-size: .85rem;
-      color: var(--muted);
-      line-height: 1.6;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-.lp-blog-card-more {
-      margin-top: auto;
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .06em;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      transition: color .2s;
-    }
-.lp-blog-card:hover .lp-blog-card-more { color: var(--gold-text); }
-.lp-tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-.lp-tool-card {
-      background: var(--off-black);
-      padding: 1.75rem 1.5rem;
-      position: relative;
-      transition: background .2s;
-    }
-.lp-tool-card:hover { background: var(--surface); }
-.lp-tool-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .3s;
-    }
-.lp-tool-card:hover::before { transform: scaleX(1); }
-.lp-tool-tag {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .15em;
-      color: var(--gold-text);
-      text-transform: uppercase;
-      margin-bottom: .75rem;
-    }
-.lp-tool-name {
-      font-family: var(--font-head);
-      font-size: 1.6rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      margin-bottom: .5rem;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-    }
-.lp-tool-logo {
-      width: 2rem;
-      height: 2rem;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-.lp-tool-full {
-      font-size: .8rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-      line-height: 1.4;
-    }
-.lp-tool-desc {
-      font-size: .875rem;
-      color: #aaaaaa;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-.lp-tool-links { display: flex; gap: .5rem; flex-wrap: wrap; }
-.lp-tool-link {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .08em;
-      padding: .3rem .65rem;
-      border: 1px solid var(--border);
-      color: var(--muted) !important;
-      text-decoration: none !important;
-      transition: border-color .2s, color .2s;
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-    }
-.lp-tool-link:hover { border-color: var(--gold) !important; color: var(--gold-text) !important; }
-.lp-tool-card-ileapp { border-left: 2px solid var(--color-ileapp); }
-.lp-tool-card-ileapp .lp-tool-tag,
-    .lp-tool-card-ileapp .lp-tool-name { color: var(--color-ileapp-text); }
-.lp-tool-card-ileapp .lp-tool-link { border-color: rgba(var(--color-ileapp-rgb),.3) !important; color: var(--color-ileapp-text) !important; }
-.lp-tool-card-aleapp { border-left: 2px solid var(--color-aleapp); }
-.lp-tool-card-aleapp .lp-tool-tag,
-    .lp-tool-card-aleapp .lp-tool-name { color: var(--color-aleapp-text); }
-.lp-tool-card-aleapp .lp-tool-link { border-color: rgba(var(--color-aleapp-rgb),.3) !important; color: var(--color-aleapp-text) !important; }
-.lp-tool-card-rleapp { border-left: 2px solid var(--color-rleapp); }
-.lp-tool-card-rleapp .lp-tool-tag,
-    .lp-tool-card-rleapp .lp-tool-name { color: var(--color-rleapp-text); }
-.lp-tool-card-rleapp .lp-tool-link { border-color: rgba(var(--color-rleapp-rgb),.3) !important; color: var(--color-rleapp-text) !important; }
-.lp-tool-card-vleapp { border-left: 2px solid var(--color-vleapp); }
-.lp-tool-card-vleapp .lp-tool-tag,
-    .lp-tool-card-vleapp .lp-tool-name { color: var(--color-vleapp-text); }
-.lp-tool-card-vleapp .lp-tool-link { border-color: rgba(var(--color-vleapp-rgb),.3) !important; color: var(--color-vleapp-text) !important; }
-.lp-tool-card-lava { border-left: 2px solid var(--color-lava); }
-.lp-tool-card-lava .lp-tool-tag,
-    .lp-tool-card-lava .lp-tool-name { color: var(--color-lava-text); }
-.lp-tool-card-lava .lp-tool-link {
-      border-color: rgba(var(--color-lava-rgb),.3) !important;
-      color: var(--color-lava-text) !important;
-    }
-.lp-tool-card-dleapp { border-left: 2px solid var(--color-dleapp); }
-.lp-tool-card-dleapp .lp-tool-tag,
-    .lp-tool-card-dleapp .lp-tool-name { color: var(--color-dleapp-text); }
-.lp-tool-card-dleapp .lp-tool-link { border-color: rgba(var(--color-dleapp-rgb),.3) !important; color: var(--color-dleapp-text) !important; }
-.lp-tool-card-gleapp { border-left: 2px solid var(--color-gleapp); }
-.lp-tool-card-gleapp .lp-tool-tag,
-    .lp-tool-card-gleapp .lp-tool-name { color: var(--color-gleapp-text); }
-.lp-tool-card-gleapp .lp-tool-link { border-color: rgba(var(--color-gleapp-rgb),.3) !important; color: var(--color-gleapp-text) !important; }
-.lp-tool-card-batch { border-left: 2px solid #1FB8A6; }
-.lp-tool-card-batch .lp-tool-tag,
-    .lp-tool-card-batch .lp-tool-name { color: #1FB8A6; }
-.lp-tool-card-batch .lp-tool-link { border-color: rgba(31,184,166,.3) !important; color: #1FB8A6 !important; }
-.lp-features {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 3rem 2rem;
-    }
-.lp-features-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 2.5rem;
-    }
-.lp-feature-item { display: flex; gap: 1rem; align-items: flex-start; }
-.lp-feature-icon {
-      width: 40px;
-      height: 40px;
-      background: rgba(245,192,32,.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 1.2rem;
-      color: var(--gold-text);
-    }
-.lp-feature-item h3 {
-      font-family: var(--font-head);
-      font-size: 1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      margin-bottom: .35rem;
-      color: var(--text);
-    }
-.lp-feature-item p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
-.lp-lava {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 4rem 2rem;
-    }
-.lp-lava-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-.lp-lava-tag {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--gold-text);
-      margin-bottom: .75rem;
-      display: block;
-    }
-.lp-lava-inner h2 {
-      font-family: var(--font-head);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 1;
-      margin-bottom: 1.25rem;
-      color: var(--text);
-    }
-.lp-lava-inner p { color: var(--muted); margin-bottom: 1.25rem; font-size: .95rem; line-height: 1.7; }
-.lp-lava-terminal {
-      background: var(--off-black);
-      border: 1px solid var(--border);
-      padding: 1.5rem;
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      line-height: 1.9;
-    }
-.lp-lava-label {
-      font-size: .75rem;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-.lp-lava-row {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding: .4rem 0;
-    }
-.lp-lava-row:last-of-type { border-bottom: none; }
-.lp-lava-key { color: var(--gold-text); }
-.lp-lava-val { color: #aaaaaa; }
-.lp-lava-footer { margin-top: 1rem; font-size: .75rem; color: var(--muted); letter-spacing: .1em; }
-.lp-lava-screenshot {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0,0,0,.5);
-    }
-.lp-lava-screenshot img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-.lp-dl-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2.5rem;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
-      align-items: center;
-    }
-.lp-dl-card h3 {
-      font-family: var(--font-head);
-      font-size: 1.75rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      margin-bottom: .5rem;
-      color: var(--text);
-    }
-.lp-dl-card p { color: var(--muted); font-size: .9rem; max-width: 500px; }
-.lp-version-badge {
-      background: rgba(245,192,32,.15);
-      border: 1px solid rgba(245,192,32,.3);
-      color: var(--gold-text);
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      padding: .3rem .75rem;
-      letter-spacing: .1em;
-      display: inline-block;
-      margin-bottom: 1rem;
-    }
-.lp-dl-os { display: flex; gap: .75rem; margin-top: 1.5rem; flex-wrap: wrap; }
-.lp-dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      background: var(--off-black);
-      border: 1px solid var(--border);
-      padding: .6rem 1rem;
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      color: var(--text) !important;
-      text-decoration: none !important;
-      transition: border-color .2s, color .2s;
-    }
-.lp-dl-btn:hover { border-color: var(--gold) !important; color: var(--gold-text) !important; }
-.lp-mailing {
-      padding: 5rem 2rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      border-top: 1px solid var(--border);
-    }
-.lp-mailing::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(245,192,32,.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-.lp-mailing-inner { max-width: 580px; margin: 0 auto; position: relative; }
-.lp-mailing h2 {
-      font-family: var(--font-head);
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 1;
-      margin-bottom: 1rem;
-      color: var(--text);
-    }
-.lp-mailing h2 span { color: var(--gold-text); }
-.lp-mailing-intro { color: var(--muted); font-size: .95rem; line-height: 1.7; margin-bottom: 1.75rem; }
-.lp-mail-perks { display: flex; justify-content: center; gap: 2.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
-.lp-mail-perk { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--muted); }
-.lp-mail-perk i { color: var(--gold-text); font-size: 1rem; }
-.lp-mailjet-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.5rem 2rem;
-    }
-.lp-mailjet-wrap iframe { display: block; width: 100%; border: none; }
-@media (max-width: 600px) {
-  .lp-mailjet-wrap { padding: 1rem; }
-  .lp-mailjet-wrap iframe { min-height: 160px; }
-}
-.lp-mail-note {
-      margin-top: 1rem;
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .1em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-.lp-faq-section { padding: 4rem 2rem; border-top: 1px solid var(--border); }
-.lp-faq-inner { max-width: 1100px; margin: 0 auto; }
-.lp-faq-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1px; background: var(--border); border: 1px solid var(--border);
-    }
-.lp-faq-item { background: var(--off-black); }
-.lp-faq-trigger {
-      width: 100%; background: none; border: none;
-      padding: 1.1rem 1.25rem;
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 1rem; cursor: pointer; text-align: left;
-      border-bottom: 1px solid var(--border); transition: background .2s;
-    }
-.lp-faq-trigger:hover { background: var(--surface); }
-.lp-faq-trigger.open { background: var(--surface); }
-.lp-faq-q { font-size: .9rem; font-weight: 600; color: var(--text); line-height: 1.4; }
-.lp-faq-trigger.open .lp-faq-q { color: var(--gold-text); }
-.lp-faq-chev { color: var(--muted); font-size: .9rem; flex-shrink: 0; margin-top: 2px; transition: transform .25s; }
-.lp-faq-trigger.open .lp-faq-chev { transform: rotate(180deg); color: var(--gold-text); }
-.lp-faq-answer {
-      display: none; padding: 1rem 1.25rem 1.25rem;
-      font-size: .85rem; color: var(--muted); line-height: 1.7;
-      border-bottom: 1px solid var(--border); background: var(--surface);
-    }
-.lp-faq-answer.open { display: block; }
-.lp-faq-answer a { color: var(--gold-text); text-decoration: none; }
-.lp-faq-answer a:hover { text-decoration: underline; }
-.lp-faq-answer code { font-family: var(--font-mono); color: var(--gold-text); }
-@media (max-width: 640px) {
-  .lp-faq-grid { grid-template-columns: 1fr; }
-}
-.lp-mentions-section {
-      padding: 4rem 2rem;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-.lp-mentions-inner { max-width: 1100px; margin: 0 auto; }
-.lp-mentions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-.lp-mention-card {
-      background: var(--off-black);
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: .4rem;
-      position: relative;
-      transition: background .2s;
-      text-decoration: none !important;
-    }
-.lp-mention-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .3s;
-    }
-.lp-mention-card:hover { background: var(--surface); }
-.lp-mention-card:hover::before { transform: scaleX(1); }
-.lp-mention-category {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: var(--gold-text);
-    }
-.lp-mention-name {
-      font-family: var(--font-head);
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text);
-      line-height: 1.2;
-    }
-.lp-mention-desc {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      color: var(--muted);
-      margin-top: .1rem;
-    }
-.lp-mention-ext {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      color: var(--muted);
-      margin-top: auto;
-      padding-top: .5rem;
-      display: flex;
-      align-items: center;
-      gap: .3rem;
-    }
-.lp-people-strip { padding: 2rem; border-top: 1px solid var(--border); }
-.lp-people-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; }
-.lp-people-inner p { margin: 0; color: var(--muted); font-size: .95rem; }
-.lp-people-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
-.lp-people-links a { display: inline-flex; align-items: center; gap: .35rem; min-height: 24px; font-family: var(--font-mono); font-size: .8rem; color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
-.lp-whats-new {
-      max-width: 1100px;
-      margin: 2rem auto 0;
-      
-      opacity: 0;
-      transition: opacity .3s ease;
-    }
-.lp-whats-new.visible { opacity: 1; }
-.lp-whats-new.hidden { display: none; }
-.lp-whats-new-card {
-      background: var(--surface);
-      border: 1px solid rgba(245,192,32,.25);
-      border-left: 3px solid var(--gold);
-      padding: .85rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-.lp-whats-new-left { display: flex; align-items: center; gap: .85rem; }
-.lp-whats-new-icon { color: var(--gold-text); font-size: 1.1rem; flex-shrink: 0; }
-.lp-whats-new-eyebrow {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: var(--gold-text);
-      margin-bottom: .2rem;
-    }
-.lp-whats-new-main { font-size: .875rem; color: var(--text); }
-.lp-whats-new-main span { color: var(--gold-text); font-weight: 600; }
-.lp-whats-new-date {
-      color: var(--muted);
-      font-size: .75rem;
-      margin-top: .15rem;
-      font-family: var(--font-mono);
-    }
-.lp-whats-new-link {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      color: var(--gold-text) !important;
-      text-decoration: none !important;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      border: 1px solid rgba(245,192,32,.3);
-      padding: .35rem .85rem;
-      transition: background .2s;
-      flex-shrink: 0;
-    }
-.lp-whats-new-link:hover { background: rgba(245,192,32,.08) !important; }
-@media (max-width: 768px) {
-  .lp-hero-inner { grid-template-columns: 1fr; }
-  .lp-hero-logo { display: flex; justify-content: center; }
-  .lp-hero-logo img { width: 260px; }
-  .lp-hero-bar { justify-content: center; }
-  .lp-lava-inner { grid-template-columns: 1fr; }
-  .lp-dl-card { grid-template-columns: 1fr; }
-  .lp-faq-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 480px) {
-  .lp-hero { padding: 2.5rem 1rem; }
-  .lp-section { padding: 3rem 1rem; }
-}
-.lp-back-top {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      width: 48px;
-      height: 48px;
-      background: var(--gold);
-      color: var(--on-gold);
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .3s, background .2s;
-      z-index: 9999;
-      box-shadow: 0 4px 16px rgba(0,0,0,.4);
-      -webkit-tap-highlight-color: transparent;
-    }
-.lp-back-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-.lp-back-top:hover { background: var(--gold-dk); }
-@media (max-width: 768px) {
-  .lp-back-top { bottom: 1rem; right: 1rem; width: 44px; height: 44px; }
-}
-  .lp-video { margin: 3rem auto 0; max-width: 860px; }
-.lp-video video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--border); border-radius: 8px; }
-.lp-video figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); text-align: center; }
-.lp-video-dialog { margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); width: min(960px, 94vw); max-width: 94vw; }
-.lp-video-dialog::backdrop { background: rgba(0,0,0,.75); }
-.lp-video-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .5rem .5rem 1rem; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.lp-video-close { background: none; border: 1px solid var(--border); color: var(--text); cursor: pointer; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
-.lp-video-close:hover { border-color: var(--gold); color: var(--gold-text); }
-.lp-video-dialog video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
-.lp-dl-compact { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.lp-dl-compact .lp-dl-os { margin-top: 0; }
-.lp-dl-launcher { grid-template-columns: auto minmax(0, 1fr) auto; margin-bottom: 1.25rem; border-left: 2px solid var(--color-launcher); }
-.lp-dl-launcher > img { width: 88px; height: 88px; }
-.lp-dl-launcher h3 { color: var(--color-launcher-text); line-height: 1.15; margin-bottom: .6rem; }
-.lp-dl-launcher p { max-width: 560px; }
-.lp-dl-launcher p + p { margin-top: .6rem; font-size: .8rem; }
-.lp-dl-launcher .lp-dl-btn { border-color: rgba(var(--color-launcher-rgb),.4); color: var(--color-launcher-text) !important; }
-.lp-dl-launcher .lp-dl-btn:hover { border-color: var(--color-launcher) !important; color: var(--color-launcher-text) !important; }
-.lp-faq-item[hidden="until-found"] { position: absolute; width: 1px; height: 1px; overflow: hidden; }
-.lp-faq-more { display: inline-flex; align-items: center; gap: .5rem; min-height: 36px; margin-top: 1rem; padding: .4rem .9rem; background: none; border: 1px solid var(--border); color: var(--text); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; cursor: pointer; }
-.lp-faq-more[hidden] { display: none; }
-.lp-faq-more:hover { border-color: var(--gold); color: var(--gold-text); }
-.lp-faq-more.open i { transform: rotate(180deg); }
-/* Phone layout: same content, less empty space. */
-@media (max-width: 600px) {
-  .lp-hero-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; margin-top: 1.5rem; padding-top: 1.25rem; }
-  .lp-hero-bar > p { grid-column: 1 / -1; }
-  .lp-stat-num { font-size: 1.6rem; }
-  .lp-tool-card { padding: 1rem; }
-  .lp-tool-tag { margin-bottom: .35rem; }
-  .lp-tool-name { font-size: 1.35rem; margin-bottom: .2rem; }
-  .lp-tool-logo { width: 1.6rem; height: 1.6rem; }
-  .lp-tool-full { margin-bottom: .45rem; }
-  .lp-tool-desc { line-height: 1.5; margin-bottom: .65rem; }
-  .lp-features { padding: 2rem 1rem; }
-  .lp-features-inner { gap: 1.25rem; }
-  .lp-dl-compact, .lp-dl-launcher { grid-template-columns: minmax(0, 1fr); }
-  .lp-mentions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lp-mention-card { padding: .85rem; }
-  .lp-mention-ext { display: none; }
-}
-</style>
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('lp-theme')||'dark');</script>
+  <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/field.css?v=20261215" />
+  <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -859,578 +98,120 @@ img { max-width: 100%; display: block; }
   </script>
 </head>
 <body>
-<a class="lp-skip-link" href="#main">Skip to content</a>
-<div id="lp-root">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav id="mainnav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="#tools">Tools</a><a href="/artifacts">Artifacts</a><a href="/blog">Blog</a><a href="/docs">Docs</a><a href="/about#contributors">Community</a><a class="menu-only" href="/releases">Releases</a><a class="menu-only" href="/stats">Stats</a><a class="menu-only" href="/changelog">Changelog</a><a class="menu-only" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <a class="gh" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <button type="button" class="find"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> Search</button>
+  <button type="button" class="theme-switch" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.5 4.5l2 2m11 11 2 2m-15 0 2-2m11-11 2-2"/></g><path class="moon" d="M20.3 14a8.74 8.74 0 0 1-10.5-11A9.1 9.1 0 1 0 20.3 14Z"/></svg></button>
+  <button type="button" class="menu" aria-label="Open menu" aria-controls="mainnav" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="wrap intro"><div class="lead"><h1>Free tools for<br><em>digital forensics.</em></h1>
+  <p>Have an iPhone backup, an Android extraction or a return from a provider? Pick the tool that reads it.</p>
+  <div class="actions"><a href="#tools" class="cta">Choose a tool</a><a href="/docs" class="quick"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q5-1 10 2 5-3 10-2V4q-6-1-10 2v15"/></svg> Quick start</a></div></div>
+  <div class="art"><svg class="phone" viewBox="0 0 640 500" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Three example iOS databases. Select a file to look up its parser.">
+<defs>
+<pattern id="phone-lines" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M.5 0V3" stroke="#172937" stroke-width=".8"/></pattern>
+<pattern id="phone-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#172937"/></pattern>
+<pattern id="phone-crosses" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M16 14v4m-2-2h4" fill="none" stroke="#172937" opacity=".3"/></pattern>
+<pattern id="phone-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(43)"><path d="M.5 0V5" stroke="#172937" stroke-width=".85"/></pattern>
+</defs>
+<rect x="14" y="15" width="606" height="462" fill="url(#phone-crosses)" opacity=".53"/>
+<g stroke="#172937" stroke-linejoin="round" stroke-width="1.35" fill="#faf9f4"><g transform="matrix(.94 .47 -.74 .52 394 189)"><rect x="3" y="0" width="190" height="390" rx="32" fill="url(#phone-shade)" stroke="none" opacity=".6"/></g><path d="M394 18v173" stroke="#172937" stroke-width="0.9" fill="none" stroke-dasharray="4 4" opacity=".7"/><path d="M572 107v173" stroke="#172937" stroke-width="0.9" fill="none" stroke-dasharray="4 4" opacity=".7"/><path d="M105 221v173" stroke="#172937" stroke-width="0.9" fill="none" stroke-dasharray="4 4" opacity=".7"/><path d="M284 310v173" stroke="#172937" stroke-width="0.9" fill="none" stroke-dasharray="4 4" opacity=".7"/><g transform="matrix(.94 .47 -.74 .52 394 171)"><rect x="0" y="0" width="190" height="390" rx="32" fill="#172937" stroke-width="2"/></g><g transform="matrix(.94 .47 -.74 .52 394 168)"><rect x="0" y="0" width="190" height="390" rx="32" fill="#faf9f4" stroke-width="2"/></g><g transform="matrix(.94 .47 -.74 .52 394 155)"><rect x="0" y="0" width="190" height="390" rx="32" fill="#faf9f4" stroke-width="2"/></g><g transform="matrix(.94 .47 -.74 .52 394 155)"><rect x="3" y="3" width="184" height="384" rx="29" fill="url(#phone-shade)" /><rect x="7" y="7" width="176" height="376" rx="25" fill="#faf9f4" /><rect x="13" y="13" width="164" height="364" rx="19" fill="url(#phone-dots)" /><rect x="27" y="326" width="31" height="43" rx="6" fill="#172937" /><rect x="30" y="330" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="30" y="337" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="30" y="344" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="30" y="351" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="30" y="358" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="132" y="326" width="31" height="43" rx="6" fill="#172937" /><rect x="135" y="330" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="135" y="337" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="135" y="344" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="135" y="351" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="135" y="358" width="25" height="3" rx="1" fill="#faf9f4" /><rect x="34" y="79" width="122" height="239" rx="12" fill="#d5d8d7" /><rect x="39" y="84" width="112" height="229" rx="8" fill="url(#phone-lines)" /><rect x="53" y="113" width="85" height="184" rx="4" fill="#faf9f4" /><path d="M58 120h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 126h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 132h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 138h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 144h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 150h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 156h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 162h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 168h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 174h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 180h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 186h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 192h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 198h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 204h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 210h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 216h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 222h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 228h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 234h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 240h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 246h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 252h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 258h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 264h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 270h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 276h75" stroke="#172937" stroke-width="0.6" fill="none" /><path d="M58 282h75" stroke="#172937" stroke-width="0.6" fill="none" /><circle cx="30" cy="28" r="19" fill="#172937" /><circle cx="30" cy="28" r="16" fill="#faf9f4" /><circle cx="30" cy="28" r="13" fill="#172937" /><circle cx="30" cy="28" r="10" fill="url(#phone-lines)" /><circle cx="30" cy="28" r="6" fill="#faf9f4" /><circle cx="30" cy="28" r="4" fill="#172937" /><circle cx="68" cy="28" r="19" fill="#172937" /><circle cx="68" cy="28" r="16" fill="#faf9f4" /><circle cx="68" cy="28" r="13" fill="#172937" /><circle cx="68" cy="28" r="10" fill="url(#phone-lines)" /><circle cx="68" cy="28" r="6" fill="#faf9f4" /><circle cx="68" cy="28" r="4" fill="#172937" /><circle cx="30" cy="66" r="19" fill="#172937" /><circle cx="30" cy="66" r="16" fill="#faf9f4" /><circle cx="30" cy="66" r="13" fill="#172937" /><circle cx="30" cy="66" r="10" fill="url(#phone-lines)" /><circle cx="30" cy="66" r="6" fill="#faf9f4" /><circle cx="30" cy="66" r="4" fill="#172937" /><rect x="65" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="70" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="75" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="80" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="85" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="90" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="95" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="100" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="105" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="110" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="115" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="120" y="350" width="2" height="13" rx="1" fill="#172937" /><rect x="125" y="350" width="2" height="13" rx="1" fill="#172937" /></g><ellipse cx="149" cy="386.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="155" cy="389.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="161" cy="392.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="167" cy="395.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="173" cy="398.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="179" cy="401.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="209" cy="416.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="215" cy="419.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="221" cy="422.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="227" cy="425.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="233" cy="428.0" rx="1.6" ry="2.5" fill="#172937"/><ellipse cx="239" cy="431.0" rx="1.6" ry="2.5" fill="#172937"/><path d="M188 401q-3 0-3 3t3 4l14 7q3 1 3-2t-3-5z" stroke="#172937" stroke-width="1" fill="#172937" /><path d="M124 346v6l18 -12.6v-6z" stroke="#172937" stroke-width="1.6" fill="#faf9f4" /><path d="M166 316v6l25 -17.5v-6z" stroke="#172937" stroke-width="1.6" fill="#faf9f4" /><path d="M196 295v6l24 -16.799999999999997v-6z" stroke="#172937" stroke-width="1.6" fill="#faf9f4" /><path d="M473 322v6l46 -32.199999999999996v-6z" stroke="#172937" stroke-width="1.6" fill="#faf9f4" /><g transform="matrix(.94 .47 -.74 .52 394 109)"><rect x="2" y="3" width="186" height="384" rx="29" fill="#172937" /></g><g transform="matrix(.94 .47 -.74 .52 394 104)"><rect x="2" y="3" width="186" height="384" rx="29" fill="#dae0de" stroke-width="2"/><rect x="6" y="7" width="178" height="376" rx="26" fill="url(#phone-dots)" /><rect x="11" y="11" width="168" height="368" rx="22" fill="none" /><rect x="19" y="107" width="98" height="206" rx="9" fill="#faf9f4" /><rect x="23" y="112" width="90" height="197" rx="7" fill="url(#phone-shade)" /><rect x="32" y="190" width="72" height="47" rx="4" fill="#faf9f4" /><path d="M38 199h51" stroke="#172937" stroke-width="0.8" fill="none" /><path d="M38 203h49" stroke="#172937" stroke-width="0.8" fill="none" /><path d="M38 207h32" stroke="#172937" stroke-width="0.8" fill="none" /><path d="M38 211h59" stroke="#172937" stroke-width="0.8" fill="none" /><path d="M38 215h49" stroke="#172937" stroke-width="0.8" fill="none" /><path d="M38 219h51" stroke="#172937" stroke-width="0.8" fill="none" /><path d="M38 223h56" stroke="#172937" stroke-width="0.8" fill="none" /><path d="M38 227h53" stroke="#172937" stroke-width="0.8" fill="none" /><circle cx="41" cy="38" r="21" fill="#172937" /><circle cx="41" cy="38" r="19" fill="#faf9f4" /><circle cx="41" cy="38" r="16" fill="url(#phone-lines)" /><circle cx="41" cy="38" r="13" fill="#faf9f4" /><circle cx="41" cy="38" r="10" fill="#172937" /><circle cx="41" cy="38" r="6" fill="#b4bfbd" /><circle cx="41" cy="38" r="4" fill="#172937" /><circle cx="44" cy="35" r="2" fill="#faf9f4" /><circle cx="83" cy="39" r="21" fill="#172937" /><circle cx="83" cy="39" r="19" fill="#faf9f4" /><circle cx="83" cy="39" r="16" fill="url(#phone-lines)" /><circle cx="83" cy="39" r="13" fill="#faf9f4" /><circle cx="83" cy="39" r="10" fill="#172937" /><circle cx="83" cy="39" r="6" fill="#b4bfbd" /><circle cx="83" cy="39" r="4" fill="#172937" /><circle cx="86" cy="36" r="2" fill="#faf9f4" /><circle cx="41" cy="80" r="21" fill="#172937" /><circle cx="41" cy="80" r="19" fill="#faf9f4" /><circle cx="41" cy="80" r="16" fill="url(#phone-lines)" /><circle cx="41" cy="80" r="13" fill="#faf9f4" /><circle cx="41" cy="80" r="10" fill="#172937" /><circle cx="41" cy="80" r="6" fill="#b4bfbd" /><circle cx="41" cy="80" r="4" fill="#172937" /><circle cx="44" cy="77" r="2" fill="#faf9f4" /><path d="M68 62v13l20 20H124v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M71 62v14l19 19H127v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M74 62v15l18 18H130v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M77 62v16l17 17H133v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M80 62v17l16 16H136v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M83 62v18l15 15H139v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M86 62v19l14 14H142v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M89 62v20l13 13H145v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M92 62v21l12 12H148v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M95 62v22l11 11H151v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M98 62v23l10 10H154v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><path d="M101 62v24l9 9H157v205l-25 25v36" stroke="#172937" stroke-width="0.75" fill="none" /><rect x="116" y="16" width="45" height="39" rx="3" fill="#172937" /><rect x="119" y="19" width="39" height="33" rx="2" fill="#faf9f4" /><rect x="122" y="22" width="33" height="27" rx="1" fill="url(#phone-lines)" /><circle cx="125" cy="26" r="2" fill="#172937" /><rect x="120" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="120" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="124" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="124" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="128" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="128" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="132" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="132" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="136" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="136" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="140" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="140" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="144" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="144" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="148" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="148" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="152" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="152" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="156" y="13" width="1.5" height="3" rx="0" fill="#172937" /><rect x="156" y="55" width="1.5" height="3" rx="0" fill="#172937" /><rect x="113" y="20" width="3" height="1.5" rx="0" fill="#172937" /><rect x="161" y="20" width="3" height="1.5" rx="0" fill="#172937" /><rect x="113" y="24" width="3" height="1.5" rx="0" fill="#172937" /><rect x="161" y="24" width="3" height="1.5" rx="0" fill="#172937" /><rect x="113" y="28" width="3" height="1.5" rx="0" fill="#172937" /><rect x="161" y="28" width="3" height="1.5" rx="0" fill="#172937" /><rect x="113" y="32" width="3" height="1.5" rx="0" fill="#172937" /><rect x="161" y="32" width="3" height="1.5" rx="0" fill="#172937" /><rect x="113" y="36" width="3" height="1.5" rx="0" fill="#172937" /><rect x="161" y="36" width="3" height="1.5" rx="0" fill="#172937" /><rect x="113" y="40" width="3" height="1.5" rx="0" fill="#172937" /><rect x="161" y="40" width="3" height="1.5" rx="0" fill="#172937" /><rect x="113" y="44" width="3" height="1.5" rx="0" fill="#172937" /><rect x="161" y="44" width="3" height="1.5" rx="0" fill="#172937" /><rect x="113" y="48" width="3" height="1.5" rx="0" fill="#172937" /><rect x="161" y="48" width="3" height="1.5" rx="0" fill="#172937" /><rect x="113" y="52" width="3" height="1.5" rx="0" fill="#172937" /><rect x="161" y="52" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="70" width="47" height="56" rx="3" fill="#172937" /><rect x="126" y="73" width="41" height="50" rx="2" fill="#faf9f4" /><rect x="129" y="76" width="35" height="44" rx="1" fill="url(#phone-lines)" /><circle cx="132" cy="80" r="2" fill="#172937" /><rect x="127" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="127" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="131" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="131" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="135" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="135" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="139" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="139" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="143" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="143" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="147" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="147" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="151" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="151" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="155" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="155" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="159" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="159" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="163" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="163" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="167" y="67" width="1.5" height="3" rx="0" fill="#172937" /><rect x="167" y="126" width="1.5" height="3" rx="0" fill="#172937" /><rect x="120" y="74" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="74" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="78" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="78" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="82" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="82" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="86" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="86" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="90" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="90" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="94" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="94" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="98" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="98" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="102" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="102" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="106" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="106" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="110" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="110" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="114" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="114" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="118" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="118" width="3" height="1.5" rx="0" fill="#172937" /><rect x="120" y="122" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="122" width="3" height="1.5" rx="0" fill="#172937" /><rect x="126" y="141" width="44" height="72" rx="3" fill="#172937" /><rect x="129" y="144" width="38" height="66" rx="2" fill="#faf9f4" /><rect x="132" y="147" width="32" height="60" rx="1" fill="url(#phone-lines)" /><circle cx="135" cy="151" r="2" fill="#172937" /><rect x="130" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="130" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="134" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="134" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="138" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="138" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="142" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="142" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="146" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="146" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="150" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="150" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="154" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="154" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="158" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="158" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="162" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="162" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="166" y="138" width="1.5" height="3" rx="0" fill="#172937" /><rect x="166" y="213" width="1.5" height="3" rx="0" fill="#172937" /><rect x="123" y="145" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="145" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="149" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="149" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="153" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="153" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="157" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="157" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="161" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="161" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="165" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="165" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="169" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="169" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="173" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="173" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="177" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="177" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="181" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="181" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="185" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="185" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="189" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="189" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="193" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="193" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="197" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="197" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="201" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="201" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="205" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="205" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="209" width="3" height="1.5" rx="0" fill="#172937" /><rect x="170" y="209" width="3" height="1.5" rx="0" fill="#172937" /><rect x="126" y="218" width="36" height="33" rx="3" fill="#172937" /><rect x="129" y="221" width="30" height="27" rx="2" fill="#faf9f4" /><rect x="132" y="224" width="24" height="21" rx="1" fill="url(#phone-lines)" /><circle cx="135" cy="228" r="2" fill="#172937" /><rect x="130" y="215" width="1.5" height="3" rx="0" fill="#172937" /><rect x="130" y="251" width="1.5" height="3" rx="0" fill="#172937" /><rect x="134" y="215" width="1.5" height="3" rx="0" fill="#172937" /><rect x="134" y="251" width="1.5" height="3" rx="0" fill="#172937" /><rect x="138" y="215" width="1.5" height="3" rx="0" fill="#172937" /><rect x="138" y="251" width="1.5" height="3" rx="0" fill="#172937" /><rect x="142" y="215" width="1.5" height="3" rx="0" fill="#172937" /><rect x="142" y="251" width="1.5" height="3" rx="0" fill="#172937" /><rect x="146" y="215" width="1.5" height="3" rx="0" fill="#172937" /><rect x="146" y="251" width="1.5" height="3" rx="0" fill="#172937" /><rect x="150" y="215" width="1.5" height="3" rx="0" fill="#172937" /><rect x="150" y="251" width="1.5" height="3" rx="0" fill="#172937" /><rect x="154" y="215" width="1.5" height="3" rx="0" fill="#172937" /><rect x="154" y="251" width="1.5" height="3" rx="0" fill="#172937" /><rect x="158" y="215" width="1.5" height="3" rx="0" fill="#172937" /><rect x="158" y="251" width="1.5" height="3" rx="0" fill="#172937" /><rect x="123" y="222" width="3" height="1.5" rx="0" fill="#172937" /><rect x="162" y="222" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="226" width="3" height="1.5" rx="0" fill="#172937" /><rect x="162" y="226" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="230" width="3" height="1.5" rx="0" fill="#172937" /><rect x="162" y="230" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="234" width="3" height="1.5" rx="0" fill="#172937" /><rect x="162" y="234" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="238" width="3" height="1.5" rx="0" fill="#172937" /><rect x="162" y="238" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="242" width="3" height="1.5" rx="0" fill="#172937" /><rect x="162" y="242" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="246" width="3" height="1.5" rx="0" fill="#172937" /><rect x="162" y="246" width="3" height="1.5" rx="0" fill="#172937" /><rect x="126" y="263" width="45" height="44" rx="3" fill="#172937" /><rect x="129" y="266" width="39" height="38" rx="2" fill="#faf9f4" /><rect x="132" y="269" width="33" height="32" rx="1" fill="url(#phone-lines)" /><circle cx="135" cy="273" r="2" fill="#172937" /><rect x="130" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="130" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="134" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="134" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="138" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="138" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="142" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="142" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="146" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="146" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="150" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="150" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="154" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="154" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="158" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="158" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="162" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="162" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="166" y="260" width="1.5" height="3" rx="0" fill="#172937" /><rect x="166" y="307" width="1.5" height="3" rx="0" fill="#172937" /><rect x="123" y="267" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="267" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="271" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="271" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="275" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="275" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="279" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="279" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="283" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="283" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="287" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="287" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="291" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="291" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="295" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="295" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="299" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="299" width="3" height="1.5" rx="0" fill="#172937" /><rect x="123" y="303" width="3" height="1.5" rx="0" fill="#172937" /><rect x="171" y="303" width="3" height="1.5" rx="0" fill="#172937" /><rect x="97" y="324" width="52" height="39" rx="3" fill="#172937" /><rect x="100" y="327" width="46" height="33" rx="2" fill="#faf9f4" /><rect x="103" y="330" width="40" height="27" rx="1" fill="url(#phone-lines)" /><circle cx="106" cy="334" r="2" fill="#172937" /><rect x="101" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="101" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="105" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="105" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="109" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="109" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="113" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="113" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="117" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="117" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="121" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="121" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="125" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="125" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="129" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="129" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="133" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="133" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="137" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="137" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="141" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="141" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="145" y="321" width="1.5" height="3" rx="0" fill="#172937" /><rect x="145" y="363" width="1.5" height="3" rx="0" fill="#172937" /><rect x="94" y="328" width="3" height="1.5" rx="0" fill="#172937" /><rect x="149" y="328" width="3" height="1.5" rx="0" fill="#172937" /><rect x="94" y="332" width="3" height="1.5" rx="0" fill="#172937" /><rect x="149" y="332" width="3" height="1.5" rx="0" fill="#172937" /><rect x="94" y="336" width="3" height="1.5" rx="0" fill="#172937" /><rect x="149" y="336" width="3" height="1.5" rx="0" fill="#172937" /><rect x="94" y="340" width="3" height="1.5" rx="0" fill="#172937" /><rect x="149" y="340" width="3" height="1.5" rx="0" fill="#172937" /><rect x="94" y="344" width="3" height="1.5" rx="0" fill="#172937" /><rect x="149" y="344" width="3" height="1.5" rx="0" fill="#172937" /><rect x="94" y="348" width="3" height="1.5" rx="0" fill="#172937" /><rect x="149" y="348" width="3" height="1.5" rx="0" fill="#172937" /><rect x="94" y="352" width="3" height="1.5" rx="0" fill="#172937" /><rect x="149" y="352" width="3" height="1.5" rx="0" fill="#172937" /><rect x="94" y="356" width="3" height="1.5" rx="0" fill="#172937" /><rect x="149" y="356" width="3" height="1.5" rx="0" fill="#172937" /><rect x="94" y="360" width="3" height="1.5" rx="0" fill="#172937" /><rect x="149" y="360" width="3" height="1.5" rx="0" fill="#172937" /><rect x="34" y="323" width="55" height="38" rx="3" fill="#172937" /><rect x="37" y="326" width="49" height="32" rx="2" fill="#faf9f4" /><rect x="40" y="329" width="43" height="26" rx="1" fill="url(#phone-lines)" /><circle cx="43" cy="333" r="2" fill="#172937" /><rect x="38" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="38" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="42" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="42" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="46" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="46" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="50" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="50" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="54" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="54" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="58" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="58" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="62" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="62" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="66" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="66" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="70" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="70" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="74" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="74" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="78" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="78" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="82" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="82" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="86" y="320" width="1.5" height="3" rx="0" fill="#172937" /><rect x="86" y="361" width="1.5" height="3" rx="0" fill="#172937" /><rect x="31" y="327" width="3" height="1.5" rx="0" fill="#172937" /><rect x="89" y="327" width="3" height="1.5" rx="0" fill="#172937" /><rect x="31" y="331" width="3" height="1.5" rx="0" fill="#172937" /><rect x="89" y="331" width="3" height="1.5" rx="0" fill="#172937" /><rect x="31" y="335" width="3" height="1.5" rx="0" fill="#172937" /><rect x="89" y="335" width="3" height="1.5" rx="0" fill="#172937" /><rect x="31" y="339" width="3" height="1.5" rx="0" fill="#172937" /><rect x="89" y="339" width="3" height="1.5" rx="0" fill="#172937" /><rect x="31" y="343" width="3" height="1.5" rx="0" fill="#172937" /><rect x="89" y="343" width="3" height="1.5" rx="0" fill="#172937" /><rect x="31" y="347" width="3" height="1.5" rx="0" fill="#172937" /><rect x="89" y="347" width="3" height="1.5" rx="0" fill="#172937" /><rect x="31" y="351" width="3" height="1.5" rx="0" fill="#172937" /><rect x="89" y="351" width="3" height="1.5" rx="0" fill="#172937" /><rect x="31" y="355" width="3" height="1.5" rx="0" fill="#172937" /><rect x="89" y="355" width="3" height="1.5" rx="0" fill="#172937" /><rect x="29" y="316" width="3" height="4" rx="0" fill="#d64226" /><rect x="35" y="316" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="41" y="316" width="3" height="4" rx="0" fill="#172937" /><rect x="47" y="316" width="3" height="4" rx="0" fill="#d64226" /><rect x="53" y="316" width="3" height="4" rx="0" fill="#172937" /><rect x="59" y="316" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="65" y="316" width="3" height="4" rx="0" fill="#172937" /><rect x="71" y="316" width="3" height="4" rx="0" fill="#172937" /><rect x="77" y="316" width="3" height="4" rx="0" fill="#172937" /><rect x="83" y="316" width="3" height="4" rx="0" fill="#172937" /><rect x="89" y="316" width="3" height="4" rx="0" fill="#d64226" /><rect x="95" y="316" width="3" height="4" rx="0" fill="#d64226" /><rect x="101" y="316" width="3" height="4" rx="0" fill="#172937" /><rect x="107" y="316" width="3" height="4" rx="0" fill="#d64226" /><rect x="113" y="316" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="29" y="369" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="35" y="369" width="3" height="4" rx="0" fill="#172937" /><rect x="41" y="369" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="47" y="369" width="3" height="4" rx="0" fill="#d64226" /><rect x="53" y="369" width="3" height="4" rx="0" fill="#172937" /><rect x="59" y="369" width="3" height="4" rx="0" fill="#172937" /><rect x="65" y="369" width="3" height="4" rx="0" fill="#d64226" /><rect x="71" y="369" width="3" height="4" rx="0" fill="#d64226" /><rect x="77" y="369" width="3" height="4" rx="0" fill="#d64226" /><rect x="83" y="369" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="89" y="369" width="3" height="4" rx="0" fill="#d64226" /><rect x="95" y="369" width="3" height="4" rx="0" fill="#172937" /><rect x="101" y="369" width="3" height="4" rx="0" fill="#d64226" /><rect x="107" y="369" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="113" y="369" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="29" y="100" width="3" height="4" rx="0" fill="#172937" /><rect x="35" y="100" width="3" height="4" rx="0" fill="#d64226" /><rect x="41" y="100" width="3" height="4" rx="0" fill="#d64226" /><rect x="47" y="100" width="3" height="4" rx="0" fill="#172937" /><rect x="53" y="100" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="59" y="100" width="3" height="4" rx="0" fill="#172937" /><rect x="65" y="100" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="71" y="100" width="3" height="4" rx="0" fill="#d64226" /><rect x="77" y="100" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="83" y="100" width="3" height="4" rx="0" fill="#faf9f4" /><rect x="89" y="100" width="3" height="4" rx="0" fill="#172937" /><rect x="95" y="100" width="3" height="4" rx="0" fill="#172937" /><rect x="101" y="100" width="3" height="4" rx="0" fill="#172937" /><rect x="107" y="100" width="3" height="4" rx="0" fill="#172937" /><rect x="113" y="100" width="3" height="4" rx="0" fill="#faf9f4" /><circle cx="18" cy="20" r="5" fill="#faf9f4" /><circle cx="18" cy="20" r="2" fill="#172937" /><circle cx="175" cy="28" r="5" fill="#faf9f4" /><circle cx="175" cy="28" r="2" fill="#172937" /><circle cx="15" cy="100" r="5" fill="#faf9f4" /><circle cx="15" cy="100" r="2" fill="#172937" /><circle cx="173" cy="257" r="5" fill="#faf9f4" /><circle cx="173" cy="257" r="2" fill="#172937" /><circle cx="162" cy="357" r="5" fill="#faf9f4" /><circle cx="162" cy="357" r="2" fill="#172937" /><circle cx="28" cy="363" r="5" fill="#faf9f4" /><circle cx="28" cy="363" r="2" fill="#172937" /><circle cx="20" cy="325" r="5" fill="#faf9f4" /><circle cx="20" cy="325" r="2" fill="#172937" /></g><g transform="matrix(.94 .47 -.74 .52 394 43)"><rect x="0" y="0" width="190" height="390" rx="32" fill="#172937" stroke-width="2"/></g><g transform="matrix(.94 .47 -.74 .52 394 38)"><rect x="0" y="0" width="190" height="390" rx="32" fill="#faf9f4" stroke-width="2"/></g><g transform="matrix(.94 .47 -.74 .52 394 34)"><rect x="0" y="0" width="190" height="390" rx="32" fill="#faf9f4" stroke-width="2.5"/><rect x="4" y="4" width="182" height="382" rx="28" fill="#172937" /><rect x="8" y="8" width="174" height="374" rx="24" fill="#f6f6f1" /><rect x="8" y="8" width="174" height="374" rx="24" fill="url(#phone-dots)" stroke="none" opacity=".42"/><rect x="63" y="15" width="64" height="15" rx="7.5" fill="#172937" /><circle cx="118" cy="22" r="4" fill="#818b94" /><circle cx="118" cy="22" r="2" fill="#172937" /><rect x="61" y="372" width="68" height="3" rx="1" fill="#172937" /><rect x="21" y="48" width="72" height="70" rx="10" fill="#faf9f4" /><circle cx="57" cy="83" r="28" fill="#faf9f4" /><circle cx="57" cy="83" r="2" fill="#172937" /><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(0 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(30 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(60 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(90 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(120 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(150 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(180 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(210 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(240 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(270 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(300 57 83)"/><path d="M57 57v4" stroke="#172937" stroke-width="1.2" fill="none" transform="rotate(330 57 83)"/><path d="M44 78l13 5v-19" stroke="#172937" stroke-width="2.4" fill="none" /><path d="M57 88V61" stroke="#d64226" stroke-width="1.7" fill="none" transform="rotate(106 57 83)"/><rect x="100" y="48" width="68" height="70" rx="10" fill="#faf9f4" /><ellipse cx="134" cy="69" rx="8" ry="14" transform="rotate(0 134 83)" fill="url(#phone-shade)"/><ellipse cx="134" cy="69" rx="8" ry="14" transform="rotate(45 134 83)" fill="url(#phone-shade)"/><ellipse cx="134" cy="69" rx="8" ry="14" transform="rotate(90 134 83)" fill="url(#phone-shade)"/><ellipse cx="134" cy="69" rx="8" ry="14" transform="rotate(135 134 83)" fill="url(#phone-shade)"/><ellipse cx="134" cy="69" rx="8" ry="14" transform="rotate(180 134 83)" fill="url(#phone-shade)"/><ellipse cx="134" cy="69" rx="8" ry="14" transform="rotate(225 134 83)" fill="url(#phone-shade)"/><ellipse cx="134" cy="69" rx="8" ry="14" transform="rotate(270 134 83)" fill="url(#phone-shade)"/><ellipse cx="134" cy="69" rx="8" ry="14" transform="rotate(315 134 83)" fill="url(#phone-shade)"/><rect x="22" y="136" width="29" height="29" rx="7" fill="#172937" /><path d="M27 170h19" stroke="#172937" stroke-width="1.8" fill="none" /><circle cx="36" cy="150" r="9" fill="#faf9f4" /><circle cx="36" cy="150" r="5" fill="url(#phone-dots)" /><rect x="61" y="136" width="29" height="29" rx="7" fill="#faf9f4" /><path d="M66 170h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="100" y="136" width="29" height="29" rx="7" fill="#faf9f4" /><path d="M105 170h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="139" y="136" width="29" height="29" rx="7" fill="#faf9f4" /><path d="M144 170h19" stroke="#172937" stroke-width="1.8" fill="none" /><circle cx="153" cy="150" r="9" fill="#faf9f4" /><circle cx="153" cy="150" r="5" fill="url(#phone-dots)" /><rect x="22" y="182" width="29" height="29" rx="7" fill="#faf9f4" /><path d="M27 216h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="61" y="182" width="29" height="29" rx="7" fill="#172937" /><path d="M66 216h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="100" y="182" width="29" height="29" rx="7" fill="#faf9f4" /><path d="M105 216h19" stroke="#172937" stroke-width="1.8" fill="none" /><circle cx="114" cy="196" r="9" fill="#faf9f4" /><circle cx="114" cy="196" r="5" fill="url(#phone-dots)" /><rect x="139" y="182" width="29" height="29" rx="7" fill="url(#phone-shade)" /><path d="M144 216h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="22" y="228" width="29" height="29" rx="7" fill="url(#phone-lines)" /><path d="M27 262h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="61" y="228" width="29" height="29" rx="7" fill="#faf9f4" /><path d="M66 262h19" stroke="#172937" stroke-width="1.8" fill="none" /><circle cx="75" cy="242" r="9" fill="#faf9f4" /><circle cx="75" cy="242" r="5" fill="url(#phone-dots)" /><rect x="100" y="228" width="29" height="29" rx="7" fill="#faf9f4" /><path d="M105 262h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="139" y="228" width="29" height="29" rx="7" fill="url(#phone-lines)" /><path d="M144 262h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="22" y="274" width="29" height="29" rx="7" fill="url(#phone-shade)" /><path d="M27 308h19" stroke="#172937" stroke-width="1.8" fill="none" /><circle cx="36" cy="288" r="9" fill="#faf9f4" /><circle cx="36" cy="288" r="5" fill="url(#phone-dots)" /><rect x="61" y="274" width="29" height="29" rx="7" fill="url(#phone-shade)" /><path d="M66 308h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="61" y="274" width="29" height="29" rx="7" fill="#d64226" /><path d="M70 294l-2 4 7-3c16 0 15-15 1-15-11 0-14 10-6 14z" stroke="#faf9f4" stroke-width="1" fill="#faf9f4" /><rect x="100" y="274" width="29" height="29" rx="7" fill="#faf9f4" /><path d="M105 308h19" stroke="#172937" stroke-width="1.8" fill="none" /><rect x="139" y="274" width="29" height="29" rx="7" fill="#faf9f4" /><path d="M144 308h19" stroke="#172937" stroke-width="1.8" fill="none" /><circle cx="153" cy="288" r="9" fill="#faf9f4" /><circle cx="153" cy="288" r="5" fill="url(#phone-dots)" /><rect x="16" y="321" width="158" height="42" rx="13" fill="#faf9f4" /><rect x="23" y="328" width="29" height="28" rx="7" fill="#172937" /><rect x="61" y="328" width="29" height="28" rx="7" fill="#faf9f4" /><circle cx="75" cy="342" r="11" fill="#faf9f4" /><path d="M69 350l4-10 9-6-4 10z" stroke="#d64226" stroke-width="1.6" fill="#d64226" /><rect x="99" y="328" width="29" height="28" rx="7" fill="url(#phone-lines)" /><rect x="137" y="328" width="29" height="28" rx="7" fill="url(#phone-shade)" /></g></g><a href="/artifacts?tool=ileapp&amp;module=photosAssetChanges"><title>Look up Photos.sqlite in iLEAPP</title><path d="M459 140H215L154 79H15" stroke="#faf9f4" stroke-width="3.4" fill="none" /><path d="M459 140H215L154 79H15" stroke="#d64226" stroke-width="1.5" fill="none" /><circle cx="459" cy="140" r="6" fill="#d64226" stroke="white" stroke-width="2"/><text x="15" y="70" font-family="IBM Plex Mono, monospace" font-size="17.5" fill="#d64226">Photos.sqlite</text></a><a href="/artifacts?tool=ileapp&amp;module=sms"><title>Look up sms.db in iLEAPP</title><path d="M249 216H584L618 250V355H515" stroke="#faf9f4" stroke-width="3.4" fill="none" /><path d="M249 216H584L618 250V355H515" stroke="#d64226" stroke-width="1.5" fill="none" /><circle cx="249" cy="216" r="6" fill="#d64226" stroke="white" stroke-width="2"/><text x="515" y="381" font-family="IBM Plex Mono, monospace" font-size="17.5" fill="#d64226">sms.db</text></a><a href="/artifacts?tool=ileapp&amp;module=safariHistory"><title>Look up History.db in iLEAPP</title><path d="M198 247H135L66 316V420L93 447H15" stroke="#faf9f4" stroke-width="3.4" fill="none" /><path d="M198 247H135L66 316V420L93 447H15" stroke="#d64226" stroke-width="1.5" fill="none" /><circle cx="198" cy="247" r="6" fill="#d64226" stroke="white" stroke-width="2"/><text x="13" y="473" font-family="IBM Plex Mono, monospace" font-size="17.5" fill="#d64226">History.db</text></a></svg></div>
+</section>
 
-  <!-- NAV -->
-  <nav class="lp-nav">
-    <a href="#" class="lp-nav-logo">LEAPPs</a>
-    <ul class="lp-nav-links">
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Tools <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
-          <a href="#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
-          <a href="https://leapps.org/releases#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
-          <a href="https://leapps.org/releases"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
-          <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
-          <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
-          <a href="https://leapps.org/artifacts"><i class="ti ti-database" aria-hidden="true"></i>Artifacts</a>
-          <a href="https://leapps.org/docs"><i class="ti ti-book" aria-hidden="true"></i>Docs</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/stats">Stats</a></li>
-      <li><a href="https://leapps.org/changelog">Changelog</a></li>
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Community <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="#faq"><i class="ti ti-help-circle" aria-hidden="true"></i>FAQ</a>
-          <a href="#mentions"><i class="ti ti-award" aria-hidden="true"></i>Featured</a>
-          <a href="/about#contributors"><i class="ti ti-users" aria-hidden="true"></i>Contributors</a>
-          <a href="/about#translators"><i class="ti ti-language" aria-hidden="true"></i>Translators</a>
-          <a href="https://leapps.org/scoreboard"><i class="ti ti-trophy" aria-hidden="true"></i>Scoreboard</a>
-          <a href="/mailing"><i class="ti ti-mail" aria-hidden="true"></i>Mailing List</a>
-          <a href="https://leapps.org/designs"><i class="ti ti-notes" aria-hidden="true"></i>Design Reviews</a>
-          <a href="https://leapps.org/guides"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>Guides</a>
-          <a href="https://leapps.org/resources"><i class="ti ti-books" aria-hidden="true"></i>Resources</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/blog">Blog</a></li>
-      <li><a href="https://leapps.org/about">About</a></li>
-      <li><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-    </ul>
-    <div class="lp-search-wrap" id="lp-search-wrap">
-      <svg class="lp-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-search-input" id="lp-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-search-results" id="lp-search-results"></div>
-    </div>
-    <a href="#download" class="lp-nav-cta">Get Tools</a>
-    <button class="lp-theme-toggle" id="lp-theme-toggle" aria-label="Toggle theme"><i class="ti ti-sun" id="lp-theme-icon" aria-hidden="true"></i></button>
-    <button class="lp-hamburger" id="lp-hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-  <div class="lp-mobile-menu" id="lp-mobile-menu">
-    <div class="lp-mobile-search">
-      <svg class="lp-mobile-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-mobile-search-input" id="lp-mobile-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-mobile-search-results" id="lp-mobile-search-results"></div>
-    </div>
-
-    <details class="lp-mm-group">
-      <summary>Tools</summary>
-      <a href="#tools" onclick="closeMobileMenu()">All Tools</a>
-      <a href="#lava" onclick="closeMobileMenu()">LAVA</a>
-      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
-      <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
-      <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
-      <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
-      <a href="https://leapps.org/artifacts" onclick="closeMobileMenu()">Artifacts</a>
-      <a href="https://leapps.org/docs" onclick="closeMobileMenu()">Docs</a>
-    </details>
-    <a href="https://leapps.org/stats" onclick="closeMobileMenu()">Stats</a>
-    <a href="https://leapps.org/changelog" onclick="closeMobileMenu()">Changelog</a>
-    <details class="lp-mm-group">
-      <summary>Community</summary>
-      <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
-      <a href="#mentions" onclick="closeMobileMenu()">Featured</a>
-      <a href="/about#contributors" onclick="closeMobileMenu()">Contributors</a>
-      <a href="/about#translators" onclick="closeMobileMenu()">Translators</a>
-      <a href="https://leapps.org/scoreboard" onclick="closeMobileMenu()">Scoreboard</a>
-      <a href="/mailing" onclick="closeMobileMenu()">Mailing List</a>
-      <a href="https://leapps.org/designs" onclick="closeMobileMenu()">Design Reviews</a>
-      <a href="https://leapps.org/guides" onclick="closeMobileMenu()">Guides</a>
-      <a href="https://leapps.org/resources" onclick="closeMobileMenu()">Resources</a>
-    </details>
-    <a href="https://leapps.org/blog" onclick="closeMobileMenu()">Blog</a>
-    <a href="https://leapps.org/about" onclick="closeMobileMenu()">About</a>
-    <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()">GitHub</a>
+<section class="panel" id="tools"><div class="wrap">
+  <div class="sectiontitle"><h2>Choose a tool</h2><div class="filters" role="group" aria-label="Filter tools"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Mobile</button><button type="button" aria-pressed="false">Returns</button><button type="button" aria-pressed="false">Vehicles</button><button type="button" aria-pressed="false">Desktop</button><button type="button" aria-pressed="false">Media</button><button type="button" aria-pressed="false">Review</button></div></div>
+  <div class="list">
+      <div class="row" data-group="Mobile"><div class="name"><img src="/logos/iLEAPP_icon.png" alt="" width="44" height="44"><b>iLEAPP</b></div><div class="os">iOS and iPadOS</div><div class="detail"><span>iPhone and iPad extractions and backups</span></div><div class="gets"><a class="get quiet" href="https://github.com/abrignoni/iLEAPP" target="_blank" rel="noopener noreferrer" aria-label="iLEAPP on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg><span>GitHub</span></a><a class="get" href="/releases#section-ileapp" aria-label="Download iLEAPP"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></a></div></div>
+      <div class="row" data-group="Mobile"><div class="name"><img src="/logos/ALEAPP_icon.png" alt="" width="44" height="44"><b>ALEAPP</b></div><div class="os">Android</div><div class="detail"><span>Android app data and system logs</span></div><div class="gets"><a class="get quiet" href="https://github.com/abrignoni/ALEAPP" target="_blank" rel="noopener noreferrer" aria-label="ALEAPP on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg><span>GitHub</span></a><a class="get" href="/releases#section-aleapp" aria-label="Download ALEAPP"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></a></div></div>
+      <div class="row" data-group="Returns"><div class="name"><img src="/logos/RLEAPP_icon.png" alt="" width="44" height="44"><b>RLEAPP</b></div><div class="os">Provider returns</div><div class="detail"><span>Provider records and account exports</span></div><div class="gets"><a class="get quiet" href="https://github.com/abrignoni/RLEAPP" target="_blank" rel="noopener noreferrer" aria-label="RLEAPP on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg><span>GitHub</span></a><a class="get" href="/releases#section-rleapp" aria-label="Download RLEAPP"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></a></div></div>
+      <div class="row" data-group="Vehicles"><div class="name"><img src="/logos/VLEAPP_icon.png" alt="" width="44" height="44"><b>VLEAPP</b></div><div class="os">Vehicles</div><div class="detail"><span>Infotainment and telematics data</span></div><div class="gets"><a class="get quiet" href="https://github.com/abrignoni/VLEAPP" target="_blank" rel="noopener noreferrer" aria-label="VLEAPP on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg><span>GitHub</span></a><a class="get" href="/releases#section-vleapp" aria-label="Download VLEAPP"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></a></div></div>
+      <div class="row" data-group="Desktop"><div class="name"><img src="/logos/DLEAPP_icon.png" alt="" width="44" height="44"><b>DLEAPP</b></div><div class="os">Desktop</div><div class="detail"><span>Desktop applications and operating system logs</span></div><div class="gets"><a class="get quiet" href="https://github.com/abrignoni/DLEAPP" target="_blank" rel="noopener noreferrer" aria-label="DLEAPP on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg><span>GitHub</span></a><a class="get" href="/releases#section-dleapp" aria-label="Download DLEAPP"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></a></div></div>
+      <div class="row extra" data-group="Media"><div class="name"><img src="/logos/GLEAPP_icon.png" alt="" width="44" height="44"><b>GLEAPP</b></div><div class="os">Images and video</div><div class="detail"><span>Media metadata, hashes and video frames</span> <a href="/releases#section-gleapp-map-downloader">Offline maps</a></div><div class="gets"><a class="get quiet lp-video-open" href="/videos/gleapp-intro.mp4?v=20261015" data-video="gleapp" data-title="GLEAPP in under a minute" aria-label="Watch the GLEAPP video"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg><span>Watch</span></a><a class="get quiet" href="https://github.com/abrignoni/GLEAPP" target="_blank" rel="noopener noreferrer" aria-label="GLEAPP on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg><span>GitHub</span></a><a class="get" href="/releases#section-gleapp" aria-label="Download GLEAPP"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></a></div></div>
+      <div class="row" data-group="Review"><div class="name"><img src="/logos/LAVA_icon.png" alt="" width="44" height="44"><b>LAVA</b></div><div class="os">Report review</div><div class="detail"><span>Review, tag and export parsed artifacts</span></div><div class="gets"><a class="get quiet lp-video-open" href="/videos/lava-intro.mp4?v=20261015" data-video="lava" data-title="LAVA in under a minute" aria-label="Watch the LAVA video"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg><span>Watch</span></a><a class="get" href="/releases#section-lava" aria-label="Download LAVA"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></a></div></div>
+      <div class="row" data-group="Review"><div class="name"><img src="/logos/batch-leapp_icon_1024.png" alt="" width="44" height="44"><b>Batch LEAPP</b></div><div class="os">Batch processing</div><div class="detail"><span>Run a tool across multiple extractions</span></div><div class="gets"><a class="get quiet" href="https://github.com/abrignoni/batch-leapp" target="_blank" rel="noopener noreferrer" aria-label="Batch LEAPP on GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg><span>GitHub</span></a><a class="get" href="/releases#section-batch-leapp" aria-label="Download Batch LEAPP"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></a></div></div>
   </div>
+  <div class="launcher" id="download"><img src="/logos/LEAPP-Launcher_icon.png" alt="" width="44" height="44"><div><h3>Want all the LEAPPs? Start with the launcher.</h3>
+    <p>The LEAPP Launcher opens, gets and updates iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP and GLEAPP from one window, on Windows and macOS. It does not get LAVA or Batch LEAPP, and you do not need it to use a LEAPP.</p></div>
+    <div class="gets"><a class="get quiet lp-video-open" href="/videos/launcher-intro.mp4?v=20261214" data-video="launcher" data-v="20261214" data-title="The LEAPP Launcher in under a minute"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg><span>Watch</span></a><a class="get" href="/releases#section-launcher" aria-label="Download the LEAPP Launcher"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></a></div></div>
+  <div class="released"><span class="mono" id="lp-whats-new">Latest release<span class="sep">/</span><b id="lp-wn-name">Loading…</b><span class="sep">/</span><span id="lp-wn-date"></span></span><a class="underline" href="/releases">All releases</a><a class="underline" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+</div></section>
 
-  <!-- HERO -->
-  <main id="main" tabindex="-1">
-  <section class="lp-hero">
-    <div class="lp-hero-inner">
-      <div>
-        <p class="lp-eyebrow">Digital Forensics</p>
-        <h1>Leap Ahead<br>of the <span>Evidence</span></h1>
-        <p class="lp-hero-sub">Free tools for mobile and digital forensics professionals. Parse and review artifacts from iOS, Android and more.</p>
-        <div class="lp-hero-btns">
-          <a href="#download" class="lp-btn-primary">Download Tools</a>
-          <a href="https://leapps.org/docs" class="lp-btn-outline">Quick Start</a>
-          <a href="#tools" class="lp-btn-outline">Explore Suite</a>
-        </div>
-      </div>
-      <div class="lp-hero-logo">
-        <img src="/logos/LEAPPs_logo_with_icons.png" alt="LEAPPs suite: ALEAPP, DLEAPP, GLEAPP, iLEAPP, RLEAPP and VLEAPP" width="2528" height="1768" />
-      </div>
-    </div>
-    <div id="lp-whats-new" class="lp-whats-new">
-    <div class="lp-whats-new-card">
-      <div class="lp-whats-new-left">
-        <i class="ti ti-bell lp-whats-new-icon" aria-hidden="true"></i>
-        <div>
-          <div class="lp-whats-new-eyebrow">Latest release</div>
-          <div class="lp-whats-new-main"><span id="lp-wn-name">Loading…</span> is now available</div>
-          <div class="lp-whats-new-date" id="lp-wn-date"></div>
-        </div>
-      </div>
-      <a href="https://leapps.org/releases" class="lp-whats-new-link"><i class="ti ti-download" aria-hidden="true"></i>View Release</a>
-    </div>
+<section class="wrap split blogteaser" id="blog-teaser"><div><h2>From the blog</h2><a href="/blog" class="underline">All posts</a></div><div class="posts" id="lp-blog-grid"><p class="note">Loading posts…</p></div></section>
+
+<section class="panel lavasec" id="lava"><div class="wrap"><div>
+  <p class="kicker">Review</p><h2>Read the results <em>in LAVA</em></h2>
+  <p>LAVA, the LEAPP Artifact Viewer App, takes output from the LEAPP tools and turns raw parsed data into an easy to navigate interface.</p>
+  <p>Review events across the artifacts in a case. Build a complete picture of user activity for investigations and legal proceedings.</p>
+  <div class="actions"><a class="cta" href="/releases#section-lava">Download LAVA</a></div></div>
+  <img src="/img/lava-screenshot.webp" alt="LAVA application screenshot showing artifact timeline and log data" width="1600" height="882" loading="lazy">
+</div></section>
+
+<section class="wrap split"><div><h2>How the LEAPPs work</h2><p>What iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP parse, the extractions they take, and the reports they write.</p></div><div>
+  <figure class="film"><video controls preload="none" playsinline poster="/videos/leapps-intro.jpg?v=20261015" width="1280" height="720" aria-label="The LEAPPs in under a minute"><source src="/videos/leapps-intro.mp4?v=20261015" type="video/mp4"><a href="/videos/leapps-intro.mp4?v=20261015">Watch the LEAPPs video (MP4)</a></video><figcaption>The LEAPPs in under a minute.</figcaption></figure>
+  <div class="traits"><div><h3>Python-based</h3><p>The parsers are built in Python for cross-platform compatibility. Run on Windows, macOS, or Linux with no licensing fees.</p></div>
+  <div><h3>HTML reports</h3><p>Automatically generates clean, searchable HTML reports ready for documentation and presentation.</p></div>
+  <div><h3>Plugin architecture</h3><p>Easily add new parsers. The module-based design lets the community extend functionality quickly.</p></div>
+  <div><h3>Community driven</h3><p>Developed and maintained by forensics practitioners. Built for the community, by the community.</p></div></div>
+</div></section>
+
+<section class="wrap split" id="faq"><div><h2>Questions</h2><p>Common questions about the LEAPPs tools. Can’t find what you’re looking for? Reach out via the <a class="underline" href="/mailing">mailing list</a>.</p></div><div>
+  <div id="lp-faq-grid">
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>What are the LEAPPs tools?</span></button><div class="faq-answer">LEAPPs is a family of free digital forensics tools — iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, GLEAPP, LAVA, and Batch LEAPP — designed to parse and analyze artifacts from mobile devices, ISP data returns, vehicle systems, and more. They are widely used by law enforcement, examiners, and forensics researchers worldwide.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>Which tool should I use?</span></button><div class="faq-answer">Use <strong>iLEAPP</strong> for iOS and iPadOS devices, <strong>ALEAPP</strong> for Android devices, <strong>RLEAPP</strong> for ISP returns and social media data, <strong>VLEAPP</strong> for vehicle infotainment systems, <strong>DLEAPP</strong> for desktop application artifacts, <strong>GLEAPP</strong> for triaging images and video, and <strong>LAVA</strong> to view and navigate the reports generated by any of the other tools.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>Are the tools free to use?</span></button><div class="faq-answer">Yes — iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, and GLEAPP are completely free and open source. LAVA is also free to download and use.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>What operating systems are supported?</span></button><div class="faq-answer">All tools run on Windows, macOS, and Linux. The LEAPPs, GLEAPP and LAVA have pre-built downloads for all three, so no Python is needed. The LEAPPs and GLEAPP can also be run from source with Python.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>How do I install the tools?</span></button><div class="faq-answer">Download the latest release from the <a href="/releases">releases page</a>. For the parsers on Windows, unzip the portable download and run the program inside it. On macOS, open the disk image. LAVA uses an installer on Windows and a disk image on macOS. Batch LEAPP comes as a zip on both. To run a parser from source, install Python 3 and run <code>pip install -r requirements.txt</code> followed by the main script.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>What input formats are supported?</span></button><div class="faq-answer">The tools support full file system extractions, logical extractions, and backup formats. For iOS this includes extractions from tools like Cellebrite, Magnet Graykey, and iTunes backups. For Android, extractions from ADB and commercial tools are supported.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>What does LAVA do?</span></button><div class="faq-answer">LAVA — LEAPP Artifact Viewer App — takes the report output generated by iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, or GLEAPP and presents it in an easy to navigate interface. It allows investigators to browse artifacts and filter data.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>How do I report a bug or request a new parser?</span></button><div class="faq-answer">Open an issue on the relevant GitHub repository. Include as much detail as possible — the tool version, operating system, and steps to reproduce the bug. For new parsers, describe the artifact and include a sample if possible. Links to each repo are on the <a href="/releases">releases page</a>.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>How do I contribute a new parser?</span></button><div class="faq-answer">Fork the relevant repository on GitHub, add your parser following the existing module structure, and submit a pull request. The community reviews and merges contributions regularly. Check the repository README for contribution guidelines.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>How often are the tools updated?</span></button><div class="faq-answer">The tools are actively maintained and updated regularly by the community. New releases are pushed as new parsers are added and bugs are fixed. Subscribe to the mailing list to get notified of new releases.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>Can I use the tools in a commercial setting?</span></button><div class="faq-answer">Yes. iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, and GLEAPP are open source and free to use in commercial, law enforcement, and research settings. Check the license in each repository for specific terms.</div></div>
+      <div class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false"><span>Where can I get support?</span></button><div class="faq-answer">The best places to get help are the GitHub issue trackers for each tool, and by subscribing to the mailing list for announcements and updates.</div></div>
   </div>
-  <div class="lp-hero-bar">
-      <div><div class="lp-stat-num" id="hero-stat-downloads">—</div><div class="lp-stat-lbl">Total Downloads</div></div>
-      <div><div class="lp-stat-num" id="hero-stat-contributors">—</div><div class="lp-stat-lbl">Contributors</div></div>
-      <div><div class="lp-stat-num" id="hero-stat-stars">—</div><div class="lp-stat-lbl">GitHub Stars</div></div>
-      <div><div class="lp-stat-num">4,700+</div><div class="lp-stat-lbl">Artifacts</div></div>
-      <p style="flex-basis:100%;margin:0;font-size:.75rem;color:var(--muted);">Downloads and stars cover the LEAPPs, LAVA and Batch LEAPP. Downloads include checksum files. The contributor count leaves out LAVA.</p>
-    </div>
-  </section>
+  <button type="button" class="more" id="lp-faq-more" aria-expanded="false" aria-controls="lp-faq-grid" hidden>Show all 12 questions</button>
+</div></section>
 
-  <!-- TOOLS -->
-  <section class="lp-section" id="tools">
-    <span class="lp-section-label">The Suite</span>
-    <h2 class="lp-section-title">Eight Tools.<br>One Workflow.</h2>
-    <div class="lp-tools-grid">
-      <div class="lp-tool-card lp-tool-card-ileapp">
-        <div class="lp-tool-tag">iOS · iPadOS</div>
-        <div class="lp-tool-name"><img src="/logos/iLEAPP_icon.png" alt="iLEAPP logo" width="256" height="256" class="lp-tool-logo">iLEAPP</div>
-        <div class="lp-tool-full">iOS Logs, Events and Plists Parser</div>
-        <div class="lp-tool-desc">Parse artifacts from iOS and iPadOS device extractions. Supports full file system, logical, and backup formats.</div>
-        <div class="lp-tool-links">
-          <a href="https://github.com/abrignoni/iLEAPP" class="lp-tool-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a>
-          <a href="https://leapps.org/releases#section-ileapp" class="lp-tool-link"><i class="ti ti-download"></i>Download</a>
-        </div>
-      </div>
-      <div class="lp-tool-card lp-tool-card-aleapp">
-        <div class="lp-tool-tag">Android</div>
-        <div class="lp-tool-name"><img src="/logos/ALEAPP_icon.png" alt="ALEAPP logo" width="256" height="256" class="lp-tool-logo">ALEAPP</div>
-        <div class="lp-tool-full">Android Logs, Events and Protobuf Parser</div>
-        <div class="lp-tool-desc">Comprehensive artifact parsing for Android devices including databases, logs, and application data.</div>
-        <div class="lp-tool-links">
-          <a href="https://github.com/abrignoni/ALEAPP" class="lp-tool-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a>
-          <a href="https://leapps.org/releases#section-aleapp" class="lp-tool-link"><i class="ti ti-download"></i>Download</a>
-        </div>
-      </div>
-      <div class="lp-tool-card lp-tool-card-rleapp">
-        <div class="lp-tool-tag">ISP Returns</div>
-        <div class="lp-tool-name"><img src="/logos/RLEAPP_icon.png" alt="RLEAPP logo" width="256" height="256" class="lp-tool-logo">RLEAPP</div>
-        <div class="lp-tool-full">Returns, Logs, Events and Protobuf Parser</div>
-        <div class="lp-tool-desc">ISP returns artifact parsing. Supports user generated data stores and ISP provided data from social media sites.</div>
-        <div class="lp-tool-links">
-          <a href="https://github.com/abrignoni/RLEAPP" class="lp-tool-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a>
-          <a href="https://leapps.org/releases#section-rleapp" class="lp-tool-link"><i class="ti ti-download"></i>Download</a>
-        </div>
-      </div>
-      <div class="lp-tool-card lp-tool-card-vleapp">
-        <div class="lp-tool-tag">Vehicle Systems</div>
-        <div class="lp-tool-name"><img src="/logos/VLEAPP_icon.png" alt="VLEAPP logo" width="256" height="256" class="lp-tool-logo">VLEAPP</div>
-        <div class="lp-tool-full">Vehicle Logs, Events and Protobuf Parser</div>
-        <div class="lp-tool-desc">Emerging vehicle infotainment and telematics forensics. Parse data from connected car systems and IVI units.</div>
-        <div class="lp-tool-links">
-          <a href="https://github.com/abrignoni/VLEAPP" class="lp-tool-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a>
-          <a href="https://leapps.org/releases#section-vleapp" class="lp-tool-link"><i class="ti ti-download"></i>Download</a>
-        </div>
-      </div>
-      <div class="lp-tool-card lp-tool-card-dleapp">
-        <div class="lp-tool-tag">Desktop &middot; Other</div>
-        <div class="lp-tool-name"><img src="/logos/DLEAPP_icon.png" alt="DLEAPP logo" width="256" height="256" class="lp-tool-logo">DLEAPP</div>
-        <div class="lp-tool-full">Desktop Logs, Events and Protobuf Parser</div>
-        <div class="lp-tool-desc">Parse desktop application artifacts — and anything that doesn't fit the other LEAPPs.</div>
-        <div class="lp-tool-links">
-          <a href="https://github.com/abrignoni/DLEAPP" class="lp-tool-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a>
-          <a href="https://leapps.org/releases#section-dleapp" class="lp-tool-link"><i class="ti ti-download"></i>Download</a>
-        </div>
-      </div>
-      <div class="lp-tool-card lp-tool-card-gleapp">
-        <div class="lp-tool-tag">Images &middot; Video</div>
-        <div class="lp-tool-name"><img src="/logos/GLEAPP_icon.png" alt="GLEAPP logo" width="256" height="256" class="lp-tool-logo">GLEAPP</div>
-        <div class="lp-tool-full">Graphics, Logs, Examination, Automated Processing, Parsing</div>
-        <div class="lp-tool-desc">Triage large sets of images and video. Hash and de-duplicate, read metadata, pull video key frames, match known-hash lists, and review it all in a local gallery.</div>
-        <div class="lp-tool-links">
-          <a href="https://github.com/abrignoni/GLEAPP" class="lp-tool-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a>
-          <a href="https://leapps.org/releases#section-gleapp" class="lp-tool-link"><i class="ti ti-download"></i>Download</a>
-          <a href="/videos/gleapp-intro.mp4?v=20261015" class="lp-tool-link lp-video-open" data-video="gleapp" data-title="GLEAPP in under a minute"><i class="ti ti-player-play"></i>Watch</a>
-          <a href="https://leapps.org/releases#section-gleapp-map-downloader" class="lp-tool-link"><i class="ti ti-map"></i>Offline maps</a>
-        </div>
-      </div>
-      <div class="lp-tool-card lp-tool-card-lava">
-        <div class="lp-tool-tag">Visualization</div>
-        <div class="lp-tool-name"><img src="/logos/LAVA_icon.png" alt="LAVA logo" width="256" height="256" class="lp-tool-logo">LAVA</div>
-        <div class="lp-tool-full">LEAPP Artifact Viewer App</div>
-        <div class="lp-tool-desc">Turn parsed data into clear visual reports.</div>
-        <div class="lp-tool-links">
-          <a href="https://leapps.org/releases#section-lava" class="lp-tool-link"><i class="ti ti-download"></i>Download</a>
-          <a href="/videos/lava-intro.mp4?v=20261015" class="lp-tool-link lp-video-open" data-video="lava" data-title="LAVA in under a minute"><i class="ti ti-player-play"></i>Watch</a>
-        </div>
-      </div>
-      <div class="lp-tool-card lp-tool-card-batch">
-        <div class="lp-tool-tag">Automation</div>
-        <div class="lp-tool-name"><img src="/logos/batch-leapp_icon_1024.png" alt="Batch LEAPP logo" width="1024" height="1024" class="lp-tool-logo">Batch LEAPP</div>
-        <div class="lp-tool-full">Batch processing for LEAPP tools</div>
-        <div class="lp-tool-desc">Run iLEAPP, ALEAPP, RLEAPP, VLEAPP or DLEAPP across a folder of extractions, with one report index, hashing, and a case manifest.</div>
-        <div class="lp-tool-links">
-          <a href="https://github.com/abrignoni/batch-leapp" class="lp-tool-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a>
-          <a href="https://leapps.org/releases#section-batch-leapp" class="lp-tool-link"><i class="ti ti-download"></i>Download</a>
-        </div>
-      </div>
-    </div>
-    <figure class="lp-video">
-      <video controls preload="none" playsinline poster="/videos/leapps-intro.jpg?v=20261015" width="1280" height="720" aria-label="The LEAPPs in under a minute">
-        <source src="/videos/leapps-intro.mp4?v=20261015" type="video/mp4">
-        <a href="/videos/leapps-intro.mp4?v=20261015">Watch the LEAPPs video (MP4)</a>
-      </video>
-      <figcaption>The LEAPPs in under a minute: what iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP parse, the extractions they take, and the reports they write.</figcaption>
-    </figure>
-  </section>
+<section class="wrap split" id="mentions"><div><h2>Featured and recognized</h2><p>LEAPPs tools have been featured, taught, and recognized across the digital forensics community worldwide.</p><a class="underline" href="/resources#mentions">See all recognitions</a></div><div class="seen">
+      <a href="https://www.sans.org/cyber-security-courses/advanced-smartphone-mobile-device-forensics" target="_blank" rel="noopener noreferrer"><span class="mono">Training</span><b>SANS FOR585</b><span>Advanced Smartphone Forensics</span></a>
+      <a href="https://www.youtube.com/watch?v=4LcQm4ErXpA" target="_blank" rel="noopener noreferrer"><span class="mono">Conference</span><b>SANS DFIR Summit</b><span>Presentation</span></a>
+      <a href="https://forensic4cast.com/forensic-4cast-awards/2022-awards/" target="_blank" rel="noopener noreferrer"><span class="mono">Award</span><b>Forensic 4:cast Awards</b><span>2022</span></a>
+      <a href="https://www.youtube.com/watch?v=-VbNreAFL6I" target="_blank" rel="noopener noreferrer"><span class="mono">Conference</span><b>OSDFCon</b><span>2020</span></a>
+</div></section>
 
-  <!-- FEATURES -->
-  <div class="lp-features">
-    <div class="lp-features-inner">
-      <div class="lp-feature-item">
-        <div class="lp-feature-icon"><i class="ti ti-brand-python"></i></div>
-        <div>
-          <h3>Python-based</h3>
-          <p>The parsers are built in Python for cross-platform compatibility. Run on Windows, macOS, or Linux with no licensing fees.</p>
-        </div>
-      </div>
-      <div class="lp-feature-item">
-        <div class="lp-feature-icon"><i class="ti ti-report"></i></div>
-        <div>
-          <h3>HTML Reports</h3>
-          <p>Automatically generates clean, searchable HTML reports ready for documentation and presentation.</p>
-        </div>
-      </div>
-      <div class="lp-feature-item">
-        <div class="lp-feature-icon"><i class="ti ti-plug"></i></div>
-        <div>
-          <h3>Plugin Architecture</h3>
-          <p>Easily add new parsers. The module-based design lets the community extend functionality quickly.</p>
-        </div>
-      </div>
-      <div class="lp-feature-item">
-        <div class="lp-feature-icon"><i class="ti ti-users"></i></div>
-        <div>
-          <h3>Community Driven</h3>
-          <p>Developed and maintained by forensics practitioners. Built for the community, by the community.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="wrap split people" id="people"><div><span id="contributors"></span><span id="translators"></span><h2>Built by the community</h2><p id="lp-people-text">The LEAPPs tools are built by a community of contributors.</p>
+  <div class="linkrow"><a href="/about#contributors">Contributors</a><a href="/about#translators">Language contributors</a><a href="/scoreboard">Scoreboard</a></div></div><div>
+  <dl class="numbers"><div><dt>Total downloads</dt><dd id="hero-stat-downloads">…</dd></div><div><dt>Contributors</dt><dd id="hero-stat-contributors">…</dd></div><div><dt>GitHub stars</dt><dd id="hero-stat-stars">…</dd></div><div><dt>Artifacts</dt><dd>5,100+</dd></div></dl>
+  <p class="note">Downloads and stars cover the LEAPPs, LAVA and Batch LEAPP. Downloads include checksum files. The contributor count leaves out LAVA.</p>
+</div></section>
 
-  <!-- LAVA SPOTLIGHT -->
-  <section class="lp-lava" id="lava">
-    <div class="lp-lava-inner">
-      <div>
-        <span class="lp-lava-tag">Featured Tool</span>
-        <h2>LAVA<br>Visualization</h2>
-        <p>LAVA — LEAPP Artifact Viewer App — takes output from the LEAPP tools and transforms raw parsed data into an easy to navigate interface.</p>
-        <p>Review events across the artifacts in a case. Build a complete picture of user activity for investigations and legal proceedings.</p>
-        <a href="https://leapps.org/releases" class="lp-btn-primary">Download LAVA</a>
-      </div>
-      <div class="lp-lava-screenshot">
-        <img src="/img/lava-screenshot.webp" alt="LAVA application screenshot showing artifact timeline and log data" width="1600" height="882" loading="lazy" />
-      </div>
-    </div>
-  </section>
-
-  <!-- DOWNLOAD -->
-  <section class="lp-section" id="download">
-    <span class="lp-section-label">Releases</span>
-    <h2 class="lp-section-title">Download the Tools</h2>
-    <div class="lp-dl-card lp-dl-compact lp-dl-launcher">
-      <img src="/logos/LEAPP-Launcher_icon.png" alt="LEAPP Launcher logo" width="256" height="256">
-      <div>
-        <h3>Want all the LEAPPs? Start with the launcher.</h3>
-        <p>The LEAPP Launcher opens, gets and updates iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP and GLEAPP from one window.</p>
-        <p>Windows and macOS. It does not get LAVA or Batch LEAPP, and you do not need it to use a LEAPP. Every tool has its own download too.</p>
-      </div>
-      <div class="lp-dl-os">
-        <a href="https://leapps.org/releases#section-launcher" class="lp-dl-btn"><i class="ti ti-download"></i>Download</a>
-        <a href="/videos/launcher-intro.mp4?v=20261214" class="lp-dl-btn lp-video-open" data-video="launcher" data-v="20261214" data-title="The LEAPP Launcher in under a minute"><i class="ti ti-player-play"></i>Watch</a>
-      </div>
-    </div>
-    <div class="lp-dl-card lp-dl-compact">
-      <p>Get the latest stable version of every tool from the Releases page.</p>
-      <div class="lp-dl-os">
-        <a href="https://leapps.org/releases" class="lp-dl-btn"><i class="ti ti-download"></i>All Releases</a>
-        <a href="https://github.com/abrignoni" class="lp-dl-btn" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- MAILING LIST -->
-  <section class="lp-faq-section" id="faq">
-    <div class="lp-faq-inner">
-      <span class="lp-section-label">Got Questions?</span>
-      <h2 class="lp-section-title">FAQ</h2>
-      <p style="color:var(--muted);font-size:.95rem;margin-bottom:2rem;max-width:560px;line-height:1.6">Common questions about the LEAPPs tools. Can&#39;t find what you&#39;re looking for? Reach out via the mailing list.</p>
-      <div class="lp-faq-grid" id="lp-faq-grid">
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">What are the LEAPPs tools?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">LEAPPs is a family of free digital forensics tools — iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, GLEAPP, LAVA, and Batch LEAPP — designed to parse and analyze artifacts from mobile devices, ISP data returns, vehicle systems, and more. They are widely used by law enforcement, examiners, and forensics researchers worldwide.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">Which tool should I use?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">Use <strong style="color:var(--text)">iLEAPP</strong> for iOS and iPadOS devices, <strong style="color:var(--text)">ALEAPP</strong> for Android devices, <strong style="color:var(--text)">RLEAPP</strong> for ISP returns and social media data, <strong style="color:var(--text)">VLEAPP</strong> for vehicle infotainment systems, <strong style="color:var(--text)">DLEAPP</strong> for desktop application artifacts, <strong style="color:var(--text)">GLEAPP</strong> for triaging images and video, and <strong style="color:var(--text)">LAVA</strong> to view and navigate the reports generated by any of the other tools.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">Are the tools free to use?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">Yes — iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, and GLEAPP are completely free and open source. LAVA is also free to download and use.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">What operating systems are supported?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">All tools run on Windows, macOS, and Linux. The LEAPPs, GLEAPP and LAVA have pre-built downloads for all three, so no Python is needed. The LEAPPs and GLEAPP can also be run from source with Python.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">How do I install the tools?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">Download the latest release from the <a href="https://leapps.org/releases">releases page</a>. For the parsers on Windows, unzip the portable download and run the program inside it. On macOS, open the disk image. LAVA uses an installer on Windows and a disk image on macOS. Batch LEAPP comes as a zip on both. To run a parser from source, install Python 3 and run <code>pip install -r requirements.txt</code> followed by the main script.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">What input formats are supported?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">The tools support full file system extractions, logical extractions, and backup formats. For iOS this includes extractions from tools like Cellebrite, Magnet Graykey, and iTunes backups. For Android, extractions from ADB and commercial tools are supported.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">What does LAVA do?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">LAVA — LEAPP Artifact Viewer App — takes the report output generated by iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, or GLEAPP and presents it in an easy to navigate interface. It allows investigators to browse artifacts and filter data.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">How do I report a bug or request a new parser?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">Open an issue on the relevant GitHub repository. Include as much detail as possible — the tool version, operating system, and steps to reproduce the bug. For new parsers, describe the artifact and include a sample if possible. Links to each repo are on the <a href="https://leapps.org/releases">releases page</a>.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">How do I contribute a new parser?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">Fork the relevant repository on GitHub, add your parser following the existing module structure, and submit a pull request. The community reviews and merges contributions regularly. Check the repository README for contribution guidelines.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">How often are the tools updated?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">The tools are actively maintained and updated regularly by the community. New releases are pushed as new parsers are added and bugs are fixed. Subscribe to the mailing list to get notified of new releases.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">Can I use the tools in a commercial setting?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">Yes. iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, and GLEAPP are open source and free to use in commercial, law enforcement, and research settings. Check the license in each repository for specific terms.</div>
-        </div>
-
-        <div class="lp-faq-item">
-          <button class="lp-faq-trigger" onclick="lpFaqToggle(this)">
-            <span class="lp-faq-q">Where can I get support?</span>
-            <i class="ti ti-chevron-down lp-faq-chev" aria-hidden="true"></i>
-          </button>
-          <div class="lp-faq-answer">The best places to get help are the GitHub issue trackers for each tool, and by subscribing to the mailing list for announcements and updates.</div>
-        </div>
-
-      </div>
-      <button type="button" class="lp-faq-more" id="lp-faq-more" aria-expanded="false" aria-controls="lp-faq-grid" hidden>
-        <span id="lp-faq-more-label">Show all 12 questions</span><i class="ti ti-chevron-down" aria-hidden="true"></i>
-      </button>
-      <script>
-        (function() {
-          var grid = document.getElementById('lp-faq-grid');
-          var more = document.getElementById('lp-faq-more');
-          var label = document.getElementById('lp-faq-more-label');
-          var later = Array.prototype.slice.call(grid.querySelectorAll('.lp-faq-item:nth-child(n+7)'));
-          var expanded = false;
-          function setExpanded(open) {
-            expanded = open;
-            later.forEach(function(item) {
-              if (open) item.removeAttribute('hidden');
-              else item.setAttribute('hidden', 'until-found');
-            });
-            more.setAttribute('aria-expanded', String(open));
-            more.classList.toggle('open', open);
-            label.textContent = open ? 'Show fewer questions' : 'Show all 12 questions';
-          }
-          // Browser Find can still reach a collapsed question and opens the list.
-          later.forEach(function(item) {
-            item.addEventListener('beforematch', function() { setExpanded(true); });
-          });
-          setExpanded(false);
-          more.hidden = false;
-          more.addEventListener('click', function() {
-            var opening = !expanded;
-            setExpanded(opening);
-            if (opening) later[0].querySelector('.lp-faq-trigger').focus();
-          });
-        })();
-      </script>
-    </div>
-  </section>
-
-  <section class="lp-mentions-section" id="mentions">
-    <div class="lp-mentions-inner">
-      <span class="lp-section-label">Recognition</span>
-      <h2 class="lp-section-title">Featured &amp; Recognized</h2>
-      <p style="color:var(--muted);font-size:.95rem;margin-bottom:2rem;max-width:560px;">LEAPPs tools have been featured, taught, and recognized across the digital forensics community worldwide.</p>
-      <div class="lp-mentions-grid">
-      <a href="https://www.sans.org/cyber-security-courses/advanced-smartphone-mobile-device-forensics" class="lp-mention-card" target="_blank" rel="noopener noreferrer">
-        <div class="lp-mention-category">Training</div>
-        <div class="lp-mention-name">SANS FOR585</div>
-        <div class="lp-mention-desc">Advanced Smartphone Forensics</div>
-        <div class="lp-mention-ext"><i class="ti ti-external-link"></i>View</div>
-      </a>
-      <a href="https://www.youtube.com/watch?v=4LcQm4ErXpA" class="lp-mention-card" target="_blank" rel="noopener noreferrer">
-        <div class="lp-mention-category">Conference</div>
-        <div class="lp-mention-name">SANS DFIR Summit</div>
-        <div class="lp-mention-desc">Presentation</div>
-        <div class="lp-mention-ext"><i class="ti ti-external-link"></i>View</div>
-      </a>
-      <a href="https://forensic4cast.com/forensic-4cast-awards/2022-awards/" class="lp-mention-card" target="_blank" rel="noopener noreferrer">
-        <div class="lp-mention-category">Award</div>
-        <div class="lp-mention-name">Forensic 4:cast Awards</div>
-        <div class="lp-mention-desc">2022</div>
-        <div class="lp-mention-ext"><i class="ti ti-external-link"></i>View</div>
-      </a>
-      <a href="https://www.youtube.com/watch?v=-VbNreAFL6I" class="lp-mention-card" target="_blank" rel="noopener noreferrer">
-        <div class="lp-mention-category">Conference</div>
-        <div class="lp-mention-name">OSDFCon</div>
-        <div class="lp-mention-desc">2020</div>
-        <div class="lp-mention-ext"><i class="ti ti-external-link"></i>View</div>
-      </a>
-      </div>
-      <div style="margin-top:1.5rem;">
-        <a href="https://leapps.org/resources#mentions" style="font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">See all recognitions <i class="ti ti-arrow-up-right"></i></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="lp-people-strip" id="people" aria-label="Contributors">
-    <span id="contributors"></span><span id="translators"></span>
-    <div class="lp-people-inner">
-      <p id="lp-people-text">The LEAPPs tools are built by a community of contributors.</p>
-      <div class="lp-people-links">
-        <a href="/about#contributors"><i class="ti ti-users" aria-hidden="true"></i>Contributors</a>
-        <a href="/about#translators"><i class="ti ti-language" aria-hidden="true"></i>Language contributors</a>
-        <a href="https://leapps.org/scoreboard"><i class="ti ti-trophy" aria-hidden="true"></i>Scoreboard</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="lp-section" id="blog-teaser">
-    <div class="lp-blog-inner">
-      <div class="lp-blog-head">
-        <div>
-          <span class="lp-section-label">From the Blog</span>
-          <h2 class="lp-section-title">Latest Posts</h2>
-        </div>
-        <a href="https://leapps.org/blog" class="lp-blog-alllink">All posts <i class="ti ti-arrow-right"></i></a>
-      </div>
-      <div class="lp-blog-grid" id="lp-blog-grid">
-        <div class="lp-blog-card"><div class="lp-blog-card-meta"><span style="color: var(--gold-text)">Loading posts…</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="lp-mailing" id="mailing">
-    <div class="lp-mailing-inner">
-      <span class="lp-section-label">Stay in the Loop</span>
-      <h2>Join the<br><span>Mailing List</span></h2>
-      <p class="lp-mailing-intro">Get notified about new tool releases, parser updates, and forensics community news. Nothing else.</p>
-      <div class="lp-mail-perks">
-        <div class="lp-mail-perk"><i class="ti ti-bell"></i>Release alerts</div>
-        <div class="lp-mail-perk"><i class="ti ti-git-branch"></i>New parsers</div>
-        <div class="lp-mail-perk"><i class="ti ti-news"></i>Community updates</div>
-      </div>
-      <div class="lp-mailjet-wrap">
-        <iframe data-w-type="embedded" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+<section class="panel mailing" id="mailing"><div class="wrap"><div><h2>Join the mailing list</h2><p>New tool releases, parser updates and community news. Nothing else. No spam, and you can unsubscribe anytime.</p></div><div><iframe data-w-type="embedded" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
           title="LEAPPs mailing list signup form"
           src="https://shv4k.mjt.lu/wgt/shv4k/0n0g/form?c=10409fc4"
-          width="100%" style="height: 0; min-height: 140px;"></iframe>
-      </div>
-      <p class="lp-mail-note">No spam &middot; Unsubscribe anytime</p>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  </main>
-
-    <footer class="lp-footer">
-    <div class="lp-footer-inner">
-      <div class="lp-footer-brand">
-        <a href="https://leapps.org/" class="lp-footer-wordmark">LEAPPs</a>
-        <p class="lp-footer-tagline">Free, open-source digital forensics tools for practitioners worldwide.</p>
-        <div class="lp-footer-connect">Connect</div>
-        <div class="lp-footer-social">
-          <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ti ti-brand-github"></i></a>
-          <a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ti ti-brand-discord"></i></a>
-          <a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
-          <a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
-          <a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed"><i class="ti ti-rss"></i></a>
-        </div>
-      </div>
-      <div class="lp-footer-cols">
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Explore</div>
-          <a href="https://leapps.org/releases">Releases</a>
-          <a href="https://leapps.org/probes">Probes</a>
-          <a href="https://leapps.org/device-tools">Device Tools</a>
-          <a href="https://leapps.org/artifacts">Artifacts</a>
-          <a href="https://leapps.org/docs">Docs</a>
-          <a href="https://leapps.org/changelog">Changelog</a>
-          <a href="https://leapps.org/stats">Stats</a>
-          <a href="https://leapps.org/releases#code-signing-policy">Code signing policy</a>
-        </div>
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Community</div>
-          <a href="https://leapps.org/blog">Blog</a>
-          <a href="https://leapps.org/scoreboard">Scoreboard</a>
-          <a href="https://leapps.org/resources">Resources</a>
-          <a href="https://leapps.org/designs">Design Reviews</a>
-          <a href="https://leapps.org/guides">Guides</a>
-          <a href="https://leapps.org/mailing">Mailing List</a>
-          <a href="https://leapps.org/about">About</a>
-        </div>
-      </div>
-    </div>
-    <div class="lp-footer-bottom">
-      <span>© 2026 LEAPPs · Free tools · LEAPPs under MIT · LAVA is freeware</span>
-      <span>Built by the community</span>
-    </div>
-  </footer>
-
+          width="100%" style="height: 0; min-height: 140px;"></iframe></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav class="flinks" aria-label="Site pages"><a href="/about">About</a><a href="/releases">Releases</a><a href="/releases#section-launcher">LEAPP Launcher</a><a href="/#lava">LAVA</a><a href="/probes">Probes</a><a href="/device-tools">Device tools</a><a href="/artifacts">Artifacts</a><a href="/docs">Docs</a><a href="/stats">Stats</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a><a href="/guides">Guides</a><a href="/resources">Resources</a><a href="/designs">Design reviews</a><a href="/scoreboard">Scoreboard</a><a href="/about#contributors">Contributors</a><a href="/about#translators">Translators</a><a href="/#faq">FAQ</a><a href="/#mentions">Featured</a><a href="/mailing">Mailing list</a><a href="/releases#code-signing-policy">Code signing policy</a></nav>
+  <div class="flinks"><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer">RSS</a></div>
+  <p class="legal">© 2026 LEAPPs. Free tools, built by the community. LEAPPs under MIT, LAVA is freeware.</p>
+</div></footer>
+<button type="button" class="totop" aria-label="Back to top"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m-6 6 6-6 6 6"/></svg></button>
+<dialog id="search" aria-labelledby="search-title"><div class="inner">
+  <div class="dialogtitle"><h2 id="search-title">Search LEAPPs</h2><button type="button" class="close">Close</button></div>
+  <div class="searchbox"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search artifacts, posts and pages" aria-label="Search artifacts, posts and pages" autocomplete="off" spellcheck="false"></div>
+  <div class="examples">Try <button type="button">WhatsApp</button><button type="button">sms.db</button><button type="button">Find My</button><button type="button">Chrome</button></div>
+  <div class="results" hidden><p role="status"></p><div class="matches"></div><a class="deeper" href="/artifacts"></a></div>
+</div></dialog>
+<dialog class="videobox" id="lp-video-dialog" aria-labelledby="lp-video-dialog-title"><div class="inner">
+  <div class="dialogtitle"><span id="lp-video-dialog-title"></span><button type="button" class="close">Close</button></div>
+  <video controls playsinline preload="none" width="1280" height="720"></video>
+</div></dialog>
+<script src="/js/field.js?v=20261215"></script>
   <script>
     // What's New banner — fetch latest release across all tools
     (async function() {
@@ -1451,48 +232,67 @@ img { max-width: 100%; display: block; }
           return { name: t.name, tag: data.tag_name, date: data.published_at };
         }));
         const valid = results.filter(Boolean);
-        if (!valid.length) { document.getElementById('lp-whats-new').classList.add('hidden'); return; }
+        if (!valid.length) { document.getElementById('lp-whats-new').hidden = true; return; }
         const latest = valid.sort((a, b) => new Date(b.date) - new Date(a.date))[0];
         const d = new Date(latest.date);
         const dateStr = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
         document.getElementById('lp-wn-name').textContent = `${latest.name} ${latest.tag}`;
-        document.getElementById('lp-wn-date').textContent = `Released ${dateStr}`;
-        document.getElementById('lp-whats-new').classList.add('visible');
+        document.getElementById('lp-wn-date').textContent = dateStr;
       } catch(e) {
         console.error('Whats New error:', e);
         const wn = document.getElementById('lp-whats-new');
-        if (wn) wn.classList.add('hidden');
+        if (wn) wn.hidden = true;
       }
     })();
   </script>
   <script>
-    function lpFaqToggle(btn) {
-      const answer = btn.nextElementSibling;
-      const isOpen = btn.classList.contains('open');
-      btn.classList.toggle('open', !isOpen);
-      answer.classList.toggle('open', !isOpen);
-    }
+    // Tool filter
+    (function () {
+      const buttons = [...document.querySelectorAll('.filters button')];
+      buttons.forEach(b => b.addEventListener('click', () => {
+        buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        document.querySelectorAll('.row').forEach(r => { r.hidden = b.textContent !== 'All' && r.dataset.group !== b.textContent; });
+      }));
+    })();
+
+    // Questions: the first six show, and the browser's own Find can still open the rest.
+    (function () {
+      const items = [...document.querySelectorAll('.faq-item')], later = items.slice(6), more = document.getElementById('lp-faq-more');
+      document.getElementById('lp-faq-grid').addEventListener('click', e => {
+        const b = e.target.closest('.faq-trigger');
+        if (b) b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
+      });
+      function setAll(open) {
+        later.forEach(i => { if (open) i.removeAttribute('hidden'); else i.setAttribute('hidden', 'until-found'); });
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? 'Show fewer questions' : `Show all ${items.length} questions`;
+      }
+      later.forEach(i => i.addEventListener('beforematch', () => setAll(true)));
+      setAll(false);
+      more.hidden = false;
+      more.addEventListener('click', () => {
+        const opening = more.getAttribute('aria-expanded') !== 'true';
+        setAll(opening);
+        if (opening) later[0].querySelector('button').focus();
+      });
+    })();
+
+    // Latest posts
+    (async function () {
+      const { esc, postUrl } = window.Field;
+      try {
+        const res = await fetch('/blog/posts/index.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const posts = await res.json();
+        if (!Array.isArray(posts) || !posts.length) throw new Error('empty');
+        document.getElementById('lp-blog-grid').innerHTML = [...posts].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3)
+          .map(p => `<a href="${postUrl(p.slug)}"><span>${esc(p.title)}</span><small>${esc(p.author)}  /  ${esc(p.date)}</small></a>`).join('');
+      } catch (_) {
+        document.getElementById('lp-blog-grid').innerHTML = '<p class="note">The latest posts did not load. <a class="underline" href="/blog">Open the blog</a>.</p>';
+      }
+    })();
   </script>
   <script type="text/javascript" src="https://app.mailjet.com/pas-nc-embedded-v2.js"></script>
-  <script>
-    // Mobile hamburger menu
-    const hamburger = document.getElementById('lp-hamburger');
-    const mobileMenu = document.getElementById('lp-mobile-menu');
-    hamburger.addEventListener('click', function() {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-    });
-    function closeMobileMenu() {
-      hamburger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-    }
-    // Close menu when clicking outside
-    document.addEventListener('click', function(e) {
-      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
-        closeMobileMenu();
-      }
-    });
-  </script>
   <script>
     // Mobile fallback: if Mailjet script hasn't set iframe height after 2s, set a default
     setTimeout(function() {
@@ -1504,20 +304,6 @@ img { max-width: 100%; display: block; }
       });
     }, 2000);
   </script>
-  <script>
-    (function(){
-      var btn=document.getElementById('lp-theme-toggle');
-      var icon=document.getElementById('lp-theme-icon');
-      var t=localStorage.getItem('lp-theme')||'dark';
-      function apply(theme){
-        document.documentElement.setAttribute('data-theme',theme);
-        icon.className=theme==='light'?'ti ti-moon':'ti ti-sun';
-      }
-      apply(t);
-      btn.addEventListener('click',function(){t=t==='dark'?'light':'dark';localStorage.setItem('lp-theme',t);apply(t);});
-    })();
-  </script>
-
   <script>
     (function(){
       const API = 'https://leapps-api.4n6-198.workers.dev';
@@ -1583,254 +369,6 @@ img { max-width: 100%; display: block; }
     })();
   </script>
 
-  <script>
-    // Latest blog posts teaser
-    (function() {
-      const WORKER = 'https://leapps-api.4n6-198.workers.dev';
-      function fmtDate(iso) {
-        const d = new Date(iso + 'T00:00:00');
-        return isNaN(d) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-      }
-      async function loadLatestPosts() {
-        const grid = document.getElementById('lp-blog-grid');
-        if (!grid) return;
-        try {
-          const res = await fetch(`/blog/posts/index.json`);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const posts = await res.json();
-          if (!Array.isArray(posts) || !posts.length) throw new Error('empty');
-          const latest = [...posts]
-            .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-            .slice(0, 3);
-          grid.innerHTML = latest.map(p => `
-            <a class="lp-blog-card" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">
-              <div class="lp-blog-card-meta">
-                <span class="date">${fmtDate(p.date)}</span>
-                <span>${p.author || ''}</span>
-              </div>
-              <h3>${p.title}</h3>
-              <p>${p.excerpt || ''}</p>
-              <span class="lp-blog-card-more">Read post <i class="ti ti-arrow-right"></i></span>
-            </a>`).join('');
-        } catch (e) {
-          // Hide the whole section if posts can't load, so we don't show a broken state
-          const section = document.getElementById('blog-teaser');
-          if (section) section.style.display = 'none';
-        }
-      }
-      loadLatestPosts();
-    })();
-  </script>
-
-</div>
-  <script>
-    // Footer active state
-    (function() {
-      var path = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-      document.querySelectorAll('.lp-footer-col a').forEach(function(a) {
-        var href = a.getAttribute('href') || '';
-        var ap = href.replace(/https:\/\/leapps\.org/, '').replace(/\/+$/, '') || '/';
-        if (ap === path) { a.style.color = 'var(--gold-text)'; a.setAttribute('aria-current', 'page'); }
-      });
-    })();
-  </script>
-  <script>
-    // Back to top button
-    (function() {
-      var btn = document.createElement('button');
-      btn.setAttribute('aria-label', 'Back to top');
-      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
-      btn.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;width:48px;height:48px;background:#F5C020;color:#0E0E0E;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s,background .2s;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.4);';
-      document.body.appendChild(btn);
-      function getScrollTop() { return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0; }
-      function onScroll() {
-        if (getScrollTop() > 200) { btn.style.opacity='1'; btn.style.pointerEvents='auto'; }
-        else { btn.style.opacity='0'; btn.style.pointerEvents='none'; }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.addEventListener('scroll', onScroll, { passive: true });
-      btn.addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
-        document.body.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-      btn.addEventListener('mouseover', function() { btn.style.background='#D4A010'; });
-      btn.addEventListener('mouseout', function() { btn.style.background='#F5C020'; });
-    })();
-  </script>
-  <script>
-    // Site search
-    (function() {
-      const WORKER = 'https://leapps-api.4n6-198.workers.dev';
-      const TOOLS = [
-        { id: 'ileapp', name: 'iLEAPP', repo: 'abrignoni/iLEAPP' },
-        { id: 'aleapp', name: 'ALEAPP', repo: 'abrignoni/ALEAPP' },
-        { id: 'rleapp', name: 'RLEAPP', repo: 'abrignoni/RLEAPP' },
-        { id: 'vleapp', name: 'VLEAPP', repo: 'abrignoni/VLEAPP' },
-        { id: 'dleapp', name: 'DLEAPP', repo: 'abrignoni/DLEAPP' },
-      ];
-      let cache = null, loading = false;
-
-      window.getData = async function getData() {
-        if (cache) return cache;
-        if (loading) return null;
-        loading = true;
-        try {
-          const [blogRes, pagesRes, ...artifactRess] = await Promise.all([
-            fetch(`/blog/posts/index.json`).then(r => r.ok ? r.json() : []),
-            fetch(`/search-index.json`).then(r => r.ok ? r.json() : []),
-            ...TOOLS.map(t => fetch(`${WORKER}/repos/${t.repo}/contents/scripts/artifacts`).then(r => r.ok ? r.json() : []).then(files => ({ tool: t, files })))
-          ]);
-          const posts = Array.isArray(blogRes) ? blogRes : [];
-          const pages = Array.isArray(pagesRes) ? pagesRes : [];
-          const artifacts = [];
-          artifactRess.forEach(({ tool, files }) => {
-            if (!Array.isArray(files)) return;
-            files.filter(f => f.name.endsWith('.py') && f.name !== '__init__.py').forEach(f => {
-              artifacts.push({ name: f.name.replace('.py', '').replace(/_/g, ' '), tool: tool.name, url: `https://leapps.org/artifacts?q=${encodeURIComponent(f.name.replace(/\.py$/, ""))}` });
-            });
-          });
-          cache = { posts, artifacts, pages };
-        } catch(e) { cache = { posts: [], artifacts: [], pages: [] }; }
-        loading = false;
-        return cache;
-      }
-
-      function renderResults(query, data) {
-        const q = query.toLowerCase().trim();
-        const el = document.getElementById('lp-search-results');
-        if (!q) { el.style.display = 'none'; return; }
-
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 5);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-
-        if (!posts.length && !arts.length && !pages.length) {
-          el.innerHTML = '<div class="lp-search-empty">No results found.</div>';
-          el.style.display = 'block';
-          return;
-        }
-
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => {
-            html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`;
-          });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => {
-            html += `<a class="lp-search-item" href="${a.url}">${a.name} <span class="lp-search-badge">${a.tool}</span></a>`;
-          });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => {
-            html += `<a class="lp-search-item" href="${p.url}">${p.title} <span class="lp-search-badge">${p.page}</span></a>`;
-          });
-        }
-        el.innerHTML = html;
-        el.style.display = 'block';
-      }
-
-      const input = document.getElementById('lp-search-input');
-      const results = document.getElementById('lp-search-results');
-      if (!input) return;
-
-      let debounce;
-      input.addEventListener('input', async () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }, 200);
-      });
-      input.addEventListener('focus', async () => {
-        if (input.value.length > 1) {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }
-        // Prefetch on first focus
-        getData();
-      });
-      document.addEventListener('click', e => {
-        if (!document.getElementById('lp-search-wrap')?.contains(e.target)) {
-          results.style.display = 'none';
-        }
-      });
-    })();
-  </script>
-  <script>
-    // Mobile search
-    (function() {
-      const input = document.getElementById('lp-mobile-search-input');
-      const results = document.getElementById('lp-mobile-search-results');
-      if (!input) return;
-      let debounce;
-      input.addEventListener('input', () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderMobileResults(input.value, data);
-        }, 200);
-      });
-      function renderMobileResults(query, data) {
-        const q = query.toLowerCase().trim();
-        if (!q) { results.style.display = 'none'; return; }
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 4);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        if (!posts.length && !arts.length && !pages.length) {
-          results.innerHTML = '<div class="lp-search-empty" style="padding:.75rem;color:var(--muted);font-family:var(--font-mono);font-size:.75rem;text-align:center;">No results found.</div>';
-          results.style.display = 'block'; return;
-        }
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => { html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`; });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => { html += `<a class="lp-search-item" href="${a.url}">${a.name}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${a.tool}</span></a>`; });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => { html += `<a class="lp-search-item" href="${p.url}">${p.title}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${p.page}</span></a>`; });
-        }
-        results.innerHTML = html;
-        results.style.display = 'block';
-      }
-    })();
-  </script>
-  <script src="/analytics.js?v=20261123" defer></script>
-  <dialog class="lp-video-dialog" id="lp-video-dialog" aria-labelledby="lp-video-dialog-title">
-    <div class="lp-video-dialog-bar">
-      <span id="lp-video-dialog-title"></span>
-      <button type="button" class="lp-video-close" aria-label="Close video"><i class="ti ti-x"></i></button>
-    </div>
-    <video controls playsinline preload="none" width="1280" height="720"></video>
-  </dialog>
-  <script>
-  (function () {
-    var dlg = document.getElementById('lp-video-dialog');
-    if (!dlg || typeof dlg.showModal !== 'function') return; // links fall back to the MP4
-    var v = dlg.querySelector('video'), title = document.getElementById('lp-video-dialog-title');
-    document.querySelectorAll('.lp-video-open').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        var k = a.getAttribute('data-video'), ver = a.getAttribute('data-v') || '20261015';
-        title.textContent = a.getAttribute('data-title') || '';
-        v.poster = '/videos/' + k + '-intro.jpg?v=' + ver;
-        v.src = '/videos/' + k + '-intro.mp4?v=' + ver;
-        dlg.showModal();
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
-      });
-    });
-    dlg.addEventListener('close', function () { v.pause(); v.removeAttribute('src'); v.load(); });
-    dlg.querySelector('.lp-video-close').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-  })();
-  </script>
+<script src="/analytics.js?v=20261123" defer></script>
 </body>
 </html>
