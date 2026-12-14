@@ -365,6 +365,10 @@ summary::-webkit-details-marker { display: none; }
   .record { gap: 2rem; }
   .recent div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* One more header link than fits at full spacing. */
+@media (min-width: 881px) { .nav > :first-child { flex-shrink: 0; } }
+@media (min-width: 1081px) and (max-width: 1200px) { .nav { gap: 1.25rem; } #mainnav { gap: 1.05rem; } }
+@media (min-width: 881px) and (max-width: 980px) { .nav { gap: .9rem; } #mainnav { gap: .95rem; font-size: .95em; } }
 @media (max-width: 940px) {
   .pageintro svg { width: 28%; }
   .formrow { padding: .95rem .7rem; gap: .7rem; }

@@ -197,3 +197,14 @@ main .lp-about-full { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem
 main .lp-about-full h4 { margin-bottom: .6rem; }
 @media (max-width: 768px) { main .lp-about-full { grid-template-columns: 1fr; } }
 @media print { main .lp-more summary::after { display: none; } }
+
+/* Between phone and desktop sizes: wide content wraps, or scrolls in its own box. */
+main .lp-main-content { min-width: 0; }
+@media (min-width: 769px) and (max-width: 900px) { main .lp-main { grid-template-columns: 190px minmax(0, 1fr); gap: 2rem; } }
+main .lp-tool-header, main .lp-contrib-row { flex-wrap: wrap; }
+main .lp-contrib-right { flex-shrink: 1; min-width: 0; }
+@media (max-width: 700px) { main .lp-contrib-right { flex: 1 1 100%; } }
+main .lp-release-assets { min-width: 0; }
+main .lp-asset-row, main .lp-asset-row-btns, main .lp-asset-row-btns > div { flex-wrap: wrap; }
+main .lp-table-scroll { max-width: 100%; overflow-x: auto; }
+@media print { main .lp-table-scroll { overflow: visible; } }
