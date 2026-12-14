@@ -14,6 +14,7 @@
   --color-vleapp-text: #545A65;
   --color-dleapp-text: #7B34B9;
   --color-gleapp-text: #8D470D;
+  --color-batch-text: #3B52A8;
   --color-probes-text: #425D74;
   --rank-1-text: #385E77;
   --rank-2-text: #2F5C8B;
@@ -28,6 +29,7 @@
   --color-vleapp: #69717E; --color-vleapp-rgb: 105,113,126;
   --color-dleapp: #933EDC; --color-dleapp-rgb: 147,62,220;
   --color-gleapp: #A4530F; --color-gleapp-rgb: 164,83,15;
+  --color-batch: #3B52A8; --color-batch-rgb: 59,82,168;
   --color-launcher: #1B8F80; --color-launcher-rgb: 27,143,128;
   --color-probes: #46627A; --color-probes-rgb: 70,98,122;
 }
@@ -38,6 +40,7 @@
   --color-vleapp: #27CFFC; --color-vleapp-rgb: 39,207,252;
   --color-dleapp: #CF7BFB; --color-dleapp-rgb: 207,123,251;
   --color-gleapp: #FD9B41; --color-gleapp-rgb: 253,155,65;
+  --color-batch: #A9BEFF; --color-batch-rgb: 169,190,255;
   --color-lava: #0F6CA4; --color-lava-rgb: 15,108,164;
   --color-lava-text: #5AB0E6;
   --color-kdl-text: #EC6A66;
@@ -56,6 +59,7 @@
   --color-vleapp-text: var(--color-vleapp);
   --color-dleapp-text: var(--color-dleapp);
   --color-gleapp-text: var(--color-gleapp);
+  --color-batch-text: var(--color-batch);
   --color-probes-text: var(--color-probes);
   --rank-1-text: var(--rank-1);
   --rank-2-text: var(--rank-2);
@@ -96,8 +100,8 @@ main .lp-btn-primary:hover { background: var(--ink); color: var(--bg) !important
 [data-theme="light"] .lp-output-badge.kml { color: #8B471B; }
 [data-theme="light"] .lp-code span.st { color: #4F5F1B; }
 [data-theme="light"] .lp-cl-tool.batch, [data-theme="light"] .lp-latest-chip-tool.batch,
-[data-theme="light"] .lp-tool-card-batch .lp-tool-tag, [data-theme="light"] .lp-tool-card-batch .lp-tool-name { color: #11655B; }
-[data-theme="light"] .lp-tool-card-batch .lp-tool-link, [data-theme="light"] .lp-dl-btn-batch { color: #11655B !important; }
+[data-theme="light"] .lp-tool-card-batch .lp-tool-tag, [data-theme="light"] .lp-tool-card-batch .lp-tool-name { color: var(--color-batch-text); }
+[data-theme="light"] .lp-tool-card-batch .lp-tool-link, [data-theme="light"] .lp-dl-btn-batch { color: var(--color-batch-text) !important; }
 [data-theme="light"] .lp-cl-tool.appwalk, [data-theme="light"] .lp-latest-chip-tool.appwalk { color: #13645C; }
 [data-theme="light"] .lp-tool-desc, [data-theme="light"] .lp-prose-section p,
 [data-theme="light"] .breadcrumb .sep, [data-theme="light"] .lp-status-sep { color: var(--muted); }
