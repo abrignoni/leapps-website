@@ -270,18 +270,19 @@ if (window.ResizeObserver) {
     <div class="lp-step-num">03</div>
     <div class="lp-step-body">
       <div class="lp-step-title">Install &amp; Run</div>
-      <p class="lp-step-desc">LEAPPs tools run on Python 3.11+. Download the latest release, install dependencies, and run against your extraction folder.</p>
-      <p style="font-size: 0.96rem;margin-bottom:1rem;padding:.6rem .9rem;background:var(--surface);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;">💡 <strong>Prefer not to run Python scripts directly?</strong> The <a href="/releases" style="color: var(--gold-text);text-decoration:none;">Releases page</a> provides pre-built downloads for Windows, macOS and Linux, so no Python installation is needed. For iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP each download is one program: started with no arguments it opens the window, and given arguments it runs as the command line.</p>
+      <p class="lp-step-desc">Download a ready-made program, or run the Python source.</p>
+      <p style="font-size: 0.96rem;margin-bottom:1rem;padding:.6rem .9rem;background:var(--surface);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;"><strong>Ready-made programs</strong> for Windows, macOS and Linux are on the <a href="/releases" style="color: var(--gold-text);text-decoration:none;">Releases page</a>. They need no Python install. iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP are each one program: started with no arguments it opens the window, and given arguments it runs as the command line.</p>
 
-      <div class="lp-code-label">Fastest install — macOS (Homebrew)</div>
+      <div class="lp-code-label">Fastest install on a Mac: Homebrew</div>
       <div class="lp-code" style="white-space:pre;"><span class="kw">brew</span> trust leapps-org/leapps      <span class="cm"># trust the tap before adding it</span>
 <span class="kw">brew</span> tap leapps-org/leapps
 <span class="kw">brew</span> install --cask ileapp        <span class="cm"># iLEAPP: app and command line together</span>
 <span class="kw">brew</span> install --cask aleapp        <span class="cm"># same for rleapp, vleapp, dleapp</span>
 <span class="kw">brew</span> install --cask gleapp        <span class="cm"># GLEAPP: app and gleapp command</span>
 <span class="kw">brew</span> install --cask lava          <span class="cm"># LAVA</span></div>
-      <p style="font-size: 0.9rem;color:var(--muted);margin:.5rem 0 1.25rem;">A Homebrew install handles Python and dependencies for you, so skip the pip steps below and run the tool directly. Current Homebrew may require you to trust the tap first; an older Homebrew that has no <code style="font-size: 0.9rem;color: var(--gold-text);">brew trust</code> command can skip that line. For iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP the cask installs the app and links its command line (<code style="font-size: 0.9rem;color: var(--gold-text);">ileapp</code>, <code style="font-size: 0.9rem;color: var(--gold-text);">aleapp</code>, <code style="font-size: 0.9rem;color: var(--gold-text);">rleapp</code>, <code style="font-size: 0.9rem;color: var(--gold-text);">vleapp</code>, <code style="font-size: 0.9rem;color: var(--gold-text);">dleapp</code>): started with no arguments it opens the window, and given arguments it runs as the command line. Full walkthrough in the <a href="/blog-post?post=installing-leapps-with-homebrew" style="color: var(--gold-text);text-decoration:none;">Homebrew guide</a>. On Windows, use the pre-built executables or the manual steps below.</p>
+      <p style="font-size: 0.9rem;color:var(--muted);margin:.5rem 0 1.25rem;">Homebrew handles Python and dependencies, so skip the pip steps below. If your Homebrew is older and has no <code style="font-size: 0.9rem;color: var(--gold-text);">brew trust</code> command, skip that line. The <a href="/blog-post?post=installing-leapps-with-homebrew" style="color: var(--gold-text);text-decoration:none;">Homebrew guide</a> has the full walkthrough.</p>
 
+      <p style="margin-bottom:.75rem;"><strong>Or run the Python source.</strong> It needs <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" style="color: var(--gold-text);text-decoration:none;">Python 3.11 or later</a>.</p>
       <div class="lp-tabs" id="run-tabs">
         <div class="lp-tab active" data-tab="gui">GUI</div>
         <div class="lp-tab" data-tab="cli">Command Line</div>
@@ -293,7 +294,6 @@ if (window.ResizeObserver) {
         <div class="lp-code-label">Step 2 — Launch the GUI</div>
         <div class="lp-code"><span class="kw">python</span> ileappGUI.py  <span class="cm"># or aleappGUI.py / rleappGUI.py / vleappGUI.py / dleappGUI.py</span></div>
         <p style="font-size: 0.9rem;color:var(--muted);margin-top:.5rem;">Select your input folder (extraction source) and output folder, then click <strong style="color:var(--text);">Process</strong>. The GUI will show progress per module.</p>
-        <p style="font-size: 0.84rem;color:var(--muted);margin-top:.5rem;">GLEAPP does not share this command line. It opens with <code style="font-size: 0.9rem;color: var(--gold-text);">python gleappGUI.py</code> for the desktop window, or <code style="font-size: 0.9rem;color: var(--gold-text);">python gleapp.py web</code> for the same interface in a browser.</p>
       </div>
 
       <div id="tab-cli" style="display:none;">
@@ -312,12 +312,11 @@ if (window.ResizeObserver) {
 <span class="kw">-o</span>, <span class="kw">--output_path</span> <span class="st">OUTPUT_PATH</span>     <span class="cm"># path to base output folder (must exist)</span>
 <span class="kw">-i</span>, <span class="kw">--input_path</span>  <span class="st">INPUT_PATH</span>      <span class="cm"># path to extraction source</span></div>
         <p style="font-size: 0.84rem;color:var(--muted);margin-top:.75rem;">Each tool may have additional options. Run <code style="font-size: 0.9rem;color: var(--gold-text);">python ileapp.py -h</code> (or <code style="font-size: 0.9rem;color: var(--gold-text);">aleapp.py</code>, <code style="font-size: 0.9rem;color: var(--gold-text);">rleapp.py</code>, <code style="font-size: 0.9rem;color: var(--gold-text);">vleapp.py</code>, <code style="font-size: 0.9rem;color: var(--gold-text);">dleapp.py</code>) to see the full list of options for that tool.</p>
-        <p style="font-size: 0.84rem;color:var(--muted);margin-top:.5rem;">GLEAPP does not share this command line. It opens with <code style="font-size: 0.9rem;color: var(--gold-text);">python gleappGUI.py</code> for the desktop window, or <code style="font-size: 0.9rem;color: var(--gold-text);">python gleapp.py web</code> for the same interface in a browser.</p>
       </div>
 
+      <p style="font-size: 0.84rem;color:var(--muted);margin-top:.5rem;">GLEAPP does not share this command line. It opens with <code style="font-size: 0.9rem;color: var(--gold-text);">python gleappGUI.py</code> for the desktop window, or <code style="font-size: 0.9rem;color: var(--gold-text);">python gleapp.py web</code> for the same interface in a browser.</p>
+
       <ul class="lp-checklist" style="margin-top:1rem;">
-        <li><i class="ti ti-download"></i>Download the latest release from <a href="/releases" style="color: var(--gold-text);text-decoration:none;">leapps.org/releases</a></li>
-        <li><i class="ti ti-brand-python"></i>Requires Python 3.11 or later — <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" style="color: var(--gold-text);text-decoration:none;">python.org/downloads</a></li>
         <li><i class="ti ti-folder"></i>Point the tool at the whole extraction unless you are parsing one file with <code>-t file</code> (iLEAPP and VLEAPP)</li>
         <li><i class="ti ti-clock"></i>Runtime depends on extraction size</li>
       </ul>

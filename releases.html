@@ -144,6 +144,8 @@
     }
 .lp-brew-copy:hover, .lp-brew-copy.copied { color: var(--accent); border-color: var(--accent); }
 .lp-install-note { font-size: 0.84rem; color: var(--muted); margin-top: .5rem; }
+.lp-install-list { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; font-size: .96rem; line-height: 1.55; }
+.lp-install-list code { font-family: var(--font-mono); font-size: .9rem; }
 .lp-install-note a { color: var(--accent); text-decoration: none; }
 .lp-install-note code { font-family: var(--font-mono); font-size: 0.84rem; color: var(--text); }
 .lp-releases-list { display: flex; flex-direction: column; gap: .75rem; }
@@ -588,6 +590,25 @@
       </figure>
     </section>
 
+    <!-- HOMEBREW -->
+    <section class="lp-tool-section" id="homebrew">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">macOS</div>
+          <h2>Installing with Homebrew</h2>
+        </div>
+      </div>
+      <div class="lp-install-box">
+        <ul class="lp-install-list">
+          <li>Run the Tap line once. It covers every tool on this page that has a Homebrew box.</li>
+          <li><code>brew trust</code> tells Homebrew to trust the tap. If your Homebrew is older and has no such command, leave that part out.</li>
+          <li>iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP are each one program. Type its name (<code>ileapp</code>, for example) to open the window, or add arguments to run it as the command line.</li>
+          <li>If you installed iLEAPP, ALEAPP, RLEAPP or VLEAPP with the older Homebrew formula, the app install below replaces it. Homebrew can migrate an existing install.</li>
+        </ul>
+        <div class="lp-install-note">The <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a> has the full walkthrough.</div>
+      </div>
+    </section>
+
     <!-- LAVA -->
     <section class="lp-tool-section" id="section-lava" data-tool="lava">
       <div class="lp-tool-header">
@@ -616,11 +637,10 @@
         </div>
       </div>
       <div class="lp-install-box">
-        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install on a Mac: Homebrew</div>
         <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="LAVA" aria-label="Copy LAVA tap command"><i class="ti ti-copy"></i></button></div>
         <div class="lp-install-row"><span class="lp-install-tag">GUI</span><code>brew install --cask lava</code><button class="lp-brew-copy" data-copy="brew install --cask lava" data-tool="LAVA" aria-label="Copy LAVA GUI install command"><i class="ti ti-copy"></i></button></div>
-        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div class="lp-install-note">First time with Homebrew? <a href="#homebrew">Read this first</a>. Not on a Mac, or installing by hand? Use a build below.</div>
       </div>
       <div class="lp-status-bar">
         <div class="lp-status-dot"></div>
@@ -645,12 +665,10 @@
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-aleapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-aleapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/ALEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
       <div class="lp-install-box">
-        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install on a Mac: Homebrew</div>
         <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="ALEAPP" aria-label="Copy ALEAPP tap command"><i class="ti ti-copy"></i></button></div>
         <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask aleapp</code><button class="lp-brew-copy" data-copy="brew install --cask aleapp" data-tool="ALEAPP" aria-label="Copy ALEAPP app install command"><i class="ti ti-copy"></i></button></div>
-        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-        <div class="lp-install-note">ALEAPP is one program now. The <code>aleapp</code> cask installs ALEAPP.app and links its command line as <code>aleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
-        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div class="lp-install-note">First time with Homebrew? <a href="#homebrew">Read this first</a>. Not on a Mac, or installing by hand? Use a build below.</div>
       </div>
       <div class="lp-status-bar">
         <div class="lp-status-dot"></div>
@@ -673,12 +691,10 @@
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-ileapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-ileapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/iLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
       <div class="lp-install-box">
-        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install on a Mac: Homebrew</div>
         <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="iLEAPP" aria-label="Copy iLEAPP tap command"><i class="ti ti-copy"></i></button></div>
         <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask ileapp</code><button class="lp-brew-copy" data-copy="brew install --cask ileapp" data-tool="iLEAPP" aria-label="Copy iLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-        <div class="lp-install-note">iLEAPP is one program now. The <code>ileapp</code> cask installs iLEAPP.app and links its command line as <code>ileapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
-        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div class="lp-install-note">First time with Homebrew? <a href="#homebrew">Read this first</a>. Not on a Mac, or installing by hand? Use a build below.</div>
       </div>
       <div class="lp-status-bar">
         <div class="lp-status-dot"></div>
@@ -701,12 +717,10 @@
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-rleapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-rleapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/RLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
       <div class="lp-install-box">
-        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install on a Mac: Homebrew</div>
         <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="RLEAPP" aria-label="Copy RLEAPP tap command"><i class="ti ti-copy"></i></button></div>
         <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask rleapp</code><button class="lp-brew-copy" data-copy="brew install --cask rleapp" data-tool="RLEAPP" aria-label="Copy RLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-        <div class="lp-install-note">RLEAPP is one program now. The <code>rleapp</code> cask installs RLEAPP.app and links its command line as <code>rleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
-        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div class="lp-install-note">First time with Homebrew? <a href="#homebrew">Read this first</a>. Not on a Mac, or installing by hand? Use a build below.</div>
       </div>
       <div class="lp-status-bar">
         <div class="lp-status-dot"></div>
@@ -729,12 +743,10 @@
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-vleapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-vleapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/VLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
       <div class="lp-install-box">
-        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install on a Mac: Homebrew</div>
         <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="VLEAPP" aria-label="Copy VLEAPP tap command"><i class="ti ti-copy"></i></button></div>
         <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask vleapp</code><button class="lp-brew-copy" data-copy="brew install --cask vleapp" data-tool="VLEAPP" aria-label="Copy VLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-        <div class="lp-install-note">VLEAPP is one program now. The <code>vleapp</code> cask installs VLEAPP.app and links its command line as <code>vleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
-        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div class="lp-install-note">First time with Homebrew? <a href="#homebrew">Read this first</a>. Not on a Mac, or installing by hand? Use a build below.</div>
       </div>
       <div class="lp-status-bar">
         <div class="lp-status-dot"></div>
@@ -771,12 +783,10 @@
         </div>
       </div>
       <div class="lp-install-box">
-        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install on a Mac: Homebrew</div>
         <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="DLEAPP" aria-label="Copy DLEAPP tap command"><i class="ti ti-copy"></i></button></div>
         <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask dleapp</code><button class="lp-brew-copy" data-copy="brew install --cask dleapp" data-tool="DLEAPP" aria-label="Copy DLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-        <div class="lp-install-note">DLEAPP is one program now. The <code>dleapp</code> cask installs DLEAPP.app and links its command line as <code>dleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line.</div>
-        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div class="lp-install-note">First time with Homebrew? <a href="#homebrew">Read this first</a>. Not on a Mac, or installing by hand? Use a build below.</div>
       </div>
       <div class="lp-status-bar">
         <div class="lp-status-dot"></div>
@@ -838,12 +848,11 @@
         </details>
       </div>
       <div class="lp-install-box">
-        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install on a Mac: Homebrew</div>
         <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="GLEAPP" aria-label="Copy GLEAPP tap command"><i class="ti ti-copy"></i></button></div>
         <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask gleapp</code><button class="lp-brew-copy" data-copy="brew install --cask gleapp" data-tool="GLEAPP" aria-label="Copy GLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-        <div class="lp-install-note">The <code>gleapp</code> cask installs GLEAPP.app and links a <code>gleapp</code> command that opens the window. <code>gleapp web</code> opens the same interface in a browser.</div>
-        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div class="lp-install-note"><code>gleapp</code> opens the window. <code>gleapp web</code> opens the same interface in a browser.</div>
+        <div class="lp-install-note">First time with Homebrew? <a href="#homebrew">Read this first</a>. Not on a Mac, or installing by hand? Use a build below.</div>
       </div>
       <div class="lp-status-bar">
         <div class="lp-status-dot"></div>
