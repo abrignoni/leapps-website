@@ -568,8 +568,15 @@
       if (!best && b.dataset.sort === state.sort) b.dataset.dir = state.dir; else delete b.dataset.dir;
     });
     $('toolhead').textContent = state.tool === 'dleapp' ? 'Platform' : 'Tool';
+    // Tools arrive one at a time while loading. Keep keyboard focus on the record it was on.
+    const stops = 'summary, a[href]', held = document.activeElement.closest('#records .entry');
+    const heldAt = held ? [...held.querySelectorAll(stops)].indexOf(document.activeElement) : -1;
     $('records').innerHTML = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(record).join('')
       || (finished ? '<p class="empty">No matching artifacts. <button type="button" data-act="reset">Clear filters</button></p>' : '');
+    if (heldAt >= 0) {
+      const same = document.querySelector(`#records .entry[data-id="${CSS.escape(held.dataset.id)}"]`);
+      if (same) same.querySelectorAll(stops)[heldAt]?.focus({ preventScroll: true });
+    }
     pager.hidden = pages === 1;
     pager.querySelector('span').textContent = `Page ${num(page)} of ${num(pages)}`;
     pager.querySelector('.prev').disabled = page <= 1;

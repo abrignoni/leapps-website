@@ -42,7 +42,9 @@
     let hold = true;
     const release = () => { hold = false; };
     const jump = () => {
-      const el = hold && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      let id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) { /* a stray % in the address: use it as typed */ }
+      const el = hold && id && document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: 'instant' });
     };
     const again = () => { hold = true; jump(); };
@@ -170,7 +172,9 @@
     if (e.key !== 'Enter' || !field.value.trim()) return;
     e.preventDefault();
     clearTimeout(wait);
+    const asked = field.value;
     await search();
+    if (!dlg.open || field.value !== asked) return; // closed or changed while the index loaded
     const first = $('a', out) || $('#search .deeper');
     if (first) first.click();
   });
