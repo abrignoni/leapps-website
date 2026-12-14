@@ -172,3 +172,13 @@ main .lp-contrib-tag-lang { background: none; }
 main .lp-status-sep { color: var(--muted); }
 main .lp-sidebar .lp-sidebar-links a i { color: var(--muted); }
 main .lp-release-card .lp-latest-badge, main .lp-latest-badge { color: var(--text); }
+/* The suite's small icons keep each tool's color. The names stay neutral. */
+main .lp-sidebar .lp-sidebar-links a[data-tool=launcher] i { color: var(--color-launcher-text); }
+main .lp-sidebar .lp-sidebar-links a[data-tool=lava] i { color: var(--color-lava-text); }
+main .lp-sidebar .lp-sidebar-links a[data-tool=aleapp] i { color: var(--color-aleapp-text); }
+main .lp-sidebar .lp-sidebar-links a[data-tool=ileapp] i { color: var(--color-ileapp-text); }
+main .lp-sidebar .lp-sidebar-links a[data-tool=rleapp] i { color: var(--color-rleapp-text); }
+main .lp-sidebar .lp-sidebar-links a[data-tool=vleapp] i { color: var(--color-vleapp-text); }
+main .lp-sidebar .lp-sidebar-links a[data-tool=dleapp] i { color: var(--color-dleapp-text); }
+main .lp-sidebar .lp-sidebar-links a[data-tool=gleapp] i { color: var(--color-gleapp-text); }
+main .lp-sidebar .lp-sidebar-links a[data-tool=batch] i { color: var(--color-batch-text); }

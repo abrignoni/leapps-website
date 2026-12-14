@@ -57,7 +57,7 @@
       size.disconnect();
       window.removeEventListener('hashchange', again);
       moves.forEach(m => window.removeEventListener(m, release));
-    }, 300));
+    }, 3000)); // images and fonts can still move the page for a moment
   }
 
   window.Field = { API, TOOLS, RESEARCH, esc, norm, terms, stem, postUrl, moduleUrl, shortDate, holdSection };
