@@ -477,7 +477,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/css/field-pages.css?v=20261215" />
+  <link rel="stylesheet" href="/css/field-pages.css?v=20261216" />
   <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
 </head>
 <body>
@@ -798,22 +798,44 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-gleapp"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-gleapp"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/GLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
+      <div class="lp-about-box lp-about-short">
         <div>
-          <h3>What is GLEAPP?</h3>
-          <p>Triage and analysis for large sets of images and video. GLEAPP ingests media from folders, full file system extractions and disk images, hashes and de-duplicates it, reads metadata, pulls video key frames, matches known-hash lists, and opens a local review gallery to work the backlog in.</p>
-          <p>It is a tool for authorized examiners. It ships no illegal-content hash database and downloads nothing. It never assigns a category. Face detection and skin-tone ratio are triage signals, and visual similarity groups files for the examiner to review.</p>
-        </div>
-        <div>
-          <h3>Highlights</h3>
+          <h3>What it does</h3>
+          <p>Helps you work through large sets of images and video. It de-duplicates them, reads metadata, pulls video key frames, matches known-hash lists and opens a local review gallery.</p>
           <ul>
-            <li>Reads folders, full file system extractions, and E01 or raw disk images, walking each file system file by file, with optional recovery of deleted media</li>
-            <li>Exact and visual de-duplication, EXIF and GPS metadata, video key frames, and known-hash matching (Project VIC, CAID-style, CSV, and the NSRL RDS)</li>
-            <li>HTML contact sheet, CSV, JSON, KMZ, and a LAVA project as output</li>
-            <li>Offline maps: import an area cut by the <a href="#section-gleapp-map-downloader">GLEAPP Map Downloader</a> under Maps, Import. GLEAPP makes no network requests of its own. On Windows, Microsoft's WebView2 runtime may send its own diagnostic data</li>
-            <li>Builds for Windows, macOS (Apple silicon and Intel), and Linux, so no Python is needed</li>
+            <li><strong>Reads:</strong> folders, full file system extractions, and E01 or raw disk images</li>
+            <li><strong>Known hashes:</strong> Project VIC, CAID-style, CSV and the NSRL RDS</li>
+            <li><strong>Writes:</strong> HTML, CSV, JSON, KMZ and a LAVA project</li>
+            <li>Offline maps, with a file from the <a href="#section-gleapp-map-downloader">Map Downloader</a></li>
           </ul>
         </div>
+        <div>
+          <h3>Know before you use it</h3>
+          <ul>
+            <li>For authorized examiners. It ships no illegal-content hash database and never assigns a category.</li>
+            <li>Face detection, skin-tone ratio and visual similarity are for triage. Review the files yourself.</li>
+            <li>GLEAPP makes no network requests of its own. On Windows, Microsoft's WebView2 runtime may send its own diagnostic data.</li>
+          </ul>
+        </div>
+        <details class="lp-more"><summary>Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What is GLEAPP?</h4>
+            <p>Triage and analysis for large sets of images and video. GLEAPP ingests media from folders, full file system extractions and disk images, hashes and de-duplicates it, reads metadata, pulls video key frames, matches known-hash lists, and opens a local review gallery to work the backlog in.</p>
+            <p>It is a tool for authorized examiners. It ships no illegal-content hash database and downloads nothing. It never assigns a category. Face detection and skin-tone ratio are triage signals, and visual similarity groups files for the examiner to review.</p>
+          </div>
+          <div>
+            <h4>Highlights</h4>
+            <ul>
+              <li>Reads folders, full file system extractions, and E01 or raw disk images, walking each file system file by file, with optional recovery of deleted media</li>
+              <li>Exact and visual de-duplication, EXIF and GPS metadata, video key frames, and known-hash matching (Project VIC, CAID-style, CSV, and the NSRL RDS)</li>
+              <li>HTML contact sheet, CSV, JSON, KMZ, and a LAVA project as output</li>
+              <li>Offline maps: import an area cut by the <a href="#section-gleapp-map-downloader">GLEAPP Map Downloader</a> under Maps, Import. GLEAPP makes no network requests of its own. On Windows, Microsoft's WebView2 runtime may send its own diagnostic data</li>
+              <li>Builds for Windows, macOS (Apple silicon and Intel), and Linux, so no Python is needed</li>
+            </ul>
+          </div>
+        </div>
+        </details>
       </div>
       <div class="lp-install-box">
         <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
@@ -843,22 +865,43 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-gleapp-map-downloader"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-gleapp-map-downloader"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/GLEAPP-MapDownloader" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
+      <div class="lp-about-box lp-about-short">
         <div>
-          <h3>What is it?</h3>
-          <p>GLEAPP makes no network requests of its own, so its maps have to come from somewhere. The Map Downloader is the part that does: run it on a machine with internet access, pick an area and a level of detail, and it saves that area of the <a href="https://protomaps.com" target="_blank" rel="noopener noreferrer">Protomaps</a> planet basemap as one <code>.pmtiles</code> file. Copy the file to the offline machine and import it in GLEAPP under Maps, Import. Any viewer that reads PMTiles opens it too.</p>
-          <p>Privacy: Protomaps' server sees which part of the planet you read, which is the area you ask for. When the area itself is sensitive, cut a larger one around it, or cut it on a machine that is not tied to the case.</p>
-        </div>
-        <div>
-          <h3>Highlights</h3>
+          <h3>What it does</h3>
+          <p>Saves an area of the <a href="https://protomaps.com" target="_blank" rel="noopener noreferrer">Protomaps</a> world map as one file. Run it where you have internet access, copy the file to the offline machine, and import it in GLEAPP under Maps, Import.</p>
           <ul>
-            <li>Pick a named region or an exact box, and a detail level from zoom 0 to 15: 10 shows highways and towns, 15 every street and building. Check the size first, then download</li>
-            <li>Downloads only the tiles inside the area, read from the planet file with HTTP range requests, and an area too large for one file is refused before anything is downloaded</li>
-            <li>A stopped or failed download leaves no file that looks whole</li>
-            <li>The map data is OpenStreetMap's, under the Open Database License. The file carries the &copy; OpenStreetMap credit, and a map shown anywhere else must credit it too. Not affiliated with Protomaps or the OpenStreetMap Foundation</li>
-            <li>One Python file, standard library only, with a window and a command line. Executables for Windows, macOS and Linux (x64 and arm64). Since v0.2.0 the macOS build is an app in a disk image, signed with a Developer ID and notarized by Apple; the Windows and Linux builds are not code signed</li>
+            <li>Pick a named region or an exact box</li>
+            <li>Pick a detail level: 10 shows highways and towns, 15 every street and building</li>
+            <li>Check the size before you download</li>
           </ul>
         </div>
+        <div>
+          <h3>Know before you use it</h3>
+          <ul>
+            <li><strong>Protomaps' server sees the area you ask for.</strong> If the area is sensitive, cut a larger one around it, or use a machine that is not tied to the case.</li>
+            <li>The map data is OpenStreetMap's. A map shown anywhere else must credit it.</li>
+            <li>The Windows and Linux builds are not code signed.</li>
+          </ul>
+        </div>
+        <details class="lp-more"><summary>Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What is it?</h4>
+            <p>GLEAPP makes no network requests of its own, so its maps have to come from somewhere. The Map Downloader is the part that does: run it on a machine with internet access, pick an area and a level of detail, and it saves that area of the <a href="https://protomaps.com" target="_blank" rel="noopener noreferrer">Protomaps</a> planet basemap as one <code>.pmtiles</code> file. Copy the file to the offline machine and import it in GLEAPP under Maps, Import. Any viewer that reads PMTiles opens it too.</p>
+            <p>Privacy: Protomaps' server sees which part of the planet you read, which is the area you ask for. When the area itself is sensitive, cut a larger one around it, or cut it on a machine that is not tied to the case.</p>
+          </div>
+          <div>
+            <h4>Highlights</h4>
+            <ul>
+              <li>Pick a named region or an exact box, and a detail level from zoom 0 to 15: 10 shows highways and towns, 15 every street and building. Check the size first, then download</li>
+              <li>Downloads only the tiles inside the area, read from the planet file with HTTP range requests, and an area too large for one file is refused before anything is downloaded</li>
+              <li>A stopped or failed download leaves no file that looks whole</li>
+              <li>The map data is OpenStreetMap's, under the Open Database License. The file carries the &copy; OpenStreetMap credit, and a map shown anywhere else must credit it too. Not affiliated with Protomaps or the OpenStreetMap Foundation</li>
+              <li>One Python file, standard library only, with a window and a command line. Executables for Windows, macOS and Linux (x64 and arm64). Since v0.2.0 the macOS build is an app in a disk image, signed with a Developer ID and notarized by Apple; the Windows and Linux builds are not code signed</li>
+            </ul>
+          </div>
+        </div>
+        </details>
       </div>
       <div class="lp-status-bar">
         <div class="lp-status-dot"></div>

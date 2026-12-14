@@ -169,6 +169,8 @@ Every page loads `css/field.css` and `js/field.js`. Colors are variables at the 
 
 ---
 
+Long tool sections on Probes, Device tools and Releases open with short text (`lp-about-short`): "What it does" and "Know before you use it". The full text goes in the "Details and limits" block under it. Keep warnings, and what a tool cannot read, in the short text.
+
 ## Search
 
 The site search box (in the nav) merges three sources at query time, each rendered as its own group:
