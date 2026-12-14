@@ -580,7 +580,7 @@
   <div class="lp-page-header-inner">
     <span class="lp-eyebrow">Standalone tools</span>
     <h1>The <em>probes</em></h1>
-    <p>Single-purpose readers that sit beside the LEAPPs rather than inside them. Each one reads one kind of evidence the way its format defines it, runs from one core Python file built on the standard library (some features need a companion file or optional package), and never writes to the evidence it reads. Each has an optional window that runs its own command line, for anyone who would rather not use a terminal. Free and open source under the MIT license.</p>
+    <p>Single-purpose readers that sit beside the LEAPPs. Each one reads one kind of evidence and never writes to it. Use the command line, or the optional window if you would rather not. Free and open source under the MIT license.</p>
     <div class="lp-tool-nav">
       <a href="#section-qnxprobe" class="lp-tool-pill">qnxprobe</a>
       <a href="#section-ewfprobe" class="lp-tool-pill">ewfprobe</a>
@@ -1067,16 +1067,34 @@
           <div class="lp-tool-fullname">What each release carries</div>
         </div>
       </div>
-      <div class="lp-about-box">
+      <div class="lp-about-box lp-about-short">
         <div>
-          <h3>Executables</h3>
-          <p>Current releases carry standalone executables for Windows, macOS and Linux, each on x64 and arm64, built by the probe's own GitHub Actions workflow from the tagged commit, with a <code>SHA256SUMS.txt</code> covering them. In current releases, each archive holds the command line tool and its window as two executables; regfprobe and pstprobe attach the two as separate files instead, listed in <code>SHA256SUMS-binaries.txt</code> for regfprobe and in <code>SHA256SUMS.txt</code> for pstprobe.</p>
-          <p>They are not code signed yet, so Windows SmartScreen and macOS Gatekeeper will each ask once. Unzip to a local folder rather than running from a network share.</p>
+          <h3>What you can download</h3>
+          <p>Current releases have programs for Windows, macOS and Linux, on x64 and arm64. Each probe comes as a command line tool and a window.</p>
+          <p>You can also run the Python file: <code>python3 &lt;probe&gt;.py</code>.</p>
         </div>
         <div>
-          <h3>Or run the Python file</h3>
-          <p>Each core reader is one Python file on the standard library, so <code>python3 &lt;probe&gt;.py</code> works on Windows, macOS and Linux. Some features need more: qnxprobe needs <code>ewfprobe.py</code> to open containers, regfprobe <code>--image</code> needs <code>qnxprobe.py</code> (and <code>ewfprobe.py</code> for E01), and chromiumcacheprobe needs the <code>brotli</code> package for Brotli bodies. Decrypting an image with qnxprobe or ewfprobe needs <code>pycryptodome</code>, and LUKS with Argon2 also needs <code>argon2-cffi</code>. The window is <code>&lt;probe&gt;_gui.py</code>, which needs the probe and its theme file beside it. regfprobe's window also needs <code>regfprobe_report.py</code>, <code>regfprobe_interpret.py</code> and <code>regfprobe_profile.py</code>. ewfprobe, exoprobe, chromiumcacheprobe, mediacarve, regfprobe and pstprobe attach the Python file to every release, and the window's files since the window was added.</p>
+          <h3>Know before you use it</h3>
+          <ul>
+            <li>The programs are not code signed yet. Windows SmartScreen and macOS Gatekeeper will each ask once.</li>
+            <li>Unzip to a local folder. Do not run from a network share.</li>
+            <li>Each release lists SHA-256 checksums for its programs.</li>
+            <li>Run as Python, some features need another file or package. The details say which.</li>
+          </ul>
         </div>
+        <details class="lp-more"><summary aria-label="Details and limits for the builds">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>Executables</h4>
+            <p>Current releases carry standalone executables for Windows, macOS and Linux, each on x64 and arm64, built by the probe's own GitHub Actions workflow from the tagged commit, with a <code>SHA256SUMS.txt</code> covering them. In current releases, each archive holds the command line tool and its window as two executables; regfprobe and pstprobe attach the two as separate files instead, listed in <code>SHA256SUMS-binaries.txt</code> for regfprobe and in <code>SHA256SUMS.txt</code> for pstprobe.</p>
+            <p>They are not code signed yet, so Windows SmartScreen and macOS Gatekeeper will each ask once. Unzip to a local folder rather than running from a network share.</p>
+          </div>
+          <div>
+            <h4>Or run the Python file</h4>
+            <p>Each core reader is one Python file on the standard library, so <code>python3 &lt;probe&gt;.py</code> works on Windows, macOS and Linux. Some features need more: qnxprobe needs <code>ewfprobe.py</code> to open containers, regfprobe <code>--image</code> needs <code>qnxprobe.py</code> (and <code>ewfprobe.py</code> for E01), and chromiumcacheprobe needs the <code>brotli</code> package for Brotli bodies. Decrypting an image with qnxprobe or ewfprobe needs <code>pycryptodome</code>, and LUKS with Argon2 also needs <code>argon2-cffi</code>. The window is <code>&lt;probe&gt;_gui.py</code>, which needs the probe and its theme file beside it. regfprobe's window also needs <code>regfprobe_report.py</code>, <code>regfprobe_interpret.py</code> and <code>regfprobe_profile.py</code>. ewfprobe, exoprobe, chromiumcacheprobe, mediacarve, regfprobe and pstprobe attach the Python file to every release, and the window's files since the window was added.</p>
+          </div>
+        </div>
+        </details>
       </div>
     </section>
 
@@ -1089,16 +1107,36 @@
           <div class="lp-tool-fullname">The format readers the LEAPPs carry, and cblite-parser, which runs on its own</div>
         </div>
       </div>
-      <div class="lp-about-box">
+      <div class="lp-about-box lp-about-short">
         <div>
-          <h3>What are the readers?</h3>
-          <p>Each reader decodes one data store an app or the operating system writes, and lives in its own repository so it can be tested on its own. The LEAPPs copy the readers they carry in unchanged and record the commit they copied, so the code that read the data can be traced to its repository. heicreader is the exception: the LEAPPs install it from the wheels on its release, pinned to that version. cblite-parser is not part of the LEAPPs, so get it from its own repository.</p>
-          <p>They have no window. Each is read-only, free and open source under its own licence (MIT, or Apache 2.0 for cimreader), and also runs on its own from the command line. All but heicreader are pure Python with no executables. Apart from decrypting an MMKV store, all but dpapiprobe and heicreader need only the standard library. dpapiprobe also needs PyCryptodome. heicreader is a Python package around a helper program written in Go, so each of its wheels holds a native binary, and the LEAPPs' packaged builds carry it. To decrypt a store, mmkv-parser needs PyCryptodome or cryptography.</p>
+          <h3>What they are</h3>
+          <p>Each reader decodes one kind of data store. The LEAPPs already carry all of them except cblite-parser, so you only need one to run it on its own.</p>
+          <ul>
+            <li>Run them from the command line. They have no window.</li>
+            <li>Each is read-only, free and open source.</li>
+          </ul>
         </div>
         <div>
-          <h3>Releases</h3>
-          <p>Each release is tagged at the commit the LEAPPs vendor, for the readers they vendor. Where a reader is vendored as one file, the release attaches that file, its licence and a <code>SHA256SUMS.txt</code>. The full source and tests are in the source archives. heicreader's release attaches one wheel per platform (Windows x64 and ARM, macOS Apple silicon and Intel, Linux x64 and ARM) and a <code>SHA256SUMS.txt</code>.</p>
+          <h3>Know before you use it</h3>
+          <ul>
+            <li>heicreader comes as a package for each platform. The rest are Python only, with no programs to download.</li>
+            <li>Most need nothing but Python. dpapiprobe needs PyCryptodome, and mmkv-parser needs PyCryptodome or cryptography to decrypt a store.</li>
+            <li>cblite-parser is not in the LEAPPs. Get it from its own repository.</li>
+          </ul>
         </div>
+        <details class="lp-more"><summary aria-label="Details and limits for the readers">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What are the readers?</h4>
+            <p>Each reader decodes one data store an app or the operating system writes, and lives in its own repository so it can be tested on its own. The LEAPPs copy the readers they carry in unchanged and record the commit they copied, so the code that read the data can be traced to its repository. heicreader is the exception: the LEAPPs install it from the wheels on its release, pinned to that version. cblite-parser is not part of the LEAPPs, so get it from its own repository.</p>
+            <p>They have no window. Each is read-only, free and open source under its own licence (MIT, or Apache 2.0 for cimreader), and also runs on its own from the command line. All but heicreader are pure Python with no executables. Apart from decrypting an MMKV store, all but dpapiprobe and heicreader need only the standard library. dpapiprobe also needs PyCryptodome. heicreader is a Python package around a helper program written in Go, so each of its wheels holds a native binary, and the LEAPPs' packaged builds carry it. To decrypt a store, mmkv-parser needs PyCryptodome or cryptography.</p>
+          </div>
+          <div>
+            <h4>Releases</h4>
+            <p>Each release is tagged at the commit the LEAPPs vendor, for the readers they vendor. Where a reader is vendored as one file, the release attaches that file, its licence and a <code>SHA256SUMS.txt</code>. The full source and tests are in the source archives. heicreader's release attaches one wheel per platform (Windows x64 and ARM, macOS Apple silicon and Intel, Linux x64 and ARM) and a <code>SHA256SUMS.txt</code>.</p>
+          </div>
+        </div>
+        </details>
       </div>
     </section>
 
@@ -1267,21 +1305,43 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/dpapiprobe/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/dpapiprobe" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
+      <div class="lp-about-box lp-about-short">
         <div>
-          <h3>What it reads</h3>
-          <p>Point it at an E01 or raw image, or at the registry hives and master key files pulled from one. <code>triage</code> opens the image read-only through the bundled ewfprobe and qnxprobe readers and finds the hives, master keys, Vault and Chromium stores on every volume itself. With the boot key alone it recovers the LSA secrets, decrypts the SYSTEM master keys and opens the DPAPI blobs they protect, including those inside Credential Manager and Vault files. With the account's password or its SHA-1 hash it opens that user's master keys, and the SHA-1 hash can come from the account's ARSO (TBAL) LSA secret. It also recovers a Chromium profile's key from <code>Local State</code> and decrypts saved passwords and cookies marked <code>v10</code>.</p>
-          <p>Values marked <code>v20</code> (App-Bound Encryption, Chrome 127 and later) are reported as present and not decrypted. On the command line, the default output is identifiers, lengths and SHA-1 fingerprints; recovered values are written only to a file you name.</p>
-          <p>Written with Claude from the documented DPAPI structures and released under MIT, so tools that ship as frozen binaries, the LEAPPs among them, can include it.</p>
-        </div>
-        <div>
-          <h3>Where it runs</h3>
+          <h3>What it does</h3>
+          <p>Decrypts data Windows protected with DPAPI, offline. Give it an E01 or raw image, or the registry hives and master key files pulled from one.</p>
           <ul>
-            <li>DLEAPP, for its LSA secrets, Credential Manager, Vault, ARSO, Wi-Fi key and Chromium password and cookie artifacts</li>
-            <li><code>python -m dpapiprobe triage --image disk.E01</code> as of v0.5.1, plus one command per step: <code>lsa</code>, <code>masterkeys</code>, <code>user-masterkeys</code>, <code>tbal</code>, <code>credential</code>, <code>vault</code>, <code>chromium</code> and more</li>
-            <li>Executables and a window, like the other probes, once the builds can be code signed</li>
+            <li>With the boot key alone: LSA secrets, the SYSTEM master keys and what they protect</li>
+            <li>With the account’s password or its SHA-1 hash: that user’s master keys</li>
+            <li>Chromium saved passwords and cookies marked <code>v10</code></li>
           </ul>
         </div>
+        <div>
+          <h3>Know before you use it</h3>
+          <ul>
+            <li>Values marked <code>v20</code> (Chrome 127 and later) are reported as present and not decrypted.</li>
+            <li>By default the command line shows identifiers, lengths and fingerprints. Recovered values go only to a file you name.</li>
+            <li>It has no window or ready-made program yet.</li>
+            <li>DLEAPP already uses it.</li>
+          </ul>
+        </div>
+        <details class="lp-more"><summary aria-label="Details and limits for dpapiprobe">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What it reads</h4>
+            <p>Point it at an E01 or raw image, or at the registry hives and master key files pulled from one. <code>triage</code> opens the image read-only through the bundled ewfprobe and qnxprobe readers and finds the hives, master keys, Vault and Chromium stores on every volume itself. With the boot key alone it recovers the LSA secrets, decrypts the SYSTEM master keys and opens the DPAPI blobs they protect, including those inside Credential Manager and Vault files. With the account's password or its SHA-1 hash it opens that user's master keys, and the SHA-1 hash can come from the account's ARSO (TBAL) LSA secret. It also recovers a Chromium profile's key from <code>Local State</code> and decrypts saved passwords and cookies marked <code>v10</code>.</p>
+            <p>Values marked <code>v20</code> (App-Bound Encryption, Chrome 127 and later) are reported as present and not decrypted. On the command line, the default output is identifiers, lengths and SHA-1 fingerprints; recovered values are written only to a file you name.</p>
+            <p>Written with Claude from the documented DPAPI structures and released under MIT, so tools that ship as frozen binaries, the LEAPPs among them, can include it.</p>
+          </div>
+          <div>
+            <h4>Where it runs</h4>
+            <ul>
+              <li>DLEAPP, for its LSA secrets, Credential Manager, Vault, ARSO, Wi-Fi key and Chromium password and cookie artifacts</li>
+              <li><code>python -m dpapiprobe triage --image disk.E01</code> as of v0.5.1, plus one command per step: <code>lsa</code>, <code>masterkeys</code>, <code>user-masterkeys</code>, <code>tbal</code>, <code>credential</code>, <code>vault</code>, <code>chromium</code> and more</li>
+              <li>Executables and a window, like the other probes, once the builds can be code signed</li>
+            </ul>
+          </div>
+        </div>
+        </details>
       </div>
     </section>
 
@@ -1295,21 +1355,42 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/heicreader/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/heicreader" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
+      <div class="lp-about-box lp-about-short">
         <div>
-          <h3>What it reads</h3>
-          <p>HEIC and HEIF images, the format iPhones save photos in. It hands back the pixels, with the rotation, mirroring and crop the file asks for already applied, and the Exif block as stored, Orientation tag included. A damaged file raises an error and the next file carries on.</p>
-          <p>A small Python package around a helper program written in Go. The decoder is <a href="https://github.com/abrignoni/h265" target="_blank" rel="noopener noreferrer">abrignoni/h265</a>, a fork of the pure-Go gen2brain/h265 with one fix for transparency stored as a grid of its own, the way Apple writes it, offered upstream as <a href="https://github.com/gen2brain/h265/pull/12" target="_blank" rel="noopener noreferrer">gen2brain/h265#12</a>. Nothing in it is GPL or LGPL, so the LEAPPs' packaged builds can carry it, and their current releases do.</p>
-          <p>MIT. HEVC is covered by patents, and the licence covers copyright only.</p>
-        </div>
-        <div>
-          <h3>Where it runs</h3>
+          <h3>What it does</h3>
+          <p>Decodes HEIC and HEIF images, the format iPhones save photos in.</p>
           <ul>
-            <li>iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP: HEIC media is attached to the report as a JPEG copy, or PNG when the image has transparency. A file it cannot convert is attached as it is.</li>
-            <li><code>heicreader.to_pil("IMG_0001.HEIC")</code> in Python, with Pillow installed</li>
-            <li><code>heicreader convert IMG_0001.HEIC IMG_0001.jpg</code> with the helper itself</li>
+            <li>Applies the rotation, mirroring and crop the file asks for</li>
+            <li>Hands back the Exif block as stored</li>
+            <li>Lets iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP put HEIC photos in the report as JPEG, or PNG when the image has transparency</li>
           </ul>
         </div>
+        <div>
+          <h3>Know before you use it</h3>
+          <ul>
+            <li>A damaged file raises an error and the next file carries on.</li>
+            <li>When a LEAPP cannot convert a file, it attaches it as it is.</li>
+            <li>The license is MIT. HEVC is covered by patents, and the license covers copyright only.</li>
+          </ul>
+        </div>
+        <details class="lp-more"><summary aria-label="Details and limits for heicreader">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What it reads</h4>
+            <p>HEIC and HEIF images, the format iPhones save photos in. It hands back the pixels, with the rotation, mirroring and crop the file asks for already applied, and the Exif block as stored, Orientation tag included. A damaged file raises an error and the next file carries on.</p>
+            <p>A small Python package around a helper program written in Go. The decoder is <a href="https://github.com/abrignoni/h265" target="_blank" rel="noopener noreferrer">abrignoni/h265</a>, a fork of the pure-Go gen2brain/h265 with one fix for transparency stored as a grid of its own, the way Apple writes it, offered upstream as <a href="https://github.com/gen2brain/h265/pull/12" target="_blank" rel="noopener noreferrer">gen2brain/h265#12</a>. Nothing in it is GPL or LGPL, so the LEAPPs' packaged builds can carry it, and their current releases do.</p>
+            <p>MIT. HEVC is covered by patents, and the licence covers copyright only.</p>
+          </div>
+          <div>
+            <h4>Where it runs</h4>
+            <ul>
+              <li>iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP: HEIC media is attached to the report as a JPEG copy, or PNG when the image has transparency. A file it cannot convert is attached as it is.</li>
+              <li><code>heicreader.to_pil("IMG_0001.HEIC")</code> in Python, with Pillow installed</li>
+              <li><code>heicreader convert IMG_0001.HEIC IMG_0001.jpg</code> with the helper itself</li>
+            </ul>
+          </div>
+        </div>
+        </details>
       </div>
     </section>
 
