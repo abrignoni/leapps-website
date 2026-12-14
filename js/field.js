@@ -214,6 +214,20 @@
   }
   $$('dialog .close').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 
+  // ── Wide tables ──────────────────────────────────────────────────────────
+  // A table that scrolls sideways needs a tab stop, so a keyboard can scroll it.
+  $$('.lp-table-scroll').forEach(box => {
+    const sync = () => {
+      if (box.scrollWidth > box.clientWidth + 1) box.tabIndex = 0;
+      else box.removeAttribute('tabindex');
+    };
+    if (!window.ResizeObserver) { box.tabIndex = 0; return; }
+    sync();
+    const watch = new ResizeObserver(sync);
+    watch.observe(box);
+    watch.observe($('table', box));
+  });
+
   // ── Printing ─────────────────────────────────────────────────────────────
   // Closed "Details and limits" blocks would not print: open them, then put back.
   let opened = [];

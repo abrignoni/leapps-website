@@ -75,6 +75,8 @@ em { font-style: italic; }
 #mainnav { display: flex; align-items: center; gap: clamp(18px, 2.05vw, 36px); }
 #mainnav a[aria-current=page] { color: var(--accent); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
 #mainnav .menu-only { display: none; }
+/* Probes and Device tools are only in the phone menu, so the desktop header marks Tools for them. */
+@media (min-width: 881px) { #mainnav a.here { color: var(--accent); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; } }
 .gh { color: var(--muted); }
 .find { display: flex; align-items: center; gap: .55rem; font-weight: 600; border-left: 1px solid var(--stroke); padding-left: 2rem; }
 .theme-switch { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 40px; margin-left: -1.05rem; }
@@ -99,6 +101,8 @@ em { font-style: italic; }
 .filters button { font-size: .96rem; color: var(--muted); font-weight: 600; line-height: 2.1; }
 .filters button[aria-pressed=true], .filters button:hover { box-shadow: 0 2px var(--accent); color: var(--accent); }
 .list { border-top: 1px solid var(--rule); }
+.alsotools { color: var(--muted); padding-top: 1.3rem; }
+.alsotools a { color: var(--ink); font-weight: 600; }
 .row { display: grid; grid-template-columns: 22% 19% 1fr auto; gap: .8rem; align-items: center; border-bottom: 1px solid var(--stroke); padding: 1.14rem 0; }
 .name { display: flex; align-items: center; gap: 1rem; font-weight: 700; letter-spacing: -.033em; font-size: 1.36rem; }
 .os { font-weight: 600; }
@@ -365,6 +369,10 @@ summary::-webkit-details-marker { display: none; }
   .record { gap: 2rem; }
   .recent div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* One more header link than fits at full spacing. */
+@media (min-width: 881px) { .nav > :first-child { flex-shrink: 0; } }
+@media (min-width: 1081px) and (max-width: 1200px) { .nav { gap: 1.25rem; } #mainnav { gap: 1.05rem; } }
+@media (min-width: 881px) and (max-width: 980px) { .nav { gap: .9rem; } #mainnav { gap: .95rem; font-size: .95em; } }
 @media (max-width: 940px) {
   .pageintro svg { width: 28%; }
   .formrow { padding: .95rem .7rem; gap: .7rem; }
