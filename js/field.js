@@ -221,8 +221,8 @@
       if (box.scrollWidth > box.clientWidth + 1) box.tabIndex = 0;
       else box.removeAttribute('tabindex');
     };
+    if (!window.ResizeObserver) { box.tabIndex = 0; return; }
     sync();
-    if (!window.ResizeObserver) return;
     const watch = new ResizeObserver(sync);
     watch.observe(box);
     watch.observe($('table', box));
