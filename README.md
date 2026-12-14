@@ -12,7 +12,10 @@ The site is static HTML served from Cloudflare. It auto-deploys: pushing to `mai
 leapps-website/
 ├── *.html               # All site pages (one file per page)
 ├── css/
-│   └── global.css       # Shared styles (nav, footer, dropdown, search, themes)
+│   ├── field.css        # Shared styles for every page: colors, type, header, footer, search, themes
+│   └── field-pages.css  # Extra shared styles for the 13 pages that keep their own inline styles
+├── js/field.js          # Theme, menu, search, video window, back to top; tool list and post-to-parser links
+├── fonts/               # DM Sans, Newsreader and IBM Plex Mono, with their licences
 ├── analytics.js         # GA4 consent banner + download/outbound click tracking
 ├── worker.js            # Edge Worker — injects per-post OG tags for /blog-post
 ├── wrangler.jsonc       # Cloudflare config for the leapps-website Worker
@@ -29,7 +32,8 @@ leapps-website/
 │   └── og/              # Auto-generated 1200×630 social cards (one per post)
 ├── scripts/             # generate_blog_index.py — builds blog/posts/index.json from frontmatter
 ├── tools/og-cards/      # OG-card generator (Satori + resvg); run by a GitHub Action
-├── tools/build_hero_logo.py  # Redraws the home-page hero logo when the tool set changes
+├── tools/build_hero_logo.py  # Redraws logos/LEAPPs_logo_with_icons.png when the tool set changes
+├── tools/field-art/     # Parts and scripts for the blog's featured drawings
 ├── data/downloads.json  # Daily download-count snapshot (committed by an Action)
 ├── data/traffic/        # GitHub repository traffic, one file per month + index.json (Traffic Snapshot Action)
 ├── data/assets.json     # Release downloads by OS, processor and release (Traffic Snapshot Action)
@@ -147,9 +151,21 @@ Blog content is **not** served by the Worker — `index.json` and each `<slug>.m
 
 ### Caching
 
-[`_headers`](_headers) sets Cache-Control: images/logos 30 days, OG cards / `analytics.js` / `css/*` 1 hour. **HTML, JSON, and Markdown are left at the default (revalidate)** so content edits and deploys show immediately.
+[`_headers`](_headers) sets Cache-Control: images/logos/fonts 30 days, OG cards / `analytics.js` / `css/*` / `js/*` 1 hour. **HTML, JSON, and Markdown are left at the default (revalidate)** so content edits and deploys show immediately.
 
-> ⚠️ Because `css/*` and `analytics.js` are cached for an hour, their `<link>`/`<script>` references carry a `?v=YYYYMMDD` version token. **Bump that token whenever you change `css/global.css` or `analytics.js`** — otherwise returning visitors load fresh HTML against an hour-stale cached asset and the page renders broken.
+> ⚠️ Because `css/*`, `js/*` and `analytics.js` are cached for an hour, their `<link>`/`<script>` references carry a `?v=YYYYMMDD` version token. **Bump that token whenever you change `css/field.css`, `css/field-pages.css`, `js/field.js` or `analytics.js`** — otherwise returning visitors load fresh HTML against an hour-stale cached asset and the page renders broken.
+
+---
+
+## Field guide design
+
+Every page loads `css/field.css` and `js/field.js`. Colors are variables at the top of `field.css`, once for light and once for dark. Use the variables, not fixed colors, so both themes keep working.
+
+**Featured blog post.** The story at the top of the blog is a marked block in `blog.html` (`FEATURED STORY`). The comment there lists what to change.
+
+**Featured drawings.** `tools/field-art/kit.py` holds the rules and the parts. Each drawing is one short script in `tools/field-art/stories/`. Run it to write the SVG, then paste the SVG inside the `coverart` link in `blog.html`. It has to be inline for the dark theme to recolor it.
+
+**Posts that explain a parser.** Add a line to `RESEARCH` in `js/field.js`. The catalog record then links to the post, and the post links back to the record.
 
 ---
 

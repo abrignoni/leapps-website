@@ -23,103 +23,102 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
   <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
-  <meta name="theme-color" content="#F5C020" />
+  <meta name="theme-color" content="#11191F" />
   <meta name="author" content="Alexis Brignoni" />
   <meta name="google-site-verification" content="4NRgfrYq66eJKZVReVwQNbH_cyJI4bLQXXnrm8WuW9A" />
   <link rel="canonical" href="https://leapps.org/stats" />
   <link rel="alternate" type="application/rss+xml" title="LEAPPs Blog" href="https://leapps-api.4n6-198.workers.dev/blog/feed" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261214" />
+  <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/field.css?v=20261215" />
   <style>
 .lp-header { padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
-.lp-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(245,192,32,.06) 0%, transparent 70%); pointer-events: none; }
+.lp-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 100% at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent) 0%, transparent 70%); pointer-events: none; }
 .lp-header-inner { max-width: 1100px; margin: 0 auto; }
-.lp-eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 1rem; display: block; }
-.lp-header h1 { font-family: var(--font-head); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; text-transform: uppercase; line-height: .95; margin-bottom: 1rem; }
+.lp-eyebrow { font-family: var(--font-mono); font-size: 0.84rem;   color: var(--gold-text); margin-bottom: 1rem; display: block; }
+.lp-header h1 {  font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700;  line-height: .95; margin-bottom: 1rem; }
 .lp-header h1 span { color: var(--gold-text); }
 .lp-header p { color: var(--muted); font-size: 1rem; max-width: 520px; line-height: 1.7; }
-.lp-updated { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); margin-top: 1rem; letter-spacing: .08em; }
+.lp-updated { font-family: var(--font-mono); font-size: 0.84rem; color: var(--muted); margin-top: 1rem;  }
 .lp-main { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
 .lp-metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 3rem; }
 .lp-metric-card { background: var(--off-black); padding: 1.5rem; position: relative; transition: background .2s; }
 .lp-metric-card:hover { background: var(--surface); }
 .lp-metric-icon { font-size: 1.1rem; color: var(--gold-text); margin-bottom: .75rem; display: block; }
-.lp-metric-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; line-height: 1.5; min-height: 3em; }  /* two lines, so every tile's number sits on the same line */
-.lp-metric-value { font-family: var(--font-head); font-size: clamp(1.7rem, 2.6vw, 2.2rem); font-weight: 900; color: var(--text); line-height: 1; }
-.lp-metric-value.loading { font-size: 1.5rem; color: transparent !important; background: linear-gradient(90deg, var(--border) 25%, var(--surface) 50%, var(--border) 75%); background-size: 800px 100%; animation: shimmer 1.5s infinite; border-radius: 2px; min-width: 80px; display: inline-block; }
-.lp-metric-sub { font-size: .75rem; color: var(--muted); margin-top: .4rem; }
+.lp-metric-label {  font-size: 0.84rem;   color: var(--muted); margin-bottom: .5rem; line-height: 1.5; min-height: 3em; }  /* two lines, so every tile's number sits on the same line */
+.lp-metric-value {  font-size: clamp(1.7rem, 2.6vw, 2.2rem); font-weight: 700; color: var(--text); line-height: 1; }
+.lp-metric-value.loading { font-size: 1.5rem; color: transparent !important; background: linear-gradient(90deg, var(--border) 25%, var(--surface) 50%, var(--border) 75%); background-size: 800px 100%; animation: shimmer 1.5s infinite; border-radius: 4px; min-width: 80px; display: inline-block; }
+.lp-metric-sub { font-size: 0.84rem; color: var(--muted); margin-top: .4rem; }
 @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
-.lp-skel { display: block; border-radius: 2px; background: linear-gradient(90deg, var(--border) 25%, var(--surface) 50%, var(--border) 75%); background-size: 800px 100%; animation: shimmer 1.5s infinite; }
+.lp-skel { display: block; border-radius: 4px; background: linear-gradient(90deg, var(--border) 25%, var(--surface) 50%, var(--border) 75%); background-size: 800px 100%; animation: shimmer 1.5s infinite; }
 .lp-loading-row td .lp-skel { height: 14px; }
 .lp-section { margin-bottom: 3rem; }
 /* Probes: counted on their own, in the probes' family color, never in the totals above. */
-.lp-probes { --gold: var(--color-probes); --gold-text: var(--color-probes-text); padding-top: 2.5rem; border-top: 1px solid var(--border); }
+.lp-probes {   padding-top: 2.5rem; border-top: 1px solid var(--border); }
 /* LEAPP Launcher: its own section and scale, like the probes. */
 .lp-launcher { --gold: var(--color-launcher); --gold-text: var(--color-launcher-text); padding-top: 2.5rem; border-top: 1px solid var(--border); }
 .lp-launcher .lp-metric-grid, .lp-launcher .lp-table { margin-bottom: 1.5rem; }
 .lp-launcher .lp-chart-card { border: 1px solid var(--border); }
 .lp-launcher .lp-footnote { margin: 1rem 0 0; }
 .lp-launcher .lp-probes-note a { color: var(--color-launcher-text); }
-.lp-probes-note { font-size: .85rem; color: var(--muted); line-height: 1.6; max-width: 640px; margin-bottom: 1.5rem; }
+.lp-probes-note { font-size: 0.96rem; color: var(--muted); line-height: 1.6; max-width: 640px; margin-bottom: 1.5rem; }
 .lp-probes-note a { color: var(--color-probes-text); text-decoration: none; }
 .lp-probes .lp-metric-grid { margin-bottom: 1.5rem; }
 .lp-probes .lp-chart-card { border: 1px solid var(--border); margin-bottom: 1.5rem; }
 .lp-probes-history { margin-top: 1.5rem; }
 .lp-probes .lp-dl-tool-name { width: 150px; }
-@media (max-width: 640px) { .lp-probes .lp-dl-tool-name { width: 120px; font-size: .75rem; } }
-.lp-probes-history h3 { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: .75rem; font-weight: 400; }
-.lp-section-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-bottom: .75rem; display: block; }
-.lp-section-title { font-family: var(--font-head); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; text-transform: uppercase; margin-bottom: 1.5rem; color: var(--text); }
+@media (max-width: 640px) { .lp-probes .lp-dl-tool-name { width: 120px; font-size: 0.84rem; } }
+.lp-probes-history h3 {  font-size: 0.84rem;   color: var(--muted); margin-bottom: .75rem; font-weight: 400; }
+.lp-section-label {  font-size: 0.84rem;   color: var(--gold-text); margin-bottom: .75rem; display: block; }
+.lp-section-title {  font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700;  margin-bottom: 1.5rem; color: var(--text); }
 .lp-chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 3rem; }
 .lp-chart-card { background: var(--off-black); padding: 1.5rem; }
 /* Grid items default to min-width: auto, which holds each card at its chart's natural width
    and pushes the page sideways on a phone. Let the cards shrink to their column. */
 .lp-chart-grid > * { min-width: 0; }
-.lp-chart-title { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
+.lp-chart-title {  font-size: 0.84rem;   color: var(--muted); margin-bottom: 1.25rem; }
 .lp-chart-legend { display: flex; gap: 1rem; margin-bottom: .75rem; flex-wrap: wrap; }
-.lp-chart-legend-item { display: flex; align-items: center; gap: .35rem; font-size: .75rem; color: var(--muted); }
-.lp-chart-legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+.lp-chart-legend-item { display: flex; align-items: center; gap: .35rem; font-size: 0.84rem; color: var(--muted); }
+.lp-chart-legend-swatch { width: 10px; height: 10px; border-radius: 4px; }
 .lp-dl-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 1.5rem; }
 .lp-dl-summary-cell { background: var(--off-black); padding: 1.25rem 1rem; transition: background .2s; }
 .lp-dl-summary-cell:hover { background: var(--surface); }
 .lp-dl-summary-cell.active { background: var(--surface); outline: 1px solid var(--gold); }
-.lp-dl-summary-num { font-family: var(--font-head); font-size: 2rem; font-weight: 900; color: var(--text); line-height: 1; margin-bottom: .35rem; }
-.lp-dl-summary-lbl { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lp-dl-summary-num {  font-size: 2rem; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: .35rem; }
+.lp-dl-summary-lbl {  font-size: 0.84rem;   color: var(--muted); }
 .lp-dl-tool-rows { border: 1px solid var(--border); margin-bottom: 1.5rem; }
 .lp-dl-tool-row { display: flex; align-items: center; gap: 1rem; padding: .85rem 1rem; border-bottom: 1px solid var(--surface); }
 .lp-dl-tool-row:last-child { border-bottom: none; }
 .lp-dl-tool-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.lp-dl-tool-name { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; color: var(--muted); width: 64px; flex-shrink: 0; }
+.lp-dl-tool-name {  font-size: 0.84rem;  color: var(--muted); width: 64px; flex-shrink: 0; }
 .lp-dl-bar-wrap { flex: 1; height: 4px; background: var(--border); }
 .lp-dl-bar { height: 4px; transition: width .6s ease; }
-.lp-dl-count { font-family: var(--font-mono); font-size: .75rem; color: var(--text); text-align: right; min-width: 64px; }
-.lp-dl-daily { font-family: var(--font-mono); font-size: .75rem; text-align: right; min-width: 72px; }
+.lp-dl-count {  font-size: 0.84rem; color: var(--text); text-align: right; min-width: 64px; }
+.lp-dl-daily {  font-size: 0.84rem; text-align: right; min-width: 72px; }
 .lp-dl-chart-card { border: 1px solid var(--border); padding: 1.5rem; }
 .lp-dl-chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
-.lp-dl-chart-title { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lp-dl-chart-title {  font-size: 0.84rem;   color: var(--muted); }
 .lp-dl-toggle { display: flex; }
-.lp-dl-toggle button { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; padding: .2rem .65rem; border: 1px solid var(--border); color: var(--muted); background: none; cursor: pointer; transition: color .2s, border-color .2s; }
-.lp-dl-toggle button.active { color: var(--gold-text); border-color: rgba(245,192,32,.4); }
-.lp-dl-pending { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); padding: 2rem; text-align: center; border: 1px solid var(--border); }
+.lp-dl-toggle button {  font-size: 0.84rem;  padding: .2rem .65rem; border: 1px solid var(--border); color: var(--muted); background: none; cursor: pointer; transition: color .2s, border-color .2s; }
+.lp-dl-toggle button.active { color: var(--gold-text); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.lp-dl-pending {  font-size: 0.84rem; color: var(--muted); padding: 2rem; text-align: center; border: 1px solid var(--border); }
 .lp-table { width: 100%; border-collapse: collapse; }
-.lp-table th { text-align: left; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: .6rem 1rem; border-bottom: 1px solid var(--border); font-weight: 400; }
+.lp-table th { text-align: left;  font-size: 0.84rem;   color: var(--muted); padding: .6rem 1rem; border-bottom: 1px solid var(--border); font-weight: 400; }
 .lp-table th:not(:first-child) { text-align: right; }
-.lp-table td { padding: 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: .875rem; }
-.lp-table td:not(:first-child) { text-align: right; font-family: var(--font-mono); font-size: .8rem; }
+.lp-table td { padding: 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 0.96rem; }
+.lp-table td:not(:first-child) { text-align: right;  font-size: 0.9rem; }
 .lp-table tr:last-child td { border-bottom: none; }
 .lp-table tr:hover td { background: var(--surface); }
-.lp-tool-name { font-family: var(--font-head); font-size: 1.1rem; font-weight: 900; text-transform: uppercase; color: var(--text); line-height: 1.1; }
-.lp-tool-platform { font-size: .75rem; color: var(--muted); margin-top: .15rem; }
-.lp-bar-wrap { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; min-width: 80px; margin-left: auto; margin-top: .4rem; }
-.lp-bar-fill { height: 100%; border-radius: 2px; transition: width .6s ease; }
+.lp-tool-name {  font-size: 1.1rem; font-weight: 700;  color: var(--text); line-height: 1.1; }
+.lp-tool-platform { font-size: 0.84rem; color: var(--muted); margin-top: .15rem; }
+.lp-bar-wrap { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; min-width: 80px; margin-left: auto; margin-top: .4rem; }
+.lp-bar-fill { height: 100%; border-radius: 4px; transition: width .6s ease; }
 .lp-bar-dl { background: #378ADD; }
 .lp-bar-star { background: var(--gold); }
 .lp-td-with-bar { min-width: 120px; }
-.lp-loading-row td { color: var(--muted); font-family: var(--font-mono); font-size: .75rem; text-align: center !important; padding: 2rem; }
+.lp-loading-row td { color: var(--muted);  font-size: 0.84rem; text-align: center !important; padding: 2rem; }
 @media (max-width: 768px) {
   .lp-chart-grid { grid-template-columns: 1fr; }
   /* A table cannot shrink below its content: let long names break and the bar cells narrow. */
@@ -135,40 +134,34 @@
   .lp-table th:nth-child(n+4), .lp-table td:nth-child(n+4) { display: none; }
   .lp-table th:nth-child(-n+3), .lp-table td:nth-child(-n+3) { display: table-cell; }
 }
-#lp-root { margin: 0 8px; }
-[data-theme="light"] body, [data-theme="light"] #lp-root, [data-theme="light"] section,
-    [data-theme="light"] main, [data-theme="light"] footer, [data-theme="light"] #canvas,
-    [data-theme="light"] #page, [data-theme="light"] #content, [data-theme="light"] .page-section,
-    [data-theme="light"] .page-section-wrapper,
-    [data-theme="light"] .sqs-layout { background-color: #F5F2EC !important; }
-.lp-footnote { font-size: .75rem; color: var(--muted); line-height: 1.6; margin: -2rem 0 3rem; max-width: 760px; }
-.lp-note { font-size: .82rem; color: var(--muted); line-height: 1.6; max-width: 760px; margin-bottom: 1.25rem; }
-.lp-fresh { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--muted); margin-top: .75rem; }
+
+.lp-footnote { font-size: 0.84rem; color: var(--muted); line-height: 1.6; margin: -2rem 0 3rem; max-width: 760px; }
+.lp-note { font-size: 0.9rem; color: var(--muted); line-height: 1.6; max-width: 760px; margin-bottom: 1.25rem; }
+.lp-fresh {  font-size: 0.84rem;  color: var(--muted); margin-top: .75rem; }
 .lp-picker { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1.25rem; }
-.lp-picker button { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; padding: .3rem .7rem; border: 1px solid var(--border); color: var(--muted); background: none; cursor: pointer; transition: color .2s, border-color .2s; }
-.lp-picker button.active { color: var(--gold-text); border-color: rgba(245,192,32,.45); }
-.lp-picker-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); align-self: center; margin-right: .35rem; }
-.lp-ref-table td:first-child { font-family: var(--font-mono); font-size: .78rem; word-break: break-all; }
-.lp-drill-btn { background: none; border: none; color: var(--muted); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; padding: .25rem 0 0; }
+.lp-picker button {  font-size: 0.84rem;  padding: .3rem .7rem; border: 1px solid var(--border); color: var(--muted); background: none; cursor: pointer; transition: color .2s, border-color .2s; }
+.lp-picker button.active { color: var(--gold-text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.lp-picker-label {  font-size: 0.84rem;   color: var(--muted); align-self: center; margin-right: .35rem; }
+.lp-ref-table td:first-child {  font-size: 0.84rem; word-break: break-all; }
+.lp-drill-btn { background: none; border: none; color: var(--muted);  font-size: 0.84rem;   cursor: pointer; padding: .25rem 0 0; }
 .lp-drill-btn:hover, .lp-drill-btn[aria-expanded="true"] { color: var(--gold-text); }
 .lp-table tr.lp-drill td { text-align: left !important; font-family: var(--font-body, inherit); background: var(--off-black); padding: 1.25rem 1rem 1.5rem; }
 .lp-table tr.lp-drill:hover td { background: var(--off-black); }
 .lp-drill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
-.lp-drill-grid h4 { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: .6rem; }
-.lp-drill-list { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: .75rem; }
+.lp-drill-grid h4 {  font-size: 0.84rem;   color: var(--muted); font-weight: 400; margin-bottom: .6rem; }
+.lp-drill-list { list-style: none; margin: 0; padding: 0;  font-size: 0.84rem; }
 .lp-drill-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px solid var(--surface); }
 .lp-drill-list li span:first-child { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lp-drill-list li span:last-child { color: var(--muted); flex-shrink: 0; }
-.lp-share-btn { position: absolute; top: .75rem; right: .75rem; background: none; border: none; color: var(--border); cursor: pointer; font-size: .85rem; padding: 2px 4px; transition: color .2s; line-height: 1; }
+.lp-share-btn { position: absolute; top: .75rem; right: .75rem; background: none; border: none; color: var(--border); cursor: pointer; font-size: 0.96rem; padding: 2px 4px; transition: color .2s; line-height: 1; }
 .lp-share-btn:hover { color: var(--gold-text); }
 .lp-share-btn.copied { color: var(--gold-text); }
 @media (max-width: 480px) {
   .lp-table th, .lp-table td { padding-left: .35rem; padding-right: .35rem; }
-  .lp-table th { letter-spacing: .04em; }
+  .lp-table th {  }
   .lp-td-with-bar { min-width: 72px; }
 }
   </style>
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('lp-theme')||'dark');</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -179,452 +172,346 @@
     "isPartOf": { "@type": "WebSite", "name": "LEAPPs", "url": "https://leapps.org" }
   }
   </script>
+  <link rel="stylesheet" href="/css/field-pages.css?v=20261215" />
+  <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
 </head>
 <body>
-<a class="lp-skip-link" href="#main">Skip to content</a>
-<div id="lp-root">
-
-  <nav class="lp-nav">
-    <a href="https://leapps.org" class="lp-nav-logo">LEAPPs</a>
-    <ul class="lp-nav-links">
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Tools <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
-          <a href="https://leapps.org#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
-          <a href="https://leapps.org/releases#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
-          <a href="https://leapps.org/releases"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
-          <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
-          <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
-          <a href="https://leapps.org/artifacts"><i class="ti ti-database" aria-hidden="true"></i>Artifacts</a>
-          <a href="https://leapps.org/docs"><i class="ti ti-book" aria-hidden="true"></i>Docs</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/stats" class="active">Stats</a></li>
-      <li><a href="https://leapps.org/changelog">Changelog</a></li>
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Community <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#faq"><i class="ti ti-help-circle" aria-hidden="true"></i>FAQ</a>
-          <a href="https://leapps.org#mentions"><i class="ti ti-award" aria-hidden="true"></i>Featured</a>
-          <a href="https://leapps.org/about#contributors"><i class="ti ti-users" aria-hidden="true"></i>Contributors</a>
-          <a href="https://leapps.org/scoreboard"><i class="ti ti-trophy" aria-hidden="true"></i>Scoreboard</a>
-          <a href="https://leapps.org/mailing"><i class="ti ti-mail" aria-hidden="true"></i>Mailing List</a>
-          <a href="https://leapps.org/designs"><i class="ti ti-notes" aria-hidden="true"></i>Design Reviews</a>
-          <a href="https://leapps.org/guides"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>Guides</a>
-          <a href="https://leapps.org/resources"><i class="ti ti-books" aria-hidden="true"></i>Resources</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/blog">Blog</a></li>
-      <li><a href="https://leapps.org/about">About</a></li>
-      <li><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-    </ul>
-    <div class="lp-search-wrap" id="lp-search-wrap">
-      <svg class="lp-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-search-input" id="lp-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-search-results" id="lp-search-results"></div>
-    </div>
-    <a href="https://leapps.org/releases" class="lp-nav-cta">Download</a>
-    <button class="lp-theme-toggle" id="lp-theme-toggle" aria-label="Toggle theme"><i class="ti ti-sun" id="lp-theme-icon" aria-hidden="true"></i></button>
-    <button class="lp-hamburger" id="lp-hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="lp-mobile-menu" id="lp-mobile-menu">
-    <div class="lp-mobile-search">
-      <svg class="lp-mobile-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-mobile-search-input" id="lp-mobile-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-mobile-search-results" id="lp-mobile-search-results"></div>
-    </div>
-
-    <details class="lp-mm-group">
-      <summary>Tools</summary>
-      <a href="https://leapps.org#tools" onclick="closeMobileMenu()">All Tools</a>
-      <a href="https://leapps.org#lava" onclick="closeMobileMenu()">LAVA</a>
-      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
-      <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
-      <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
-      <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
-      <a href="https://leapps.org/artifacts" onclick="closeMobileMenu()">Artifacts</a>
-      <a href="https://leapps.org/docs" onclick="closeMobileMenu()">Docs</a>
-    </details>
-    <a href="https://leapps.org/stats" onclick="closeMobileMenu()">Stats</a>
-    <a href="https://leapps.org/changelog" onclick="closeMobileMenu()">Changelog</a>
-    <details class="lp-mm-group">
-      <summary>Community</summary>
-      <a href="https://leapps.org#faq" onclick="closeMobileMenu()">FAQ</a>
-      <a href="https://leapps.org#mentions" onclick="closeMobileMenu()">Featured</a>
-      <a href="https://leapps.org/about#contributors" onclick="closeMobileMenu()">Contributors</a>
-      <a href="https://leapps.org/scoreboard" onclick="closeMobileMenu()">Scoreboard</a>
-      <a href="https://leapps.org/mailing" onclick="closeMobileMenu()">Mailing List</a>
-      <a href="https://leapps.org/designs" onclick="closeMobileMenu()">Design Reviews</a>
-      <a href="https://leapps.org/guides" onclick="closeMobileMenu()">Guides</a>
-      <a href="https://leapps.org/resources" onclick="closeMobileMenu()">Resources</a>
-    </details>
-    <a href="https://leapps.org/blog" onclick="closeMobileMenu()">Blog</a>
-    <a href="https://leapps.org/about" onclick="closeMobileMenu()">About</a>
-    <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()">GitHub</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav id="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#tools">Tools</a><a href="/artifacts">Artifacts</a><a href="/blog">Blog</a><a href="/docs">Docs</a><a href="/about#contributors">Community</a><a class="menu-only" href="/releases">Releases</a><a class="menu-only" href="/stats">Stats</a><a class="menu-only" href="/changelog">Changelog</a><a class="menu-only" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <a class="gh" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <button type="button" class="find"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> Search</button>
+  <button type="button" class="theme-switch" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.5 4.5l2 2m11 11 2 2m-15 0 2-2m11-11 2-2"/></g><path class="moon" d="M20.3 14a8.74 8.74 0 0 1-10.5-11A9.1 9.1 0 1 0 20.3 14Z"/></svg></button>
+  <button type="button" class="menu" aria-label="Open menu" aria-controls="mainnav" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1">
+<header class="lp-header">
+  <div class="lp-header-inner">
+    <span class="lp-eyebrow">Project Health</span>
+    <h1>LEAPPs <em>stats</em></h1>
+    <p>Live metrics across iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, GLEAPP, LAVA, and Batch LEAPP. Data pulled directly from GitHub.</p>
+    <div class="lp-updated" id="lp-updated">Fetching data…</div>
   </div>
+</header>
 
-  <main id="main" tabindex="-1">
-  <header class="lp-header">
-    <div class="lp-header-inner">
-      <span class="lp-eyebrow">Project Health</span>
-      <h1>LEAPP<span>s</span> Stats</h1>
-      <p>Live metrics across iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, GLEAPP, LAVA, and Batch LEAPP. Data pulled directly from GitHub.</p>
-      <div class="lp-updated" id="lp-updated">Fetching data…</div>
+<div class="lp-main">
+
+  <!-- GLOBAL METRICS -->
+  <div class="lp-metric-grid">
+    <div class="lp-metric-card">
+      <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Total downloads','m-downloads')"><i class="ti ti-copy" aria-hidden="true"></i></button>
+      <i class="ti ti-download lp-metric-icon" aria-hidden="true"></i>
+      <div class="lp-metric-label">Total downloads</div>
+      <div class="lp-metric-value loading" id="m-downloads">—</div>
+      <div class="lp-metric-sub">across all tools</div>
     </div>
-  </header>
-
-  <div class="lp-main">
-
-    <!-- GLOBAL METRICS -->
-    <div class="lp-metric-grid">
-      <div class="lp-metric-card">
-        <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Total downloads','m-downloads')"><i class="ti ti-copy" aria-hidden="true"></i></button>
-        <i class="ti ti-download lp-metric-icon" aria-hidden="true"></i>
-        <div class="lp-metric-label">Total downloads</div>
-        <div class="lp-metric-value loading" id="m-downloads">—</div>
-        <div class="lp-metric-sub">across all tools</div>
-      </div>
-      <div class="lp-metric-card">
-        <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Total stars','m-stars')"><i class="ti ti-copy" aria-hidden="true"></i></button>
-        <i class="ti ti-star lp-metric-icon" aria-hidden="true"></i>
-        <div class="lp-metric-label">Total stars</div>
-        <div class="lp-metric-value loading" id="m-stars">—</div>
-        <div class="lp-metric-sub">across all repos</div>
-      </div>
-      <div class="lp-metric-card">
-        <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Contributors','m-contributors')"><i class="ti ti-copy" aria-hidden="true"></i></button>
-        <i class="ti ti-users lp-metric-icon" aria-hidden="true"></i>
-        <div class="lp-metric-label">Contributors</div>
-        <div class="lp-metric-value loading" id="m-contributors">—</div>
-        <div class="lp-metric-sub">unique across repos</div>
-      </div>
-      <div class="lp-metric-card">
-        <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Total releases','m-releases')"><i class="ti ti-copy" aria-hidden="true"></i></button>
-        <i class="ti ti-package lp-metric-icon" aria-hidden="true"></i>
-        <div class="lp-metric-label">Total releases</div>
-        <div class="lp-metric-value loading" id="m-releases">—</div>
-        <div class="lp-metric-sub">across all tools</div>
-      </div>
-      <div class="lp-metric-card">
-        <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Commits by linked GitHub accounts, open-source repos','m-commits')"><i class="ti ti-copy" aria-hidden="true"></i></button>
-        <i class="ti ti-git-commit lp-metric-icon" aria-hidden="true"></i>
-        <div class="lp-metric-label">Commits</div>
-        <div class="lp-metric-value loading" id="m-commits">—</div>
-        <div class="lp-metric-sub">by linked GitHub accounts, open-source repos</div>
-      </div>
-      <div class="lp-metric-card">
-        <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Unique visitors (14 days)','m-visitors')"><i class="ti ti-copy" aria-hidden="true"></i></button>
-        <i class="ti ti-eye lp-metric-icon" aria-hidden="true"></i>
-        <div class="lp-metric-label">Unique visitors</div>
-        <div class="lp-metric-value loading" id="m-visitors">&mdash;</div>
-        <div class="lp-metric-sub">GitHub repos, last 14 days</div>
-      </div>
-      <div class="lp-metric-card">
-        <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Unique cloners (14 days)','m-cloners')"><i class="ti ti-copy" aria-hidden="true"></i></button>
-        <i class="ti ti-git-fork lp-metric-icon" aria-hidden="true"></i>
-        <div class="lp-metric-label">Unique cloners</div>
-        <div class="lp-metric-value loading" id="m-cloners">&mdash;</div>
-        <div class="lp-metric-sub">GitHub repos, last 14 days</div>
-      </div>
+    <div class="lp-metric-card">
+      <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Total stars','m-stars')"><i class="ti ti-copy" aria-hidden="true"></i></button>
+      <i class="ti ti-star lp-metric-icon" aria-hidden="true"></i>
+      <div class="lp-metric-label">Total stars</div>
+      <div class="lp-metric-value loading" id="m-stars">—</div>
+      <div class="lp-metric-sub">across all repos</div>
     </div>
-    <p class="lp-footnote">Download totals include checksum file downloads (under 1% for iLEAPP and ALEAPP). They also include downloads and updates made through the <a href="#launcher">LEAPP Launcher</a>, which GitHub&rsquo;s counts do not separate. Unique visitors and cloners are GitHub&rsquo;s 14-day figures added across the tool repositories, so a person who visits two repositories counts twice.</p>
+    <div class="lp-metric-card">
+      <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Contributors','m-contributors')"><i class="ti ti-copy" aria-hidden="true"></i></button>
+      <i class="ti ti-users lp-metric-icon" aria-hidden="true"></i>
+      <div class="lp-metric-label">Contributors</div>
+      <div class="lp-metric-value loading" id="m-contributors">—</div>
+      <div class="lp-metric-sub">unique across repos</div>
+    </div>
+    <div class="lp-metric-card">
+      <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Total releases','m-releases')"><i class="ti ti-copy" aria-hidden="true"></i></button>
+      <i class="ti ti-package lp-metric-icon" aria-hidden="true"></i>
+      <div class="lp-metric-label">Total releases</div>
+      <div class="lp-metric-value loading" id="m-releases">—</div>
+      <div class="lp-metric-sub">across all tools</div>
+    </div>
+    <div class="lp-metric-card">
+      <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Commits by linked GitHub accounts, open-source repos','m-commits')"><i class="ti ti-copy" aria-hidden="true"></i></button>
+      <i class="ti ti-git-commit lp-metric-icon" aria-hidden="true"></i>
+      <div class="lp-metric-label">Commits</div>
+      <div class="lp-metric-value loading" id="m-commits">—</div>
+      <div class="lp-metric-sub">by linked GitHub accounts, open-source repos</div>
+    </div>
+    <div class="lp-metric-card">
+      <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Unique visitors (14 days)','m-visitors')"><i class="ti ti-copy" aria-hidden="true"></i></button>
+      <i class="ti ti-eye lp-metric-icon" aria-hidden="true"></i>
+      <div class="lp-metric-label">Unique visitors</div>
+      <div class="lp-metric-value loading" id="m-visitors">&mdash;</div>
+      <div class="lp-metric-sub">GitHub repos, last 14 days</div>
+    </div>
+    <div class="lp-metric-card">
+      <button class="lp-share-btn" aria-label="Copy stat" onclick="copyMetric(this,'Unique cloners (14 days)','m-cloners')"><i class="ti ti-copy" aria-hidden="true"></i></button>
+      <i class="ti ti-git-fork lp-metric-icon" aria-hidden="true"></i>
+      <div class="lp-metric-label">Unique cloners</div>
+      <div class="lp-metric-value loading" id="m-cloners">&mdash;</div>
+      <div class="lp-metric-sub">GitHub repos, last 14 days</div>
+    </div>
+  </div>
+  <p class="lp-footnote">Download totals include checksum file downloads (under 1% for iLEAPP and ALEAPP). They also include downloads and updates made through the <a href="#launcher">LEAPP Launcher</a>, which GitHub&rsquo;s counts do not separate. Unique visitors and cloners are GitHub&rsquo;s 14-day figures added across the tool repositories, so a person who visits two repositories counts twice.</p>
 
-    <!-- CHARTS -->
-    <div class="lp-section">
-      <span class="lp-section-label">Visual breakdown</span>
-      <h2 class="lp-section-title">By Tool</h2>
-      <div class="lp-chart-grid">
-        <div class="lp-chart-card">
-          <div class="lp-chart-title">Downloads by tool</div>
-          <div class="lp-chart-legend">
-            <div class="lp-chart-legend-item"><span class="lp-chart-legend-swatch" style="background:#378ADD"></span>Downloads</div>
-          </div>
-          <div style="position:relative;height:220px">
-            <canvas id="dlChart" role="img" aria-label="Bar chart showing downloads per tool"></canvas>
-          </div>
+  <!-- CHARTS -->
+  <div class="lp-section">
+    <span class="lp-section-label">Visual breakdown</span>
+    <h2 class="lp-section-title">By Tool</h2>
+    <div class="lp-chart-grid">
+      <div class="lp-chart-card">
+        <div class="lp-chart-title">Downloads by tool</div>
+        <div class="lp-chart-legend">
+          <div class="lp-chart-legend-item"><span class="lp-chart-legend-swatch" style="background:#378ADD"></span>Downloads</div>
         </div>
-        <div class="lp-chart-card">
-          <div class="lp-chart-title">Stars by tool</div>
-          <div class="lp-chart-legend">
-            <div class="lp-chart-legend-item"><span class="lp-chart-legend-swatch" style="background:#F5C020"></span>Stars</div>
-          </div>
-          <div style="position:relative;height:220px">
-            <canvas id="starChart" role="img" aria-label="Bar chart showing stars per tool"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DOWNLOAD HISTORY -->
-    <div class="lp-section" id="dl-history-section">
-      <span class="lp-section-label">Download tracking</span>
-      <h2 class="lp-section-title">Download History</h2>
-      <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);letter-spacing:.06em;margin-bottom:1.25rem;">Updated 4&times; daily (01:00, 07:00, 13:00, 19:00 UTC)</p>
-      <div id="dl-history-content">
-        <div class="lp-dl-pending">Loading download history…</div>
-      </div>
-    </div>
-
-    <!-- REACH: repository traffic. The picker here also drives the next three sections. -->
-    <div class="lp-section" id="reach">
-      <span class="lp-section-label">Repository traffic</span>
-      <h2 class="lp-section-title">Reach</h2>
-      <p class="lp-note">Visits to and clones of the tools&rsquo; GitHub repositories, from GitHub&rsquo;s traffic data. These are repository visits, not downloads. Clones include automated ones, such as CI systems and mirrors, so they are not a count of people.</p>
-      <div class="lp-picker" id="tool-picker" role="group" aria-label="Choose a tool"></div>
-      <div class="lp-dl-chart-card">
-        <div class="lp-dl-chart-header">
-          <div class="lp-dl-chart-title" id="reach-title">Daily repository visits</div>
-          <div style="display:flex;gap:.75rem;flex-wrap:wrap">
-            <div class="lp-dl-toggle" id="reach-kind">
-              <button class="active" data-kind="views">Visits</button>
-              <button data-kind="clones">Clones</button>
-            </div>
-            <div class="lp-dl-toggle" id="reach-range">
-              <button data-range="30">30d</button>
-              <button class="active" data-range="90">90d</button>
-              <button data-range="all">All</button>
-            </div>
-          </div>
-        </div>
-        <div style="position:relative;height:220px"><canvas id="reachChart" role="img" aria-label="Daily repository visits or clones"></canvas></div>
-        <div id="reach-empty" class="lp-dl-pending" style="display:none"></div>
-      </div>
-      <div class="lp-fresh" id="reach-fresh"></div>
-    </div>
-
-    <div class="lp-section" id="platforms">
-      <span class="lp-section-label">Release downloads</span>
-      <h2 class="lp-section-title">Downloads by Platform</h2>
-      <p class="lp-note">All-time release downloads by operating system, read from each release file&rsquo;s name. Checksum files are left out. Older releases name no processor type, so the arm64 and x64 split is in each tool&rsquo;s details below, not here.</p>
-      <div class="lp-chart-card" style="border:1px solid var(--border)">
-        <div style="position:relative;height:300px"><canvas id="platformChart" role="img" aria-label="Share of downloads by operating system for each tool"></canvas></div>
-      </div>
-      <div class="lp-fresh" id="platform-fresh"></div>
-    </div>
-
-    <div class="lp-section" id="referrers">
-      <span class="lp-section-label">Discovery</span>
-      <h2 class="lp-section-title">Where Visits Come From</h2>
-      <p class="lp-note">GitHub&rsquo;s top 10 sites that sent people to the repository over the last 14 days, for <strong id="ref-tool">all tools</strong>. These describe repository visits, not downloads. &ldquo;Seen&rdquo; counts how many of the recent daily snapshots listed the site.</p>
-      <table class="lp-table lp-ref-table">
-        <thead><tr><th>Site</th><th>Visits</th><th>Unique visitors</th><th>Seen</th></tr></thead>
-        <tbody id="ref-tbody"><tr class="lp-loading-row"><td colspan="4">Loading&hellip;</td></tr></tbody>
-      </table>
-      <div class="lp-fresh" id="ref-fresh"></div>
-    </div>
-
-    <div class="lp-section" id="community">
-      <span class="lp-section-label">Community</span>
-      <h2 class="lp-section-title">Stars Over Time</h2>
-      <p class="lp-note">Stars for <strong id="star-tool">all tools</strong>. Up to October 19, 2026 the line is built from the date each current star was given, so stars removed before then are not in it. From October 20 it is the star count recorded each day, which also falls when someone removes a star.</p>
-      <div class="lp-chart-card" style="border:1px solid var(--border)">
-        <div style="position:relative;height:220px"><canvas id="starHistoryChart" role="img" aria-label="Cumulative stars over time"></canvas></div>
-      </div>
-      <div class="lp-fresh" id="star-fresh"></div>
-    </div>
-
-    <!-- TABLE -->
-    <div class="lp-section">
-      <span class="lp-section-label">Full breakdown</span>
-      <h2 class="lp-section-title">Per-Tool Metrics</h2>
-      <table class="lp-table">
-        <thead>
-          <tr>
-            <th>Tool</th>
-            <th>Downloads</th>
-            <th>Stars</th>
-            <th>Forks</th>
-            <th>Open Issues</th>
-            <th>Contributors</th>
-            <th>Releases</th>
-            <th>Commits</th>
-          </tr>
-        </thead>
-        <tbody id="stats-tbody">
-          <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
-          <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
-          <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
-          <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
-          <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="lp-section">
-      <span class="lp-section-label">Resource downloads</span>
-      <h2 class="lp-section-title">Guides</h2>
-      <div id="guides-content">
-        <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);">Loading…</p>
-      </div>
-    </div>
-
-    <!-- LAUNCHER: its own section, own scale, not in any total above -->
-    <div class="lp-section lp-launcher" id="launcher">
-      <span class="lp-section-label">Opens the LEAPPs</span>
-      <h2 class="lp-section-title">LEAPP Launcher</h2>
-      <p class="lp-probes-note">Downloads of the launcher itself. They are counted here on their own and are not part of any total or chart above. The LEAPPs it downloads and updates are counted with each LEAPP, and GitHub&rsquo;s counts do not say which of those came through the launcher. <a href="/releases#section-launcher">Get the launcher</a></p>
-      <div class="lp-metric-grid">
-        <div class="lp-metric-card">
-          <i class="ti ti-download lp-metric-icon" aria-hidden="true"></i>
-          <div class="lp-metric-label">Launcher downloads</div>
-          <div class="lp-metric-value loading" id="lm-downloads">&mdash;</div>
-          <div class="lp-metric-sub">program files, all releases</div>
-        </div>
-        <div class="lp-metric-card">
-          <i class="ti ti-brand-windows lp-metric-icon" aria-hidden="true"></i>
-          <div class="lp-metric-label">Windows</div>
-          <div class="lp-metric-value loading" id="lm-windows">&mdash;</div>
-          <div class="lp-metric-sub" id="lm-windows-sub">x64 and ARM</div>
-        </div>
-        <div class="lp-metric-card">
-          <i class="ti ti-brand-apple lp-metric-icon" aria-hidden="true"></i>
-          <div class="lp-metric-label">macOS</div>
-          <div class="lp-metric-value loading" id="lm-macos">&mdash;</div>
-          <div class="lp-metric-sub" id="lm-macos-sub">Apple silicon and Intel</div>
-        </div>
-        <div class="lp-metric-card">
-          <i class="ti ti-package lp-metric-icon" aria-hidden="true"></i>
-          <div class="lp-metric-label">Latest release</div>
-          <div class="lp-metric-value loading" id="lm-latest">&mdash;</div>
-          <div class="lp-metric-sub" id="lm-released">&nbsp;</div>
-        </div>
-      </div>
-      <table class="lp-table">
-        <thead>
-          <tr><th>Computer</th><th>Downloads</th><th>Latest release only</th></tr>
-        </thead>
-        <tbody id="launcher-tbody">
-          <tr class="lp-loading-row"><td colspan="3">Loading&hellip;</td></tr>
-        </tbody>
-      </table>
-      <div class="lp-probes-history">
-        <h3>Download history</h3>
-        <div class="lp-chart-card" id="launcher-history-card" style="display:none">
-          <div style="position:relative;height:180px"><canvas id="launcherChart" role="img" aria-label="Total LEAPP Launcher downloads over time"></canvas></div>
-        </div>
-        <div id="launcher-history-note" class="lp-dl-pending">Loading&hellip;</div>
-      </div>
-      <p class="lp-footnote">Counts only the Windows and Mac program files. Downloads of SHA256SUMS.txt are left out.</p>
-    </div>
-
-    <!-- PROBES: their own section, own scale, not in any total above -->
-    <div class="lp-section lp-probes" id="probes">
-      <span class="lp-section-label">Standalone readers</span>
-      <h2 class="lp-section-title">Probes</h2>
-      <p class="lp-probes-note">The probes are small single-purpose readers that sit beside the LEAPPs. They are counted here on their own, on their own scale, and are not part of any total or chart above. <a href="/probes">See the probes</a></p>
-      <div class="lp-metric-grid">
-        <div class="lp-metric-card">
-          <i class="ti ti-download lp-metric-icon" aria-hidden="true"></i>
-          <div class="lp-metric-label">Probe downloads</div>
-          <div class="lp-metric-value loading" id="pm-downloads">&mdash;</div>
-          <div class="lp-metric-sub" id="m-probe-scope">all releases, seven probes</div>
-        </div>
-        <div class="lp-metric-card">
-          <i class="ti ti-star lp-metric-icon" aria-hidden="true"></i>
-          <div class="lp-metric-label">Probe stars</div>
-          <div class="lp-metric-value loading" id="pm-stars">&mdash;</div>
-          <div class="lp-metric-sub">across the probe repos</div>
-        </div>
-        <div class="lp-metric-card">
-          <i class="ti ti-package lp-metric-icon" aria-hidden="true"></i>
-          <div class="lp-metric-label">Probe releases</div>
-          <div class="lp-metric-value loading" id="pm-releases">&mdash;</div>
-          <div class="lp-metric-sub">across the probe repos</div>
+        <div style="position:relative;height:220px">
+          <canvas id="dlChart" role="img" aria-label="Bar chart showing downloads per tool"></canvas>
         </div>
       </div>
       <div class="lp-chart-card">
-        <div class="lp-chart-title">Downloads by probe</div>
-        <div style="position:relative;height:200px">
-          <canvas id="probeDlChart" role="img" aria-label="Bar chart showing downloads per probe"></canvas>
+        <div class="lp-chart-title">Stars by tool</div>
+        <div class="lp-chart-legend">
+          <div class="lp-chart-legend-item"><span class="lp-chart-legend-swatch" style="background:#E56A4C"></span>Stars</div>
         </div>
-      </div>
-      <table class="lp-table">
-        <thead>
-          <tr>
-            <th>Probe</th>
-            <th>Downloads</th>
-            <th>Stars</th>
-            <th>Latest</th>
-            <th>Released</th>
-            <th>Releases</th>
-          </tr>
-        </thead>
-        <tbody id="probes-tbody">
-          <tr class="lp-loading-row"><td colspan="6">Loading&hellip;</td></tr>
-        </tbody>
-      </table>
-      <div class="lp-probes-history">
-        <h3>Repository visits</h3>
-        <div class="lp-picker" id="probe-picker" role="group" aria-label="Choose a probe"></div>
-        <div class="lp-chart-card">
-          <div style="position:relative;height:180px"><canvas id="probeReachChart" role="img" aria-label="Daily repository visits for the probes"></canvas></div>
-          <div id="probe-reach-empty" class="lp-dl-pending" style="display:none"></div>
+        <div style="position:relative;height:220px">
+          <canvas id="starChart" role="img" aria-label="Bar chart showing stars per tool"></canvas>
         </div>
-        <div class="lp-fresh" id="probe-reach-fresh"></div>
-      </div>
-      <div class="lp-probes-history">
-        <h3>Downloads by platform</h3>
-        <div class="lp-chart-card">
-          <div style="position:relative;height:200px"><canvas id="probePlatformChart" role="img" aria-label="Share of probe downloads by operating system"></canvas></div>
-        </div>
-      </div>
-      <div class="lp-probes-history">
-        <h3>Download history</h3>
-        <div id="probes-history"><div class="lp-dl-pending">Loading&hellip;</div></div>
       </div>
     </div>
-
   </div>
-  </main>
 
-    <footer class="lp-footer">
-    <div class="lp-footer-inner">
-      <div class="lp-footer-brand">
-        <a href="https://leapps.org/" class="lp-footer-wordmark">LEAPPs</a>
-        <p class="lp-footer-tagline">Free, open-source digital forensics tools for practitioners worldwide.</p>
-        <div class="lp-footer-connect">Connect</div>
-        <div class="lp-footer-social">
-          <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ti ti-brand-github"></i></a>
-          <a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ti ti-brand-discord"></i></a>
-          <a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
-          <a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
-          <a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed"><i class="ti ti-rss"></i></a>
+  <!-- DOWNLOAD HISTORY -->
+  <div class="lp-section" id="dl-history-section">
+    <span class="lp-section-label">Download tracking</span>
+    <h2 class="lp-section-title">Download History</h2>
+    <p style="font-size: 0.84rem;color:var(--muted);margin-bottom:1.25rem;">Updated 4&times; daily (01:00, 07:00, 13:00, 19:00 UTC)</p>
+    <div id="dl-history-content">
+      <div class="lp-dl-pending">Loading download history…</div>
+    </div>
+  </div>
+
+  <!-- REACH: repository traffic. The picker here also drives the next three sections. -->
+  <div class="lp-section" id="reach">
+    <span class="lp-section-label">Repository traffic</span>
+    <h2 class="lp-section-title">Reach</h2>
+    <p class="lp-note">Visits to and clones of the tools&rsquo; GitHub repositories, from GitHub&rsquo;s traffic data. These are repository visits, not downloads. Clones include automated ones, such as CI systems and mirrors, so they are not a count of people.</p>
+    <div class="lp-picker" id="tool-picker" role="group" aria-label="Choose a tool"></div>
+    <div class="lp-dl-chart-card">
+      <div class="lp-dl-chart-header">
+        <div class="lp-dl-chart-title" id="reach-title">Daily repository visits</div>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+          <div class="lp-dl-toggle" id="reach-kind">
+            <button class="active" data-kind="views">Visits</button>
+            <button data-kind="clones">Clones</button>
+          </div>
+          <div class="lp-dl-toggle" id="reach-range">
+            <button data-range="30">30d</button>
+            <button class="active" data-range="90">90d</button>
+            <button data-range="all">All</button>
+          </div>
         </div>
       </div>
-      <div class="lp-footer-cols">
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Explore</div>
-          <a href="https://leapps.org/releases">Releases</a>
-          <a href="https://leapps.org/probes">Probes</a>
-          <a href="https://leapps.org/device-tools">Device Tools</a>
-          <a href="https://leapps.org/artifacts">Artifacts</a>
-          <a href="https://leapps.org/docs">Docs</a>
-          <a href="https://leapps.org/changelog">Changelog</a>
-          <a href="https://leapps.org/stats">Stats</a>
-          <a href="https://leapps.org/releases#code-signing-policy">Code signing policy</a>
-        </div>
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Community</div>
-          <a href="https://leapps.org/blog">Blog</a>
-          <a href="https://leapps.org/scoreboard">Scoreboard</a>
-          <a href="https://leapps.org/resources">Resources</a>
-          <a href="https://leapps.org/designs">Design Reviews</a>
-          <a href="https://leapps.org/guides">Guides</a>
-          <a href="https://leapps.org/mailing">Mailing List</a>
-          <a href="https://leapps.org/about">About</a>
-        </div>
+      <div style="position:relative;height:220px"><canvas id="reachChart" role="img" aria-label="Daily repository visits or clones"></canvas></div>
+      <div id="reach-empty" class="lp-dl-pending" style="display:none"></div>
+    </div>
+    <div class="lp-fresh" id="reach-fresh"></div>
+  </div>
+
+  <div class="lp-section" id="platforms">
+    <span class="lp-section-label">Release downloads</span>
+    <h2 class="lp-section-title">Downloads by Platform</h2>
+    <p class="lp-note">All-time release downloads by operating system, read from each release file&rsquo;s name. Checksum files are left out. Older releases name no processor type, so the arm64 and x64 split is in each tool&rsquo;s details below, not here.</p>
+    <div class="lp-chart-card" style="border:1px solid var(--border)">
+      <div style="position:relative;height:300px"><canvas id="platformChart" role="img" aria-label="Share of downloads by operating system for each tool"></canvas></div>
+    </div>
+    <div class="lp-fresh" id="platform-fresh"></div>
+  </div>
+
+  <div class="lp-section" id="referrers">
+    <span class="lp-section-label">Discovery</span>
+    <h2 class="lp-section-title">Where Visits Come From</h2>
+    <p class="lp-note">GitHub&rsquo;s top 10 sites that sent people to the repository over the last 14 days, for <strong id="ref-tool">all tools</strong>. These describe repository visits, not downloads. &ldquo;Seen&rdquo; counts how many of the recent daily snapshots listed the site.</p>
+    <table class="lp-table lp-ref-table">
+      <thead><tr><th>Site</th><th>Visits</th><th>Unique visitors</th><th>Seen</th></tr></thead>
+      <tbody id="ref-tbody"><tr class="lp-loading-row"><td colspan="4">Loading&hellip;</td></tr></tbody>
+    </table>
+    <div class="lp-fresh" id="ref-fresh"></div>
+  </div>
+
+  <div class="lp-section" id="community">
+    <span class="lp-section-label">Community</span>
+    <h2 class="lp-section-title">Stars Over Time</h2>
+    <p class="lp-note">Stars for <strong id="star-tool">all tools</strong>. Up to October 19, 2026 the line is built from the date each current star was given, so stars removed before then are not in it. From October 20 it is the star count recorded each day, which also falls when someone removes a star.</p>
+    <div class="lp-chart-card" style="border:1px solid var(--border)">
+      <div style="position:relative;height:220px"><canvas id="starHistoryChart" role="img" aria-label="Cumulative stars over time"></canvas></div>
+    </div>
+    <div class="lp-fresh" id="star-fresh"></div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="lp-section">
+    <span class="lp-section-label">Full breakdown</span>
+    <h2 class="lp-section-title">Per-Tool Metrics</h2>
+    <table class="lp-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Downloads</th>
+          <th>Stars</th>
+          <th>Forks</th>
+          <th>Open Issues</th>
+          <th>Contributors</th>
+          <th>Releases</th>
+          <th>Commits</th>
+        </tr>
+      </thead>
+      <tbody id="stats-tbody">
+        <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
+        <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
+        <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
+        <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
+        <tr><td><span class="lp-skel" style="height:1.1rem;width:60px"></span></td><td><span class="lp-skel" style="height:1rem;width:70px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:40px"></span></td><td><span class="lp-skel" style="height:1rem;width:50px"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lp-section">
+    <span class="lp-section-label">Resource downloads</span>
+    <h2 class="lp-section-title">Guides</h2>
+    <div id="guides-content">
+      <p style="font-size: 0.84rem;color:var(--muted);">Loading…</p>
+    </div>
+  </div>
+
+  <!-- LAUNCHER: its own section, own scale, not in any total above -->
+  <div class="lp-section lp-launcher" id="launcher">
+    <span class="lp-section-label">Opens the LEAPPs</span>
+    <h2 class="lp-section-title">LEAPP Launcher</h2>
+    <p class="lp-probes-note">Downloads of the launcher itself. They are counted here on their own and are not part of any total or chart above. The LEAPPs it downloads and updates are counted with each LEAPP, and GitHub&rsquo;s counts do not say which of those came through the launcher. <a href="/releases#section-launcher">Get the launcher</a></p>
+    <div class="lp-metric-grid">
+      <div class="lp-metric-card">
+        <i class="ti ti-download lp-metric-icon" aria-hidden="true"></i>
+        <div class="lp-metric-label">Launcher downloads</div>
+        <div class="lp-metric-value loading" id="lm-downloads">&mdash;</div>
+        <div class="lp-metric-sub">program files, all releases</div>
+      </div>
+      <div class="lp-metric-card">
+        <i class="ti ti-brand-windows lp-metric-icon" aria-hidden="true"></i>
+        <div class="lp-metric-label">Windows</div>
+        <div class="lp-metric-value loading" id="lm-windows">&mdash;</div>
+        <div class="lp-metric-sub" id="lm-windows-sub">x64 and ARM</div>
+      </div>
+      <div class="lp-metric-card">
+        <i class="ti ti-brand-apple lp-metric-icon" aria-hidden="true"></i>
+        <div class="lp-metric-label">macOS</div>
+        <div class="lp-metric-value loading" id="lm-macos">&mdash;</div>
+        <div class="lp-metric-sub" id="lm-macos-sub">Apple silicon and Intel</div>
+      </div>
+      <div class="lp-metric-card">
+        <i class="ti ti-package lp-metric-icon" aria-hidden="true"></i>
+        <div class="lp-metric-label">Latest release</div>
+        <div class="lp-metric-value loading" id="lm-latest">&mdash;</div>
+        <div class="lp-metric-sub" id="lm-released">&nbsp;</div>
       </div>
     </div>
-    <div class="lp-footer-bottom">
-      <span>© 2026 LEAPPs · Free tools · LEAPPs under MIT · LAVA is freeware</span>
-      <span>Built by the community</span>
+    <table class="lp-table">
+      <thead>
+        <tr><th>Computer</th><th>Downloads</th><th>Latest release only</th></tr>
+      </thead>
+      <tbody id="launcher-tbody">
+        <tr class="lp-loading-row"><td colspan="3">Loading&hellip;</td></tr>
+      </tbody>
+    </table>
+    <div class="lp-probes-history">
+      <h3>Download history</h3>
+      <div class="lp-chart-card" id="launcher-history-card" style="display:none">
+        <div style="position:relative;height:180px"><canvas id="launcherChart" role="img" aria-label="Total LEAPP Launcher downloads over time"></canvas></div>
+      </div>
+      <div id="launcher-history-note" class="lp-dl-pending">Loading&hellip;</div>
     </div>
-  </footer>
+    <p class="lp-footnote">Counts only the Windows and Mac program files. Downloads of SHA256SUMS.txt are left out.</p>
+  </div>
 
+  <!-- PROBES: their own section, own scale, not in any total above -->
+  <div class="lp-section lp-probes" id="probes">
+    <span class="lp-section-label">Standalone readers</span>
+    <h2 class="lp-section-title">Probes</h2>
+    <p class="lp-probes-note">The probes are small single-purpose readers that sit beside the LEAPPs. They are counted here on their own, on their own scale, and are not part of any total or chart above. <a href="/probes">See the probes</a></p>
+    <div class="lp-metric-grid">
+      <div class="lp-metric-card">
+        <i class="ti ti-download lp-metric-icon" aria-hidden="true"></i>
+        <div class="lp-metric-label">Probe downloads</div>
+        <div class="lp-metric-value loading" id="pm-downloads">&mdash;</div>
+        <div class="lp-metric-sub" id="m-probe-scope">all releases, seven probes</div>
+      </div>
+      <div class="lp-metric-card">
+        <i class="ti ti-star lp-metric-icon" aria-hidden="true"></i>
+        <div class="lp-metric-label">Probe stars</div>
+        <div class="lp-metric-value loading" id="pm-stars">&mdash;</div>
+        <div class="lp-metric-sub">across the probe repos</div>
+      </div>
+      <div class="lp-metric-card">
+        <i class="ti ti-package lp-metric-icon" aria-hidden="true"></i>
+        <div class="lp-metric-label">Probe releases</div>
+        <div class="lp-metric-value loading" id="pm-releases">&mdash;</div>
+        <div class="lp-metric-sub">across the probe repos</div>
+      </div>
+    </div>
+    <div class="lp-chart-card">
+      <div class="lp-chart-title">Downloads by probe</div>
+      <div style="position:relative;height:200px">
+        <canvas id="probeDlChart" role="img" aria-label="Bar chart showing downloads per probe"></canvas>
+      </div>
+    </div>
+    <table class="lp-table">
+      <thead>
+        <tr>
+          <th>Probe</th>
+          <th>Downloads</th>
+          <th>Stars</th>
+          <th>Latest</th>
+          <th>Released</th>
+          <th>Releases</th>
+        </tr>
+      </thead>
+      <tbody id="probes-tbody">
+        <tr class="lp-loading-row"><td colspan="6">Loading&hellip;</td></tr>
+      </tbody>
+    </table>
+    <div class="lp-probes-history">
+      <h3>Repository visits</h3>
+      <div class="lp-picker" id="probe-picker" role="group" aria-label="Choose a probe"></div>
+      <div class="lp-chart-card">
+        <div style="position:relative;height:180px"><canvas id="probeReachChart" role="img" aria-label="Daily repository visits for the probes"></canvas></div>
+        <div id="probe-reach-empty" class="lp-dl-pending" style="display:none"></div>
+      </div>
+      <div class="lp-fresh" id="probe-reach-fresh"></div>
+    </div>
+    <div class="lp-probes-history">
+      <h3>Downloads by platform</h3>
+      <div class="lp-chart-card">
+        <div style="position:relative;height:200px"><canvas id="probePlatformChart" role="img" aria-label="Share of probe downloads by operating system"></canvas></div>
+      </div>
+    </div>
+    <div class="lp-probes-history">
+      <h3>Download history</h3>
+      <div id="probes-history"><div class="lp-dl-pending">Loading&hellip;</div></div>
+    </div>
+  </div>
+
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav class="flinks" aria-label="Site pages"><a href="/about">About</a><a href="/releases">Releases</a><a href="/releases#section-launcher">LEAPP Launcher</a><a href="/#lava">LAVA</a><a href="/probes">Probes</a><a href="/device-tools">Device tools</a><a href="/artifacts">Artifacts</a><a href="/docs">Docs</a><a href="/stats" aria-current="page">Stats</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a><a href="/guides">Guides</a><a href="/resources">Resources</a><a href="/designs">Design reviews</a><a href="/scoreboard">Scoreboard</a><a href="/about#contributors">Contributors</a><a href="/about#translators">Translators</a><a href="/#faq">FAQ</a><a href="/#mentions">Featured</a><a href="/mailing">Mailing list</a><a href="/releases#code-signing-policy">Code signing policy</a></nav>
+  <div class="flinks"><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer">RSS</a></div>
+  <p class="legal">© 2026 LEAPPs. Free tools, built by the community. LEAPPs under MIT, LAVA is freeware.</p>
+</div></footer>
+<button type="button" class="totop" aria-label="Back to top"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m-6 6 6-6 6 6"/></svg></button>
+<dialog id="search" aria-labelledby="search-title"><div class="inner">
+  <div class="dialogtitle"><h2 id="search-title">Search LEAPPs</h2><button type="button" class="close">Close</button></div>
+  <div class="searchbox"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search artifacts, posts and pages" aria-label="Search artifacts, posts and pages" autocomplete="off" spellcheck="false"></div>
+  <div class="examples">Try <button type="button">WhatsApp</button><button type="button">sms.db</button><button type="button">Find My</button><button type="button">Chrome</button></div>
+  <div class="results" hidden><p role="status"></p><div class="matches"></div><a class="deeper" href="/artifacts"></a></div>
+</div></dialog>
+<script src="/js/field.js?v=20261215"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" integrity="sha512-ZwR1/gSZM3ai6vCdI+LVF1zSq/5HznD3ZSTk7kajkaj4D292NLuduDCO1c/NT8Id+jE58KYLKT7hXnbtryGmMg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     const tools = [
@@ -635,7 +522,7 @@
       { name: 'DLEAPP', platform: 'Desktop · Other', repo: 'abrignoni/DLEAPP',         openSource: true,  color: '#CF7BFB' },
       { name: 'GLEAPP', platform: 'Images · Video',   repo: 'abrignoni/GLEAPP',         openSource: true,  color: '#FD9B41' },
       { name: 'LAVA',   platform: 'All Platforms',   repo: 'leapps-org/LAVA-releases', openSource: false, color: '#0F6CA4' },
-      { name: 'Batch LEAPP', platform: 'Automation',  repo: 'abrignoni/batch-leapp',    openSource: true,  color: '#1FB8A6' },
+      { name: 'Batch LEAPP', platform: 'Automation',  repo: 'abrignoni/batch-leapp',    openSource: true,  color: '#A9BEFF' },
     ];
 
     function fmt(n) {
@@ -674,7 +561,7 @@
       });
       starChart = new Chart(document.getElementById('starChart'), {
         type: 'bar',
-        data: { labels, datasets: [{ data: starData, backgroundColor: '#F5C020', borderRadius: 3 }] },
+        data: { labels, datasets: [{ data: starData, backgroundColor: '#E56A4C', borderRadius: 3 }] },
         options: buildChartOptions()
       });
     }
@@ -868,19 +755,19 @@
             ? `https://leapps-api.4n6-198.workers.dev/downloads/${encodeURIComponent(file)}`
             : `/downloads/${encodeURIComponent(file)}`;
           return `<div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);">
-            <a href="${dlUrl}" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:.75rem;color:var(--text);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text)'">${label}</a>
-            <span style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);">${count.toLocaleString()} downloads</span>
+            <a href="${dlUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 0.84rem;color:var(--text);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text)'">${label}</a>
+            <span style="font-size: 0.84rem;color:var(--muted);">${count.toLocaleString()} downloads</span>
           </div>`;
         }).join('');
-        el.innerHTML = rows || '<p style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);">No data yet.</p>';
+        el.innerHTML = rows || '<p style="font-size: 0.84rem;color:var(--muted);">No data yet.</p>';
       } catch (_) {
-        el.innerHTML = '<p style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);">—</p>';
+        el.innerHTML = '<p style="font-size: 0.84rem;color:var(--muted);">—</p>';
       }
     }
     fetchGuideCounts();
 
     // Download history section
-    const TOOL_COLORS = { ileapp: '#F5161F', aleapp: '#6FD127', rleapp: '#FDEC30', vleapp: '#27CFFC', dleapp: '#CF7BFB', gleapp: '#FD9B41', lava: '#0F6CA4', batchleapp: '#1FB8A6' };
+    const TOOL_COLORS = { ileapp: '#F5161F', aleapp: '#6FD127', rleapp: '#FDEC30', vleapp: '#27CFFC', dleapp: '#CF7BFB', gleapp: '#FD9B41', lava: '#0F6CA4', batchleapp: '#A9BEFF' };
     const TOOL_LABELS = { ileapp: 'iLEAPP', aleapp: 'ALEAPP', rleapp: 'RLEAPP', vleapp: 'VLEAPP', dleapp: 'DLEAPP', gleapp: 'GLEAPP', lava: 'LAVA', batchleapp: 'Batch LEAPP' };
     let dlHistoryChart = null;
     let dlSnapshots = [];
@@ -993,7 +880,7 @@
         type: 'bar',
         data: {
           labels: deltas.map(d => { const dt = new Date(d.date + 'T00:00:00Z'); return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); }),
-          datasets: [{ data: deltas.map(d => d.total), backgroundColor: deltas.map((_, i) => i === deltas.length - 1 ? '#F5C020' : 'rgba(245,192,32,.35)'), borderRadius: 3, maxBarThickness: 40 }]
+          datasets: [{ data: deltas.map(d => d.total), backgroundColor: deltas.map((_, i) => i === deltas.length - 1 ? '#E56A4C' : 'rgba(229,106,76,.35)'), borderRadius: 3, maxBarThickness: 40 }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
@@ -1151,7 +1038,7 @@
       ? '/data/'
       : 'https://raw.githubusercontent.com/abrignoni/leapps-website/main/data/';
     const OS_LABELS = { windows: 'Windows', macos: 'macOS', linux: 'Linux', script: 'Python script', other: 'Other' };
-    const OS_COLORS = { windows: '#378ADD', macos: '#B4B2A9', linux: '#F5C020', script: '#8FA9BF', other: '#555555' };
+    const OS_COLORS = { windows: '#378ADD', macos: '#B4B2A9', linux: '#E56A4C', script: '#8FA9BF', other: '#555555' };
     const GH = { index: null, months: {}, assets: null, community: null };
     let ghTool = 'all', ghKind = 'views', ghRange = '90', ghProbe = 'all';
     let reachChart = null, platformChart = null, starHistoryChart = null, probeReachChart = null, probePlatformChart = null;
@@ -1288,7 +1175,7 @@
         empty.textContent = 'No repository traffic recorded yet.';
       } else {
         canvas.style.display = ''; empty.style.display = 'none';
-        const color = ghTool === 'all' ? '#F5C020' : (TOOL_COLORS[ghTool] || '#F5C020');
+        const color = ghTool === 'all' ? '#E56A4C' : (TOOL_COLORS[ghTool] || '#E56A4C');
         reachChart = lineChart('reachChart', reachChart, series.map(p => fmtDate(p.day)), [
           { label: ghKind === 'views' ? 'Visits' : 'Clones', data: series.map(p => p.count), borderColor: color, backgroundColor: color },
           { label: ghTool === 'all' ? 'Unique, summed per repo' : 'Unique', data: series.map(p => p.uniques), borderColor: '#888', backgroundColor: '#888', borderDash: [4, 3] },
@@ -1396,7 +1283,7 @@
         });
         return { day, total };
       });
-      const color = ghTool === 'all' ? '#F5C020' : (TOOL_COLORS[ghTool] || '#F5C020');
+      const color = ghTool === 'all' ? '#E56A4C' : (TOOL_COLORS[ghTool] || '#E56A4C');
       const labels = series.map(p => new Date(p.day + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' }));
       starHistoryChart = lineChart('starHistoryChart', starHistoryChart, labels,
         [{ label: 'Stars', data: series.map(p => p.total), borderColor: color, backgroundColor: color, stepped: true }]);
@@ -1465,7 +1352,7 @@
         const c = getChartColors();
         drillCharts[key] = new Chart(document.getElementById('drill-activity-' + key), {
           type: 'bar',
-          data: { labels: activity.weeks.map(w => fmtDate(w[0])), datasets: [{ data: activity.weeks.map(w => w[1]), backgroundColor: TOOL_COLORS[key] || '#F5C020', borderRadius: 1 }] },
+          data: { labels: activity.weeks.map(w => fmtDate(w[0])), datasets: [{ data: activity.weeks.map(w => w[1]), backgroundColor: TOOL_COLORS[key] || '#E56A4C', borderRadius: 1 }] },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
             scales: { x: { display: false }, y: { beginAtZero: true, grid: { color: c.grid }, ticks: { color: c.tick, font: { size: 9 }, maxTicksLimit: 3 } } } }
         });
@@ -1563,216 +1450,9 @@
       renderToolPanels(); renderPlatforms(); renderProbeReach();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-    // Mobile menu
-    const hamburger = document.getElementById('lp-hamburger');
-    const mobileMenu = document.getElementById('lp-mobile-menu');
-    hamburger.addEventListener('click', function() {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-    });
-    function closeMobileMenu() {
-      hamburger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-    }
-    document.addEventListener('click', function(e) {
-      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMobileMenu();
-    });
-  </script>
-  <script>
-    (function(){
-      var btn=document.getElementById('lp-theme-toggle');
-      var icon=document.getElementById('lp-theme-icon');
-      var t=localStorage.getItem('lp-theme')||'dark';
-      function apply(theme){
-        document.documentElement.setAttribute('data-theme',theme);
-        icon.className=theme==='light'?'ti ti-moon':'ti ti-sun';
-      }
-      apply(t);
-      btn.addEventListener('click',function(){t=t==='dark'?'light':'dark';localStorage.setItem('lp-theme',t);apply(t);});
-    })();
   </script>
 
-</div>
-  <script>
-    // Footer active state
-    (function() {
-      var path = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-      document.querySelectorAll('.lp-footer-col a').forEach(function(a) {
-        var href = a.getAttribute('href') || '';
-        var ap = href.replace(/https:\/\/leapps\.org/, '').replace(/\/+$/, '') || '/';
-        if (ap === path) { a.style.color = 'var(--gold-text)'; a.setAttribute('aria-current', 'page'); }
-      });
-    })();
-  </script>
-  <script>
-    // Back to top button
-    (function() {
-      var btn = document.createElement('button');
-      btn.setAttribute('aria-label', 'Back to top');
-      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
-      btn.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;width:48px;height:48px;background:#F5C020;color:#0E0E0E;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s,background .2s;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.4);';
-      document.body.appendChild(btn);
-      function getScrollTop() { return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0; }
-      function onScroll() {
-        if (getScrollTop() > 200) { btn.style.opacity='1'; btn.style.pointerEvents='auto'; }
-        else { btn.style.opacity='0'; btn.style.pointerEvents='none'; }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.addEventListener('scroll', onScroll, { passive: true });
-      btn.addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
-        document.body.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-      btn.addEventListener('mouseover', function() { btn.style.background='#D4A010'; });
-      btn.addEventListener('mouseout', function() { btn.style.background='#F5C020'; });
-    })();
-  </script>
-  <script>
-    // Site search
-    (function() {
-      const WORKER = 'https://leapps-api.4n6-198.workers.dev';
-      const TOOLS = [
-        { id: 'ileapp', name: 'iLEAPP', repo: 'abrignoni/iLEAPP' },
-        { id: 'aleapp', name: 'ALEAPP', repo: 'abrignoni/ALEAPP' },
-        { id: 'rleapp', name: 'RLEAPP', repo: 'abrignoni/RLEAPP' },
-        { id: 'vleapp', name: 'VLEAPP', repo: 'abrignoni/VLEAPP' },
-        { id: 'dleapp', name: 'DLEAPP', repo: 'abrignoni/DLEAPP' },
-      ];
-      let cache = null, loading = false;
 
-      window.getData = async function getData() {
-        if (cache) return cache;
-        if (loading) return null;
-        loading = true;
-        try {
-          const [blogRes, pagesRes, ...artifactRess] = await Promise.all([
-            fetch(`/blog/posts/index.json`).then(r => r.ok ? r.json() : []),
-            fetch(`/search-index.json`).then(r => r.ok ? r.json() : []),
-            ...TOOLS.map(t => fetch(`${WORKER}/repos/${t.repo}/contents/scripts/artifacts`).then(r => r.ok ? r.json() : []).then(files => ({ tool: t, files })))
-          ]);
-          const posts = Array.isArray(blogRes) ? blogRes : [];
-          const pages = Array.isArray(pagesRes) ? pagesRes : [];
-          const artifacts = [];
-          artifactRess.forEach(({ tool, files }) => {
-            if (!Array.isArray(files)) return;
-            files.filter(f => f.name.endsWith('.py') && f.name !== '__init__.py').forEach(f => {
-              artifacts.push({ name: f.name.replace('.py', '').replace(/_/g, ' '), tool: tool.name, url: `https://leapps.org/artifacts?q=${encodeURIComponent(f.name.replace(/\.py$/, ""))}` });
-            });
-          });
-          cache = { posts, artifacts, pages };
-        } catch(e) { cache = { posts: [], artifacts: [], pages: [] }; }
-        loading = false;
-        return cache;
-      }
-
-      function renderResults(query, data) {
-        const q = query.toLowerCase().trim();
-        const el = document.getElementById('lp-search-results');
-        if (!q) { el.style.display = 'none'; return; }
-
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 5);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-
-        if (!posts.length && !arts.length && !pages.length) {
-          el.innerHTML = '<div class="lp-search-empty">No results found.</div>';
-          el.style.display = 'block';
-          return;
-        }
-
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => {
-            html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`;
-          });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => {
-            html += `<a class="lp-search-item" href="${a.url}">${a.name} <span class="lp-search-badge">${a.tool}</span></a>`;
-          });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => {
-            html += `<a class="lp-search-item" href="${p.url}">${p.title} <span class="lp-search-badge">${p.page}</span></a>`;
-          });
-        }
-        el.innerHTML = html;
-        el.style.display = 'block';
-      }
-
-      const input = document.getElementById('lp-search-input');
-      const results = document.getElementById('lp-search-results');
-      if (!input) return;
-
-      let debounce;
-      input.addEventListener('input', async () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }, 200);
-      });
-      input.addEventListener('focus', async () => {
-        if (input.value.length > 1) {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }
-        // Prefetch on first focus
-        getData();
-      });
-      document.addEventListener('click', e => {
-        if (!document.getElementById('lp-search-wrap')?.contains(e.target)) {
-          results.style.display = 'none';
-        }
-      });
-    })();
-  </script>
-  <script>
-    // Mobile search
-    (function() {
-      const input = document.getElementById('lp-mobile-search-input');
-      const results = document.getElementById('lp-mobile-search-results');
-      if (!input) return;
-      let debounce;
-      input.addEventListener('input', () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderMobileResults(input.value, data);
-        }, 200);
-      });
-      function renderMobileResults(query, data) {
-        const q = query.toLowerCase().trim();
-        if (!q) { results.style.display = 'none'; return; }
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 4);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        if (!posts.length && !arts.length && !pages.length) {
-          results.innerHTML = '<div class="lp-search-empty" style="padding:.75rem;color:var(--muted);font-family:var(--font-mono);font-size:.75rem;text-align:center;">No results found.</div>';
-          results.style.display = 'block'; return;
-        }
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => { html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`; });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => { html += `<a class="lp-search-item" href="${a.url}">${a.name}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${a.tool}</span></a>`; });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => { html += `<a class="lp-search-item" href="${p.url}">${p.title}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${p.page}</span></a>`; });
-        }
-        results.innerHTML = html;
-        results.style.display = 'block';
-      }
-    })();
-  </script>
   <script src="/analytics.js?v=20261123" defer></script>
 </body>
 </html>

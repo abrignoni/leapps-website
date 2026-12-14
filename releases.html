@@ -26,16 +26,15 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
   <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
-  <meta name="theme-color" content="#F5C020" />
+  <meta name="theme-color" content="#11191F" />
   <meta name="author" content="Alexis Brignoni" />
   <meta name="google-site-verification" content="4NRgfrYq66eJKZVReVwQNbH_cyJI4bLQXXnrm8WuW9A" />
   <link rel="canonical" href="https://leapps.org/releases" />
   <link rel="alternate" type="application/rss+xml" title="LEAPPs Blog" href="https://leapps-api.4n6-198.workers.dev/blog/feed" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261214" />
+  <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/field.css?v=20261215" />
   <style>
 .lp-page-header {
       padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border);
@@ -43,60 +42,44 @@
     }
 .lp-page-header::before {
       content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(245,192,32,.06) 0%, transparent 70%);
+      background: radial-gradient(ellipse 60% 100% at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent) 0%, transparent 70%);
       pointer-events: none;
     }
 .lp-page-header-inner { max-width: 1100px; margin: 0 auto; }
-.lp-eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 1rem; display: block; }
-.lp-page-header h1 { font-family: var(--font-head); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; text-transform: uppercase; line-height: .95; margin-bottom: 1rem; }
+.lp-eyebrow { font-family: var(--font-mono); font-size: 0.84rem;   color: var(--gold-text); margin-bottom: 1rem; display: block; }
+.lp-page-header h1 {  font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700;  line-height: .95; margin-bottom: 1rem; }
 .lp-page-header h1 span { color: var(--gold-text); }
 .lp-page-header p { color: var(--muted); font-size: 1rem; max-width: 520px; line-height: 1.7; margin-bottom: 2rem; }
 .lp-tool-nav { display: flex; gap: .5rem; flex-wrap: wrap; }
 .lp-tool-pill {
-      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+       font-size: 0.84rem;  
       padding: .4rem 1rem; border: 1px solid var(--border); color: var(--muted);
       text-decoration: none !important; transition: border-color .2s, color .2s, background .2s;
     }
-/* A tool's section, pill and sidebar link take that tool's color as their accent.
-   Anything without a data-tool stays on the site gold. */
-:where(.lp-tool-section, .lp-tool-pill, .lp-sidebar-links a) { --accent: var(--gold); --accent-rgb: 245,192,32; --accent-ink: var(--accent); }
-[data-tool="lava"] { --accent: var(--color-lava); --accent-rgb: var(--color-lava-rgb); }
-[data-tool="aleapp"] { --accent: var(--color-aleapp); --accent-rgb: var(--color-aleapp-rgb); }
-[data-tool="ileapp"] { --accent: var(--color-ileapp); --accent-rgb: var(--color-ileapp-rgb); }
-[data-tool="rleapp"] { --accent: var(--color-rleapp); --accent-rgb: var(--color-rleapp-rgb); }
-[data-tool="vleapp"] { --accent: var(--color-vleapp); --accent-rgb: var(--color-vleapp-rgb); }
-[data-tool="dleapp"] { --accent: var(--color-dleapp); --accent-rgb: var(--color-dleapp-rgb); }
-[data-tool="gleapp"] { --accent: var(--color-gleapp); --accent-rgb: var(--color-gleapp-rgb); }
-[data-tool="batch"] { --accent: #1FB8A6; --accent-rgb: 31,184,166; }
-[data-tool="launcher"] { --accent: var(--color-launcher); --accent-rgb: var(--color-launcher-rgb); }
-[data-tool="launcher"] .lp-about-box li { font-size: .85rem; line-height: 1.6; color: var(--muted); }
+[data-tool="launcher"] .lp-about-box li { font-size: 0.96rem; line-height: 1.6; color: var(--muted); }
 [data-tool="launcher"] .lp-about-box li a { font-size: inherit; text-decoration: underline; }
 [data-tool="launcher"] .lp-about-box p + p { margin-top: .75rem; }
 .lp-video { margin: 1.5rem 0 0; }
-.lp-video video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--border); border-radius: 8px; }
-.lp-video figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
-/* LAVA's blue is too dark to read as small text on the dark ground, so its text uses a lighter tint there. */
-[data-tool="lava"] { --accent-ink: color-mix(in srgb, var(--color-lava) 55%, #fff); }
-[data-theme="light"] [data-tool="lava"] { --accent-ink: var(--color-lava-text); }
-[data-tool="ileapp"] { --accent-ink: var(--color-ileapp-text); }
-.lp-tool-pill[data-tool] { border-color: rgba(var(--accent-rgb, 245,192,32),.4); color: var(--accent-ink, var(--gold)); }
-.lp-tool-pill:hover { border-color: var(--accent, var(--gold)); color: var(--accent-ink, var(--gold)); background: rgba(var(--accent-rgb, 245,192,32),.06); }
+.lp-video video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--border); border-radius: 4px; }
+.lp-video figcaption { margin-top: .6rem; font-size: 0.96rem; color: var(--muted); }
+.lp-tool-pill[data-tool] { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); }
+.lp-tool-pill:hover { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .lp-main { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: start; }
-.lp-sidebar { position: sticky; top: 80px; }
-.lp-sidebar-title { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+.lp-sidebar { position: sticky; top: 1.5rem; }
+.lp-sidebar-title {  font-size: 0.84rem;   color: var(--muted); margin-bottom: 1rem; }
 .lp-sidebar-links { list-style: none; display: flex; flex-direction: column; gap: .25rem; }
 .lp-sidebar-links a {
       display: flex; align-items: center; gap: .6rem;
-      padding: .6rem .75rem; font-size: .875rem; color: var(--muted);
+      padding: .6rem .75rem; font-size: 0.96rem; color: var(--muted);
       text-decoration: none !important; border-left: 2px solid transparent;
       transition: color .2s, border-color .2s, background .2s;
     }
 .lp-sidebar-links a:hover { color: var(--text); background: var(--surface); border-left-color: var(--border); }
-.lp-sidebar-links a[data-tool] { border-left-color: rgba(var(--accent-rgb, 245,192,32),.4); }
-.lp-sidebar-links a[data-tool] i { color: var(--accent-ink, var(--gold)); }
-.lp-sidebar-links a[data-tool]:hover { border-left-color: var(--accent, var(--gold)); background: rgba(var(--accent-rgb, 245,192,32),.05); }
+.lp-sidebar-links a[data-tool] { border-left-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.lp-sidebar-links a[data-tool] i { color: var(--accent); }
+.lp-sidebar-links a[data-tool]:hover { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, transparent); }
 .lp-sidebar-links i { font-size: 1rem; }
-.lp-tool-section { margin-bottom: 3rem; scroll-margin-top: 90px; }
+.lp-tool-section { margin-bottom: 3rem; scroll-margin-top: 1.5rem; }
 .lp-tool-section:last-child { margin-bottom: 0; }
 .lp-tool-header {
       display: flex; align-items: flex-start; justify-content: space-between;
@@ -104,103 +87,103 @@
       flex-wrap: wrap;
     }
 .lp-tool-header-left {}
-.lp-tool-platform { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent-ink, var(--gold)); margin-bottom: .4rem; }
-.lp-tool-header h2 { font-family: var(--font-head); font-size: 2.2rem; font-weight: 900; text-transform: uppercase; line-height: 1; color: var(--text); }
-.lp-tool-fullname { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+.lp-tool-platform {  font-size: 0.84rem;   color: var(--accent); margin-bottom: .4rem; }
+.lp-tool-header h2 {  font-size: 2.2rem; font-weight: 700;  line-height: 1; color: var(--text); }
+.lp-tool-fullname { font-size: 0.96rem; color: var(--muted); margin-top: .3rem; }
 .lp-gh-link {
       display: inline-flex; align-items: center; gap: .5rem;
-      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em;
+       font-size: 0.84rem; 
       padding: .5rem 1rem; border: 1px solid var(--border); color: var(--muted);
       text-decoration: none !important; transition: border-color .2s, color .2s;
       white-space: nowrap; align-self: flex-start;
     }
-.lp-gh-link:hover { border-color: var(--accent, var(--gold)); color: var(--accent-ink, var(--gold)); }
+.lp-gh-link:hover { border-color: var(--accent); color: var(--accent); }
 .lp-about-box {
       background: var(--surface); border: 1px solid var(--border);
       padding: 1.5rem; margin-bottom: 1.5rem; display: grid;
       grid-template-columns: 1fr 1fr; gap: 1.5rem;
     }
-.lp-about-box h3 { font-family: var(--font-head); font-size: .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-ink, var(--gold)); margin-bottom: .6rem; }
-.lp-about-box p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+.lp-about-box h3 {  font-size: 0.96rem; font-weight: 700;   color: var(--accent); margin-bottom: .6rem; }
+.lp-about-box p { font-size: 0.96rem; color: var(--muted); line-height: 1.6; }
 .lp-about-box ul { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
-.lp-about-box ul a { font-size: .85rem; color: var(--muted); text-decoration: none !important; transition: color .2s; }
-.lp-about-box ul a:hover { color: var(--accent-ink, var(--gold)); }
+.lp-about-box ul a { font-size: 0.96rem; color: var(--muted); text-decoration: none !important; transition: color .2s; }
+.lp-about-box ul a:hover { color: var(--accent); }
 .lp-status-bar {
       display: flex; align-items: center; gap: 1rem;
       padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--border);
-      margin-bottom: 1rem; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em;
+      margin-bottom: 1rem;  font-size: 0.84rem; 
     }
-.lp-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent, var(--gold)); flex-shrink: 0; animation: pulse 2s infinite; }
+.lp-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-.lp-status-text { color: var(--accent-ink, var(--gold)); }
+.lp-status-text { color: var(--accent); }
 .lp-status-sep { color: var(--border); }
 .lp-status-sub { color: var(--muted); }
 .lp-install-box {
       background: var(--surface); border: 1px solid var(--border);
-      border-left: 3px solid var(--accent, var(--gold)); border-radius: 0 6px 6px 0;
+      border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;
       padding: .9rem 1.1rem; margin-bottom: 1.25rem;
     }
 .lp-install-head {
-      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .15em;
-      text-transform: uppercase; color: var(--accent-ink, var(--gold)); margin-bottom: .6rem;
+       font-size: 0.84rem; 
+       color: var(--accent); margin-bottom: .6rem;
       display: flex; align-items: center; gap: .45rem;
     }
 .lp-install-row { display: flex; align-items: center; gap: .6rem; padding: .3rem 0; min-width: 0; }
 .lp-install-row code {
-      font-family: var(--font-mono); font-size: .8rem; color: var(--text);
+      font-family: var(--font-mono); font-size: 0.9rem; color: var(--text);
       overflow-x: auto; white-space: nowrap; flex: 1; min-width: 0;
     }
 .lp-install-tag {
-      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em;
-      text-transform: uppercase; color: var(--muted); width: 2.6rem; flex-shrink: 0;
+       font-size: 0.84rem; 
+       color: var(--muted); width: 2.6rem; flex-shrink: 0;
     }
 .lp-brew-copy {
       background: none; border: 1px solid var(--border); color: var(--muted);
       width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
       cursor: pointer; border-radius: 4px; flex-shrink: 0; transition: color .2s, border-color .2s;
     }
-.lp-brew-copy:hover, .lp-brew-copy.copied { color: var(--accent-ink, var(--gold)); border-color: var(--accent, var(--gold)); }
-.lp-install-note { font-size: .75rem; color: var(--muted); margin-top: .5rem; }
-.lp-install-note a { color: var(--accent-ink, var(--gold)); text-decoration: none; }
-.lp-install-note code { font-family: var(--font-mono); font-size: .75rem; color: var(--text); }
+.lp-brew-copy:hover, .lp-brew-copy.copied { color: var(--accent); border-color: var(--accent); }
+.lp-install-note { font-size: 0.84rem; color: var(--muted); margin-top: .5rem; }
+.lp-install-note a { color: var(--accent); text-decoration: none; }
+.lp-install-note code { font-family: var(--font-mono); font-size: 0.84rem; color: var(--text); }
 .lp-releases-list { display: flex; flex-direction: column; gap: .75rem; }
 .lp-release-card {
       background: var(--surface); border: 1px solid var(--border);
       padding: 1.25rem 1.5rem; transition: border-color .2s;
     }
-.lp-release-card:hover { border-color: #444; }
-.lp-release-card.latest { border-color: rgba(var(--accent-rgb, 245,192,32),.3); }
+.lp-release-card:hover { border-color: var(--rule); }
+.lp-release-card.latest { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 .lp-release-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; flex-wrap: wrap; }
-.lp-release-version { font-family: var(--font-head); font-size: 1.3rem; font-weight: 900; text-transform: uppercase; color: var(--text); }
-.lp-release-date { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); letter-spacing: .08em; }
+.lp-release-version { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700;  color: var(--text); }
+.lp-release-date { font-family: var(--font-mono); font-size: 0.84rem; color: var(--muted);  }
 .lp-latest-badge {
-      background: rgba(var(--accent-rgb, 245,192,32),.15); border: 1px solid rgba(var(--accent-rgb, 245,192,32),.3);
-      color: var(--accent-ink, var(--gold)); font-family: var(--font-mono); font-size: .75rem;
-      padding: .2rem .6rem; letter-spacing: .1em; text-transform: uppercase;
+      background: color-mix(in srgb, var(--accent) 15%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      color: var(--accent);  font-size: 0.84rem;
+      padding: .2rem .6rem;  
     }
-[data-theme="light"] .lp-latest-badge { background: rgba(var(--accent-rgb, 245,192,32),.08); }
-.lp-release-body { font-size: .85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; white-space: pre-wrap; word-break: break-word; }
-.lp-show-more { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--accent-ink, var(--gold)); background: none; border: none; cursor: pointer; padding: 0; white-space: nowrap; transition: opacity .2s; }
+[data-theme="light"] .lp-latest-badge { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.lp-release-body { font-size: 0.96rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; white-space: pre-wrap; word-break: break-word; }
+.lp-show-more {  font-size: 0.84rem;  color: var(--accent); background: none; border: none; cursor: pointer; padding: 0; white-space: nowrap; transition: opacity .2s; }
 .lp-show-more:hover { opacity: .75; }
 .lp-release-assets { display: flex; gap: .5rem; flex-wrap: wrap; }
 .lp-asset-btn {
       display: inline-flex; align-items: center; gap: .4rem;
-      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em;
+       font-size: 0.84rem; 
       padding: .4rem .85rem; border: 1px solid var(--border); color: var(--muted);
       text-decoration: none !important; transition: border-color .2s, color .2s, background .2s;
     }
-.lp-asset-btn:hover { border-color: var(--accent, var(--gold)); color: var(--accent-ink, var(--gold)); }
+.lp-asset-btn:hover { border-color: var(--accent); color: var(--accent); }
 .lp-asset-btn.primary { background: var(--gold); border-color: var(--gold); color: var(--on-gold) !important; }
 .lp-asset-btn.primary:hover { background: var(--gold-dk); border-color: var(--gold-dk); }
-.lp-asset-btn .lp-flavor { font-weight: 700; letter-spacing: .1em; }
+.lp-asset-btn .lp-flavor { font-weight: 700;  }
 .lp-asset-rows { display: flex; flex-direction: column; gap: .5rem; }
-.lp-asset-row { display: flex; align-items: flex-start; gap: .75rem; padding: .45rem 0; border-top: 1px solid rgba(44,44,44,.5); }
+.lp-asset-row { display: flex; align-items: flex-start; gap: .75rem; padding: .45rem 0; border-top: 1px solid var(--stroke); }
 .lp-asset-row:first-child { border-top: none; }
-.lp-asset-row-label { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .3rem; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text); min-width: 108px; width: 108px; padding-top: .45rem; flex-shrink: 0; }
+.lp-asset-row-label { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .3rem;  font-size: 0.84rem;   color: var(--text); min-width: 108px; width: 108px; padding-top: .45rem; flex-shrink: 0; }
 .lp-asset-row-label .lp-os-name { display: inline-flex; align-items: center; gap: .4rem; }
 .lp-asset-row-label i { color: var(--muted); }
 .lp-asset-row-btns { display: flex; flex-wrap: wrap; gap: .45rem; }
-.lp-your-os { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink, var(--gold)); border: 1px solid rgba(var(--accent-rgb, 245,192,32),.35); padding: .08rem .4rem; border-radius: 3px; }
+.lp-your-os {  font-size: 0.84rem;   color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); padding: .08rem .4rem; border-radius: 4px; }
 @media (max-width: 640px) {
   .lp-asset-row { flex-direction: column; gap: .3rem; }
   .lp-asset-row-btns, .lp-release-assets { width: 100%; min-width: 0; }
@@ -211,64 +194,64 @@
 }
 .lp-loading {
       padding: 2rem; text-align: center; border: 1px solid var(--border);
-      background: var(--surface); font-family: var(--font-mono); font-size: .8rem; color: var(--muted);
+      background: var(--surface);  font-size: 0.9rem; color: var(--muted);
     }
-.lp-loading span { color: var(--accent-ink, var(--gold)); }
-.lp-error { padding: 1.5rem; border: 1px solid #5a2020; background: rgba(90,32,32,.15); font-size: .85rem; color: #cc7777; }
+.lp-loading span { color: var(--accent); }
+.lp-error { padding: 1.5rem; border: 1px solid #5a2020; background: rgba(90,32,32,.15); font-size: 0.96rem; color: #cc7777; }
 .lp-view-all {
       display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem;
-      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+       font-size: 0.84rem;  
       color: var(--muted); text-decoration: none !important; transition: color .2s;
     }
-.lp-view-all:hover { color: var(--accent-ink, var(--gold)); }
+.lp-view-all:hover { color: var(--accent); }
 .lp-star-badge {
       display: inline-flex; align-items: center; gap: .4rem;
-      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em;
+       font-size: 0.84rem; 
       padding: .35rem .75rem; border: 1px solid var(--border);
-      color: var(--gold-text); background: rgba(245,192,32,.08);
+      color: var(--gold-text); background: color-mix(in srgb, var(--accent) 8%, transparent);
       white-space: nowrap;
     }
-.lp-star-badge i { font-size: .85rem; }
+.lp-star-badge i { font-size: 0.96rem; }
 .lp-star-badge.loading { color: var(--muted); background: transparent; }
 .lp-share-group { display: inline-flex; align-items: center; gap: .3rem; }
 .lp-share-btn {
       display: inline-flex; align-items: center; justify-content: center;
       width: 28px; height: 28px;
       background: none; border: 1px solid var(--border);
-      color: var(--muted); cursor: pointer; font-size: .85rem;
+      color: var(--muted); cursor: pointer; font-size: 0.96rem;
       transition: border-color .2s, color .2s; text-decoration: none !important;
       flex-shrink: 0;
     }
-.lp-share-btn:hover { border-color: #444; color: var(--text); }
+.lp-share-btn:hover { border-color: var(--rule); color: var(--text); }
 .lp-share-btn.mastodon:hover { border-color: #6364ff; color: #6364ff; }
 .lp-share-btn.bluesky:hover { border-color: #0085ff; color: #0085ff; }
 .lp-share-btn.reddit:hover { border-color: #ff4500; color: #ff4500; }
 .lp-share-btn.linkedin:hover { border-color: #0077b5; color: #0077b5; }
-.lp-share-btn.email:hover { border-color: var(--accent, var(--gold)); color: var(--accent-ink, var(--gold)); }
-.lp-share-btn.copy-link:hover { border-color: var(--accent, var(--gold)); color: var(--accent-ink, var(--gold)); }
+.lp-share-btn.email:hover { border-color: var(--accent); color: var(--accent); }
+.lp-share-btn.copy-link:hover { border-color: var(--accent); color: var(--accent); }
 .lp-share-btn.copied { border-color: #4caf50; color: #4caf50; }
 .lp-copy-btn {
       display: inline-flex; align-items: center; justify-content: center;
       width: 28px; height: 28px;
       background: none; border: 1px solid var(--border);
       color: var(--muted); cursor: pointer;
-      font-size: .8rem; transition: border-color .2s, color .2s, background .2s;
+      font-size: 0.9rem; transition: border-color .2s, color .2s, background .2s;
       flex-shrink: 0; vertical-align: middle;
     }
-.lp-copy-btn:hover { border-color: var(--accent, var(--gold)); color: var(--accent-ink, var(--gold)); }
+.lp-copy-btn:hover { border-color: var(--accent); color: var(--accent); }
 .lp-copy-btn.copied { border-color: #4caf50; color: #4caf50; background: rgba(76,175,80,.08); }
 .lp-dl-count-badge {
       display: inline-flex; align-items: center; gap: .4rem;
-      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em;
+       font-size: 0.84rem; 
       padding: .35rem .75rem; border: 1px solid var(--border);
-      color: #aaaaaa; background: rgba(255,255,255,.04);
+      color: var(--muted); background: var(--over);
       white-space: nowrap;
     }
 [data-theme="light"] .lp-dl-count-badge { color: var(--muted); }
-.lp-dl-count-badge i { font-size: .85rem; }
+.lp-dl-count-badge i { font-size: 0.96rem; }
 .lp-dl-count-badge.loading { color: var(--muted); background: transparent; }
 .lp-release-dl-count {
-      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em;
+       font-size: 0.84rem; 
       color: var(--muted); display: inline-flex; align-items: center; gap: .3rem;
       margin-left: .5rem;
     }
@@ -279,11 +262,11 @@
       cursor: pointer; transition: border-color .2s, background .2s;
       user-select: none;
     }
-.lp-older-toggle:hover { border-color: #444; background: var(--surface2); }
-.lp-older-toggle.open { border-color: rgba(var(--accent-rgb, 245,192,32),.3); }
-.lp-older-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; color: var(--muted); display: flex; align-items: center; gap: .5rem; }
-.lp-older-toggle.open .lp-older-label { color: var(--accent-ink, var(--gold)); }
-.lp-older-toggle.open .lp-chevron { transform: rotate(180deg); color: var(--accent-ink, var(--gold)); }
+.lp-older-toggle:hover { border-color: var(--rule); background: var(--surface2); }
+.lp-older-toggle.open { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.lp-older-label {  font-size: 0.84rem;  color: var(--muted); display: flex; align-items: center; gap: .5rem; }
+.lp-older-toggle.open .lp-older-label { color: var(--accent); }
+.lp-older-toggle.open .lp-chevron { transform: rotate(180deg); color: var(--accent); }
 .lp-older-releases { display: none; flex-direction: column; gap: .75rem; margin-top: .5rem; }
 .lp-older-toggle.open + .lp-older-releases { display: flex; }
 @media (max-width: 768px) {
@@ -294,7 +277,7 @@
   .lp-about-box { grid-template-columns: 1fr; }
 }
 @media print {
-  .lp-nav, .lp-mobile-menu, .lp-hamburger,
+  .top, .foot, .totop,
       .lp-page-header::before, .lp-tool-nav,
       .lp-sidebar, .lp-status-bar,
       .lp-share-group, .lp-copy-btn,
@@ -304,7 +287,7 @@
       .lp-asset-btn.primary .lp-copy-btn,
       .lp-gh-link { display: none !important; }
   .lp-page-header { padding: 1rem 0; border-bottom: 2pt solid black; margin-bottom: 1rem; }
-  .lp-eyebrow { font-size: 8pt; letter-spacing: .15em; }
+  .lp-eyebrow { font-size: 8pt;  }
   .lp-page-header h1 { font-size: 24pt; }
   .lp-page-header p { font-size: 10pt; color: #444 !important; }
   .lp-main { display: block; padding: 0; }
@@ -343,15 +326,9 @@
       }
   @page { margin: 1.5cm; }
 }
-#lp-root { margin: 0 8px; }
-[data-theme="light"] body, [data-theme="light"] #lp-root, [data-theme="light"] section,
-    [data-theme="light"] main, [data-theme="light"] footer, [data-theme="light"] #canvas,
-    [data-theme="light"] #page, [data-theme="light"] #content, [data-theme="light"] .page-section,
-    [data-theme="light"] .page-section-wrapper,
-    [data-theme="light"] .sqs-layout { background-color: #F5F2EC !important; }
+
   .lp-tool-logo-inline { width: 1.1em; height: 1.1em; vertical-align: -0.15em; margin-right: .4rem; border-radius: 22%; }
 </style>
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('lp-theme')||'dark');</script>
   <script>if (location.hash === '#section-qnxprobe') location.replace('/probes#section-qnxprobe');</script>
   <script>if (location.hash === '#section-kdl') location.replace('/device-tools#section-kdl');</script>
   <script type="application/ld+json">
@@ -500,602 +477,483 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/css/field-pages.css?v=20261215" />
+  <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
 </head>
 <body>
-<a class="lp-skip-link" href="#main">Skip to content</a>
-<div id="lp-root">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav id="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#tools" aria-current="page">Tools</a><a href="/artifacts">Artifacts</a><a href="/blog">Blog</a><a href="/docs">Docs</a><a href="/about#contributors">Community</a><a class="menu-only" href="/releases">Releases</a><a class="menu-only" href="/stats">Stats</a><a class="menu-only" href="/changelog">Changelog</a><a class="menu-only" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <a class="gh" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <button type="button" class="find"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> Search</button>
+  <button type="button" class="theme-switch" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.5 4.5l2 2m11 11 2 2m-15 0 2-2m11-11 2-2"/></g><path class="moon" d="M20.3 14a8.74 8.74 0 0 1-10.5-11A9.1 9.1 0 1 0 20.3 14Z"/></svg></button>
+  <button type="button" class="menu" aria-label="Open menu" aria-controls="mainnav" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1">
+<header class="lp-page-header">
+  <div class="lp-page-header-inner">
+    <span class="lp-eyebrow">Latest Builds</span>
+    <h1>Tool <em>releases</em></h1>
+    <p>Download the latest versions of the LEAPPs forensic tools. All tools are free. The LEAPPs, the LEAPP Launcher and Batch LEAPP are open source under MIT. LAVA is freeware under its own license.</p>
+    <div class="lp-tool-nav">
+      <a href="#section-launcher" class="lp-tool-pill" data-tool="launcher">LEAPP Launcher</a>
+      <a href="#section-lava" class="lp-tool-pill" data-tool="lava">LAVA</a>
+      <a href="#section-aleapp" class="lp-tool-pill" data-tool="aleapp">ALEAPP</a>
+      <a href="#section-ileapp" class="lp-tool-pill" data-tool="ileapp">iLEAPP</a>
+      <a href="#section-rleapp" class="lp-tool-pill" data-tool="rleapp">RLEAPP</a>
+      <a href="#section-vleapp" class="lp-tool-pill" data-tool="vleapp">VLEAPP</a>
+      <a href="#section-dleapp" class="lp-tool-pill" data-tool="dleapp">DLEAPP</a>
+      <a href="#section-gleapp" class="lp-tool-pill" data-tool="gleapp">GLEAPP</a>
+      <a href="#section-batch-leapp" class="lp-tool-pill" data-tool="batch">Batch LEAPP</a>
+    </div>
+  </div>
+</header>
 
-  <!-- NAV -->
-  <nav class="lp-nav">
-    <a href="https://leapps.org" class="lp-nav-logo">LEAPPs</a>
-    <ul class="lp-nav-links">
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Tools <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
-          <a href="https://leapps.org#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
-          <a href="#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
-          <a href="https://leapps.org/releases" class="active"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
-          <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
-          <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
-          <a href="https://leapps.org/artifacts"><i class="ti ti-database" aria-hidden="true"></i>Artifacts</a>
-          <a href="https://leapps.org/docs"><i class="ti ti-book" aria-hidden="true"></i>Docs</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/stats">Stats</a></li>
-      <li><a href="https://leapps.org/changelog">Changelog</a></li>
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Community <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#faq"><i class="ti ti-help-circle" aria-hidden="true"></i>FAQ</a>
-          <a href="https://leapps.org#mentions"><i class="ti ti-award" aria-hidden="true"></i>Featured</a>
-          <a href="https://leapps.org/about#contributors"><i class="ti ti-users" aria-hidden="true"></i>Contributors</a>
-          <a href="https://leapps.org/scoreboard"><i class="ti ti-trophy" aria-hidden="true"></i>Scoreboard</a>
-          <a href="https://leapps.org/mailing"><i class="ti ti-mail" aria-hidden="true"></i>Mailing List</a>
-          <a href="https://leapps.org/designs"><i class="ti ti-notes" aria-hidden="true"></i>Design Reviews</a>
-          <a href="https://leapps.org/guides"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>Guides</a>
-          <a href="https://leapps.org/resources"><i class="ti ti-books" aria-hidden="true"></i>Resources</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/blog">Blog</a></li>
-      <li><a href="https://leapps.org/about">About</a></li>
-      <li><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<!-- MAIN -->
+<div class="lp-main">
+
+  <!-- SIDEBAR -->
+  <aside class="lp-sidebar">
+    <div class="lp-sidebar-title">Start here</div>
+    <ul class="lp-sidebar-links">
+      <li><a href="#section-launcher" data-tool="launcher"><i class="ti ti-rocket"></i>LEAPP Launcher</a></li>
     </ul>
-    <div class="lp-search-wrap" id="lp-search-wrap">
-      <svg class="lp-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-search-input" id="lp-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-search-results" id="lp-search-results"></div>
-    </div>
-    <a href="#section-launcher" class="lp-nav-cta">Download</a>
-    <button class="lp-theme-toggle" id="lp-theme-toggle" aria-label="Toggle theme"><i class="ti ti-sun" id="lp-theme-icon" aria-hidden="true"></i></button>
-    <button class="lp-hamburger" id="lp-hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-  <div class="lp-mobile-menu" id="lp-mobile-menu">
-    <div class="lp-mobile-search">
-      <svg class="lp-mobile-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-mobile-search-input" id="lp-mobile-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-mobile-search-results" id="lp-mobile-search-results"></div>
-    </div>
+    <div class="lp-sidebar-title" style="margin-top:1.5rem">Suite</div>
+    <ul class="lp-sidebar-links">
+      <li><a href="#section-lava" data-tool="lava"><i class="ti ti-eye"></i>LAVA</a></li>
+      <li><a href="#section-aleapp" data-tool="aleapp"><i class="ti ti-brand-android"></i>ALEAPP</a></li>
+      <li><a href="#section-ileapp" data-tool="ileapp"><i class="ti ti-brand-apple"></i>iLEAPP</a></li>
+      <li><a href="#section-rleapp" data-tool="rleapp"><i class="ti ti-file-import"></i>RLEAPP</a></li>
+      <li><a href="#section-vleapp" data-tool="vleapp"><i class="ti ti-car"></i>VLEAPP</a></li>
+      <li><a href="#section-dleapp" data-tool="dleapp"><i class="ti ti-device-desktop"></i>DLEAPP</a></li>
+      <li><a href="#section-gleapp" data-tool="gleapp"><i class="ti ti-photo"></i>GLEAPP</a></li>
+    </ul>
+    <div class="lp-sidebar-title" style="margin-top:1.5rem">Companions</div>
+    <ul class="lp-sidebar-links">
+      <li><a href="#section-gleapp-map-downloader" data-tool="gleapp"><i class="ti ti-map"></i>Map Downloader</a></li>
+      <li><a href="#section-batch-leapp" data-tool="batch"><i class="ti ti-stack-2"></i>Batch LEAPP</a></li>
+    </ul>
+    <ul class="lp-sidebar-links" style="margin-top:1.5rem">
+      <li><a href="#code-signing-policy"><i class="ti ti-shield-check"></i>Code signing policy</a></li>
+    </ul>
+  </aside>
 
-    <details class="lp-mm-group">
-      <summary>On this page</summary>
-      <a href="#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
-      <a href="#section-lava" onclick="closeMobileMenu()">LAVA Releases</a>
-      <a href="#section-aleapp" onclick="closeMobileMenu()">ALEAPP</a>
-      <a href="#section-ileapp" onclick="closeMobileMenu()">iLEAPP</a>
-      <a href="#section-rleapp" onclick="closeMobileMenu()">RLEAPP</a>
-      <a href="#section-vleapp" onclick="closeMobileMenu()">VLEAPP</a>
-      <a href="#section-dleapp" onclick="closeMobileMenu()">DLEAPP</a>
-      <a href="#section-gleapp" onclick="closeMobileMenu()">GLEAPP</a>
-      <a href="#section-gleapp-map-downloader" onclick="closeMobileMenu()">GLEAPP Map Downloader</a>
-      <a href="#section-batch-leapp" onclick="closeMobileMenu()">Batch LEAPP</a>
-    </details>
-    <details class="lp-mm-group">
-      <summary>Tools</summary>
-      <a href="https://leapps.org#tools" onclick="closeMobileMenu()">All Tools</a>
-      <a href="https://leapps.org#lava" onclick="closeMobileMenu()">LAVA</a>
-      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
-      <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
-      <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
-      <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
-      <a href="https://leapps.org/artifacts" onclick="closeMobileMenu()">Artifacts</a>
-      <a href="https://leapps.org/docs" onclick="closeMobileMenu()">Docs</a>
-    </details>
-    <a href="https://leapps.org/stats" onclick="closeMobileMenu()">Stats</a>
-    <a href="https://leapps.org/changelog" onclick="closeMobileMenu()">Changelog</a>
-    <details class="lp-mm-group">
-      <summary>Community</summary>
-      <a href="https://leapps.org#faq" onclick="closeMobileMenu()">FAQ</a>
-      <a href="https://leapps.org#mentions" onclick="closeMobileMenu()">Featured</a>
-      <a href="https://leapps.org/about#contributors" onclick="closeMobileMenu()">Contributors</a>
-      <a href="https://leapps.org/scoreboard" onclick="closeMobileMenu()">Scoreboard</a>
-      <a href="https://leapps.org/mailing" onclick="closeMobileMenu()">Mailing List</a>
-      <a href="https://leapps.org/designs" onclick="closeMobileMenu()">Design Reviews</a>
-      <a href="https://leapps.org/guides" onclick="closeMobileMenu()">Guides</a>
-      <a href="https://leapps.org/resources" onclick="closeMobileMenu()">Resources</a>
-    </details>
-    <a href="https://leapps.org/blog" onclick="closeMobileMenu()">Blog</a>
-    <a href="https://leapps.org/about" onclick="closeMobileMenu()">About</a>
-    <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()">GitHub</a>
-  </div>
+  <!-- CONTENT -->
+  <div class="lp-main-content">
 
-  <!-- PAGE HEADER -->
-  <main id="main" tabindex="-1">
-  <header class="lp-page-header">
-    <div class="lp-page-header-inner">
-      <span class="lp-eyebrow">Latest Builds</span>
-      <h1>Tool <span>Releases</span></h1>
-      <p>Download the latest versions of the LEAPPs forensic tools. All tools are free. The LEAPPs, the LEAPP Launcher and Batch LEAPP are open source under MIT. LAVA is freeware under its own license.</p>
-      <div class="lp-tool-nav">
-        <a href="#section-launcher" class="lp-tool-pill" data-tool="launcher">LEAPP Launcher</a>
-        <a href="#section-lava" class="lp-tool-pill" data-tool="lava">LAVA</a>
-        <a href="#section-aleapp" class="lp-tool-pill" data-tool="aleapp">ALEAPP</a>
-        <a href="#section-ileapp" class="lp-tool-pill" data-tool="ileapp">iLEAPP</a>
-        <a href="#section-rleapp" class="lp-tool-pill" data-tool="rleapp">RLEAPP</a>
-        <a href="#section-vleapp" class="lp-tool-pill" data-tool="vleapp">VLEAPP</a>
-        <a href="#section-dleapp" class="lp-tool-pill" data-tool="dleapp">DLEAPP</a>
-        <a href="#section-gleapp" class="lp-tool-pill" data-tool="gleapp">GLEAPP</a>
-        <a href="#section-batch-leapp" class="lp-tool-pill" data-tool="batch">Batch LEAPP</a>
+    <!-- LEAPP LAUNCHER -->
+    <section class="lp-tool-section" id="section-launcher" data-tool="launcher">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">Start here &middot; Windows &middot; macOS</div>
+          <h2><img src="/logos/LEAPP-Launcher_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">LEAPP Launcher</h2>
+          <div class="lp-tool-fullname">One window that opens the LEAPPs</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-launcher"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-launcher"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/leapp-launcher" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-    </div>
-  </header>
+      <div class="lp-about-box">
+        <div>
+          <h3>What is the LEAPP Launcher?</h3>
+          <p>It opens, gets and updates iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP and GLEAPP from one window. Each one is still its own program with its own releases. Get and Update download from that tool&rsquo;s GitHub page and check the file against the SHA-256 GitHub publishes for it.</p>
+          <p>It can also list recent LEAPP reports and open them in LAVA. That is off until you turn it on, and turning it on makes the LEAPPs remember recent file and folder paths on that computer.</p>
+        </div>
+        <div>
+          <h3>Good to know</h3>
+          <ul>
+            <li>Windows and macOS only. There is no Linux version yet.</li>
+            <li>It does not get or update LAVA or Batch LEAPP. They are <a href="#section-lava">below</a>.</li>
+            <li>You do not need it. Every LEAPP still has its own download on this page.</li>
+            <li>It goes online only when you click Get, Update, Check for updates or a release page, and only to GitHub.</li>
+            <li>It parses nothing. You choose the evidence in the LEAPP&rsquo;s own window.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+        <span class="lp-status-sep">&middot;</span>
+        <span class="lp-status-sub">Windows &middot; macOS</span>
+      </div>
+      <div id="releases-launcher" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
+      </div>
+      <a href="https://github.com/abrignoni/leapp-launcher/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all LEAPP Launcher releases on GitHub</a>
+      <figure class="lp-video">
+        <video controls preload="none" playsinline poster="/videos/launcher-intro.jpg?v=20261214" width="1280" height="720" aria-label="The LEAPP Launcher in under a minute">
+          <source src="/videos/launcher-intro.mp4?v=20261214" type="video/mp4">
+          <a href="/videos/launcher-intro.mp4?v=20261214">Watch the LEAPP Launcher video (MP4)</a>
+        </video>
+        <figcaption>The LEAPP Launcher in under a minute.</figcaption>
+      </figure>
+    </section>
 
-  <!-- MAIN -->
-  <div class="lp-main">
+    <!-- LAVA -->
+    <section class="lp-tool-section" id="section-lava" data-tool="lava">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">Visualization · All Platforms</div>
+          <h2><img src="/logos/LAVA_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">LAVA</h2>
+          <div class="lp-tool-fullname">LEAPP Artifact Viewer App</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-lava"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-lava"><i class="ti ti-download"></i>…</span><a href="https://github.com/leapps-org/LAVA-releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+      </div>
+      <div class="lp-about-box">
+        <div>
+          <h3>What is LAVA?</h3>
+          <p>LAVA lets investigators and analysts browse and explore output reports generated by the *LEAPP family of forensic tools.</p>
+        </div>
+        <div>
+          <h3>Supported Tools</h3>
+          <ul>
+            <li><a href="#section-aleapp">ALEAPP — Android artifacts</a></li>
+            <li><a href="#section-ileapp">iLEAPP — iOS/iPadOS artifacts</a></li>
+            <li><a href="#section-rleapp">RLEAPP — ISP Returns artifacts</a></li>
+            <li><a href="#section-vleapp">VLEAPP — Vehicle artifacts</a></li>
+            <li><a href="#section-dleapp">DLEAPP — Desktop artifacts</a></li>
+            <li><a href="#section-gleapp">GLEAPP — Image and video triage</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="lp-install-box">
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="LAVA" aria-label="Copy LAVA tap command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-row"><span class="lp-install-tag">GUI</span><code>brew install --cask lava</code><button class="lp-brew-copy" data-copy="brew install --cask lava" data-tool="LAVA" aria-label="Copy LAVA GUI install command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
+        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+        <span class="lp-status-sep">·</span>
+        <span class="lp-status-sub">Windows · macOS · Linux</span>
+      </div>
+      <div id="releases-lava" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases…</span></div>
+      </div>
+      <a href="https://github.com/leapps-org/LAVA-releases/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all LAVA releases on GitHub</a>
+    </section>
 
-    <!-- SIDEBAR -->
-    <aside class="lp-sidebar">
-      <div class="lp-sidebar-title">Start here</div>
-      <ul class="lp-sidebar-links">
-        <li><a href="#section-launcher" data-tool="launcher"><i class="ti ti-rocket"></i>LEAPP Launcher</a></li>
-      </ul>
-      <div class="lp-sidebar-title" style="margin-top:1.5rem">Suite</div>
-      <ul class="lp-sidebar-links">
-        <li><a href="#section-lava" data-tool="lava"><i class="ti ti-eye"></i>LAVA</a></li>
-        <li><a href="#section-aleapp" data-tool="aleapp"><i class="ti ti-brand-android"></i>ALEAPP</a></li>
-        <li><a href="#section-ileapp" data-tool="ileapp"><i class="ti ti-brand-apple"></i>iLEAPP</a></li>
-        <li><a href="#section-rleapp" data-tool="rleapp"><i class="ti ti-file-import"></i>RLEAPP</a></li>
-        <li><a href="#section-vleapp" data-tool="vleapp"><i class="ti ti-car"></i>VLEAPP</a></li>
-        <li><a href="#section-dleapp" data-tool="dleapp"><i class="ti ti-device-desktop"></i>DLEAPP</a></li>
-        <li><a href="#section-gleapp" data-tool="gleapp"><i class="ti ti-photo"></i>GLEAPP</a></li>
-      </ul>
-      <div class="lp-sidebar-title" style="margin-top:1.5rem">Companions</div>
-      <ul class="lp-sidebar-links">
-        <li><a href="#section-gleapp-map-downloader" data-tool="gleapp"><i class="ti ti-map"></i>Map Downloader</a></li>
-        <li><a href="#section-batch-leapp" data-tool="batch"><i class="ti ti-stack-2"></i>Batch LEAPP</a></li>
-      </ul>
-      <ul class="lp-sidebar-links" style="margin-top:1.5rem">
-        <li><a href="#code-signing-policy"><i class="ti ti-shield-check"></i>Code signing policy</a></li>
-      </ul>
-    </aside>
+    <!-- ALEAPP -->
+    <section class="lp-tool-section" id="section-aleapp" data-tool="aleapp">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">Android</div>
+          <h2><img src="/logos/ALEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">ALEAPP</h2>
+          <div class="lp-tool-fullname">Android Logs, Events &amp; Protobuf Parser</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-aleapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-aleapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/ALEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+      </div>
+      <div class="lp-install-box">
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="ALEAPP" aria-label="Copy ALEAPP tap command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask aleapp</code><button class="lp-brew-copy" data-copy="brew install --cask aleapp" data-tool="ALEAPP" aria-label="Copy ALEAPP app install command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
+        <div class="lp-install-note">ALEAPP is one program now. The <code>aleapp</code> cask installs ALEAPP.app and links its command line as <code>aleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
+        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+      </div>
+      <div id="releases-aleapp" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases…</span></div>
+      </div>
+      <a href="https://github.com/abrignoni/ALEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all ALEAPP releases on GitHub</a>
+    </section>
 
-    <!-- CONTENT -->
-    <div class="lp-main-content">
+    <!-- iLEAPP -->
+    <section class="lp-tool-section" id="section-ileapp" data-tool="ileapp">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">iOS · iPadOS</div>
+          <h2><img src="/logos/iLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">iLEAPP</h2>
+          <div class="lp-tool-fullname">iOS Logs, Events &amp; Plists Parser</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-ileapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-ileapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/iLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+      </div>
+      <div class="lp-install-box">
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="iLEAPP" aria-label="Copy iLEAPP tap command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask ileapp</code><button class="lp-brew-copy" data-copy="brew install --cask ileapp" data-tool="iLEAPP" aria-label="Copy iLEAPP app install command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
+        <div class="lp-install-note">iLEAPP is one program now. The <code>ileapp</code> cask installs iLEAPP.app and links its command line as <code>ileapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
+        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+      </div>
+      <div id="releases-ileapp" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases…</span></div>
+      </div>
+      <a href="https://github.com/abrignoni/iLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all iLEAPP releases on GitHub</a>
+    </section>
 
-      <!-- LEAPP LAUNCHER -->
-      <section class="lp-tool-section" id="section-launcher" data-tool="launcher">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">Start here &middot; Windows &middot; macOS</div>
-            <h2><img src="/logos/LEAPP-Launcher_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">LEAPP Launcher</h2>
-            <div class="lp-tool-fullname">One window that opens the LEAPPs</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-launcher"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-launcher"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/leapp-launcher" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+    <!-- RLEAPP -->
+    <section class="lp-tool-section" id="section-rleapp" data-tool="rleapp">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">ISP Returns</div>
+          <h2><img src="/logos/RLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">RLEAPP</h2>
+          <div class="lp-tool-fullname">Returns, Logs, Events &amp; Protobuf Parser</div>
         </div>
-        <div class="lp-about-box">
-          <div>
-            <h3>What is the LEAPP Launcher?</h3>
-            <p>It opens, gets and updates iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP and GLEAPP from one window. Each one is still its own program with its own releases. Get and Update download from that tool&rsquo;s GitHub page and check the file against the SHA-256 GitHub publishes for it.</p>
-            <p>It can also list recent LEAPP reports and open them in LAVA. That is off until you turn it on, and turning it on makes the LEAPPs remember recent file and folder paths on that computer.</p>
-          </div>
-          <div>
-            <h3>Good to know</h3>
-            <ul>
-              <li>Windows and macOS only. There is no Linux version yet.</li>
-              <li>It does not get or update LAVA or Batch LEAPP. They are <a href="#section-lava">below</a>.</li>
-              <li>You do not need it. Every LEAPP still has its own download on this page.</li>
-              <li>It goes online only when you click Get, Update, Check for updates or a release page, and only to GitHub.</li>
-              <li>It parses nothing. You choose the evidence in the LEAPP&rsquo;s own window.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
-          <span class="lp-status-sep">&middot;</span>
-          <span class="lp-status-sub">Windows &middot; macOS</span>
-        </div>
-        <div id="releases-launcher" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
-        </div>
-        <a href="https://github.com/abrignoni/leapp-launcher/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all LEAPP Launcher releases on GitHub</a>
-        <figure class="lp-video">
-          <video controls preload="none" playsinline poster="/videos/launcher-intro.jpg?v=20261214" width="1280" height="720" aria-label="The LEAPP Launcher in under a minute">
-            <source src="/videos/launcher-intro.mp4?v=20261214" type="video/mp4">
-            <a href="/videos/launcher-intro.mp4?v=20261214">Watch the LEAPP Launcher video (MP4)</a>
-          </video>
-          <figcaption>The LEAPP Launcher in under a minute.</figcaption>
-        </figure>
-      </section>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-rleapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-rleapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/RLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+      </div>
+      <div class="lp-install-box">
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="RLEAPP" aria-label="Copy RLEAPP tap command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask rleapp</code><button class="lp-brew-copy" data-copy="brew install --cask rleapp" data-tool="RLEAPP" aria-label="Copy RLEAPP app install command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
+        <div class="lp-install-note">RLEAPP is one program now. The <code>rleapp</code> cask installs RLEAPP.app and links its command line as <code>rleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
+        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+      </div>
+      <div id="releases-rleapp" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases…</span></div>
+      </div>
+      <a href="https://github.com/abrignoni/RLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all RLEAPP releases on GitHub</a>
+    </section>
 
-      <!-- LAVA -->
-      <section class="lp-tool-section" id="section-lava" data-tool="lava">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">Visualization · All Platforms</div>
-            <h2><img src="/logos/LAVA_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">LAVA</h2>
-            <div class="lp-tool-fullname">LEAPP Artifact Viewer App</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-lava"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-lava"><i class="ti ti-download"></i>…</span><a href="https://github.com/leapps-org/LAVA-releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+    <!-- VLEAPP -->
+    <section class="lp-tool-section" id="section-vleapp" data-tool="vleapp">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">Vehicle Systems</div>
+          <h2><img src="/logos/VLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">VLEAPP</h2>
+          <div class="lp-tool-fullname">Vehicle Logs, Events &amp; Protobuf Parser</div>
         </div>
-        <div class="lp-about-box">
-          <div>
-            <h3>What is LAVA?</h3>
-            <p>LAVA lets investigators and analysts browse and explore output reports generated by the *LEAPP family of forensic tools.</p>
-          </div>
-          <div>
-            <h3>Supported Tools</h3>
-            <ul>
-              <li><a href="#section-aleapp">ALEAPP — Android artifacts</a></li>
-              <li><a href="#section-ileapp">iLEAPP — iOS/iPadOS artifacts</a></li>
-              <li><a href="#section-rleapp">RLEAPP — ISP Returns artifacts</a></li>
-              <li><a href="#section-vleapp">VLEAPP — Vehicle artifacts</a></li>
-              <li><a href="#section-dleapp">DLEAPP — Desktop artifacts</a></li>
-              <li><a href="#section-gleapp">GLEAPP — Image and video triage</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="lp-install-box">
-          <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
-          <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="LAVA" aria-label="Copy LAVA tap command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-row"><span class="lp-install-tag">GUI</span><code>brew install --cask lava</code><button class="lp-brew-copy" data-copy="brew install --cask lava" data-tool="LAVA" aria-label="Copy LAVA GUI install command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-          <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="https://leapps.org/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
-        </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
-          <span class="lp-status-sep">·</span>
-          <span class="lp-status-sub">Windows · macOS · Linux</span>
-        </div>
-        <div id="releases-lava" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases…</span></div>
-        </div>
-        <a href="https://github.com/leapps-org/LAVA-releases/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all LAVA releases on GitHub</a>
-      </section>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-vleapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-vleapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/VLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+      </div>
+      <div class="lp-install-box">
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="VLEAPP" aria-label="Copy VLEAPP tap command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask vleapp</code><button class="lp-brew-copy" data-copy="brew install --cask vleapp" data-tool="VLEAPP" aria-label="Copy VLEAPP app install command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
+        <div class="lp-install-note">VLEAPP is one program now. The <code>vleapp</code> cask installs VLEAPP.app and links its command line as <code>vleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
+        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+      </div>
+      <div id="releases-vleapp" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases…</span></div>
+      </div>
+      <a href="https://github.com/abrignoni/VLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all VLEAPP releases on GitHub</a>
+    </section>
 
-      <!-- ALEAPP -->
-      <section class="lp-tool-section" id="section-aleapp" data-tool="aleapp">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">Android</div>
-            <h2><img src="/logos/ALEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">ALEAPP</h2>
-            <div class="lp-tool-fullname">Android Logs, Events &amp; Protobuf Parser</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-aleapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-aleapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/ALEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+    <!-- DLEAPP -->
+    <section class="lp-tool-section" id="section-dleapp" data-tool="dleapp">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">Desktop &middot; Everything Else</div>
+          <h2><img src="/logos/DLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">DLEAPP</h2>
+          <div class="lp-tool-fullname">Desktop Logs, Events and Protobuf Parser</div>
         </div>
-        <div class="lp-install-box">
-          <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
-          <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="ALEAPP" aria-label="Copy ALEAPP tap command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask aleapp</code><button class="lp-brew-copy" data-copy="brew install --cask aleapp" data-tool="ALEAPP" aria-label="Copy ALEAPP app install command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-          <div class="lp-install-note">ALEAPP is one program now. The <code>aleapp</code> cask installs ALEAPP.app and links its command line as <code>aleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
-          <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="https://leapps.org/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-dleapp"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-dleapp"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/DLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+      </div>
+      <div class="lp-about-box">
+        <div>
+          <h3>What is DLEAPP?</h3>
+          <p>Parse desktop-application artifacts (Electron, Chromium, and friends) &mdash; plus any artifact that doesn't fit the platform-specific LEAPPs. If it doesn't belong in iLEAPP, ALEAPP, RLEAPP, or VLEAPP, it belongs here.</p>
         </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
+        <div>
+          <h3>Highlights</h3>
+          <ul>
+            <li>Prebuilt packages for Windows, macOS, and Linux, one program that is both the window and the command line, so no Python is needed</li>
+            <li>Apple Silicon and Intel builds for macOS; x64 and arm64 for Windows and Linux</li>
+            <li>Growing parser set &mdash; contributions welcome</li>
+          </ul>
         </div>
-        <div id="releases-aleapp" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases…</span></div>
-        </div>
-        <a href="https://github.com/abrignoni/ALEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all ALEAPP releases on GitHub</a>
-      </section>
+      </div>
+      <div class="lp-install-box">
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="DLEAPP" aria-label="Copy DLEAPP tap command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask dleapp</code><button class="lp-brew-copy" data-copy="brew install --cask dleapp" data-tool="DLEAPP" aria-label="Copy DLEAPP app install command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
+        <div class="lp-install-note">DLEAPP is one program now. The <code>dleapp</code> cask installs DLEAPP.app and links its command line as <code>dleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line.</div>
+        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+      </div>
+      <div id="releases-dleapp" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
+      </div>
+      <a href="https://github.com/abrignoni/DLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all DLEAPP releases on GitHub</a>
+    </section>
 
-      <!-- iLEAPP -->
-      <section class="lp-tool-section" id="section-ileapp" data-tool="ileapp">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">iOS · iPadOS</div>
-            <h2><img src="/logos/iLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">iLEAPP</h2>
-            <div class="lp-tool-fullname">iOS Logs, Events &amp; Plists Parser</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-ileapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-ileapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/iLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+    <!-- GLEAPP -->
+    <section class="lp-tool-section" id="section-gleapp" data-tool="gleapp">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">Images &middot; Video</div>
+          <h2><img src="/logos/GLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">GLEAPP</h2>
+          <div class="lp-tool-fullname">Graphics, Logs, Examination, Automated Processing, Parsing</div>
         </div>
-        <div class="lp-install-box">
-          <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
-          <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="iLEAPP" aria-label="Copy iLEAPP tap command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask ileapp</code><button class="lp-brew-copy" data-copy="brew install --cask ileapp" data-tool="iLEAPP" aria-label="Copy iLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-          <div class="lp-install-note">iLEAPP is one program now. The <code>ileapp</code> cask installs iLEAPP.app and links its command line as <code>ileapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
-          <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="https://leapps.org/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-gleapp"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-gleapp"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/GLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+      </div>
+      <div class="lp-about-box">
+        <div>
+          <h3>What is GLEAPP?</h3>
+          <p>Triage and analysis for large sets of images and video. GLEAPP ingests media from folders, full file system extractions and disk images, hashes and de-duplicates it, reads metadata, pulls video key frames, matches known-hash lists, and opens a local review gallery to work the backlog in.</p>
+          <p>It is a tool for authorized examiners. It ships no illegal-content hash database and downloads nothing. It never assigns a category. Face detection and skin-tone ratio are triage signals, and visual similarity groups files for the examiner to review.</p>
         </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
+        <div>
+          <h3>Highlights</h3>
+          <ul>
+            <li>Reads folders, full file system extractions, and E01 or raw disk images, walking each file system file by file, with optional recovery of deleted media</li>
+            <li>Exact and visual de-duplication, EXIF and GPS metadata, video key frames, and known-hash matching (Project VIC, CAID-style, CSV, and the NSRL RDS)</li>
+            <li>HTML contact sheet, CSV, JSON, KMZ, and a LAVA project as output</li>
+            <li>Offline maps: import an area cut by the <a href="#section-gleapp-map-downloader">GLEAPP Map Downloader</a> under Maps, Import. GLEAPP makes no network requests of its own. On Windows, Microsoft's WebView2 runtime may send its own diagnostic data</li>
+            <li>Builds for Windows, macOS (Apple silicon and Intel), and Linux, so no Python is needed</li>
+          </ul>
         </div>
-        <div id="releases-ileapp" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases…</span></div>
-        </div>
-        <a href="https://github.com/abrignoni/iLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all iLEAPP releases on GitHub</a>
-      </section>
+      </div>
+      <div class="lp-install-box">
+        <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
+        <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="GLEAPP" aria-label="Copy GLEAPP tap command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask gleapp</code><button class="lp-brew-copy" data-copy="brew install --cask gleapp" data-tool="GLEAPP" aria-label="Copy GLEAPP app install command"><i class="ti ti-copy"></i></button></div>
+        <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
+        <div class="lp-install-note">The <code>gleapp</code> cask installs GLEAPP.app and links a <code>gleapp</code> command that opens the window. <code>gleapp web</code> opens the same interface in a browser.</div>
+        <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+      </div>
+      <div id="releases-gleapp" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
+      </div>
+      <a href="https://github.com/abrignoni/GLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all GLEAPP releases on GitHub</a>
+    </section>
 
-      <!-- RLEAPP -->
-      <section class="lp-tool-section" id="section-rleapp" data-tool="rleapp">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">ISP Returns</div>
-            <h2><img src="/logos/RLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">RLEAPP</h2>
-            <div class="lp-tool-fullname">Returns, Logs, Events &amp; Protobuf Parser</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-rleapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-rleapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/RLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+    <!-- GLEAPP MAP DOWNLOADER -->
+    <section class="lp-tool-section" id="section-gleapp-map-downloader" data-tool="gleapp">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">Companion to GLEAPP &middot; Offline maps</div>
+          <h2><img src="/logos/GLEAPP-MapDownloader_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">GLEAPP Map Downloader</h2>
+          <div class="lp-tool-fullname">Cut an area of the planet map into one file for GLEAPP's offline maps</div>
         </div>
-        <div class="lp-install-box">
-          <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
-          <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="RLEAPP" aria-label="Copy RLEAPP tap command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask rleapp</code><button class="lp-brew-copy" data-copy="brew install --cask rleapp" data-tool="RLEAPP" aria-label="Copy RLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-          <div class="lp-install-note">RLEAPP is one program now. The <code>rleapp</code> cask installs RLEAPP.app and links its command line as <code>rleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
-          <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="https://leapps.org/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-gleapp-map-downloader"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-gleapp-map-downloader"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/GLEAPP-MapDownloader" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+      </div>
+      <div class="lp-about-box">
+        <div>
+          <h3>What is it?</h3>
+          <p>GLEAPP makes no network requests of its own, so its maps have to come from somewhere. The Map Downloader is the part that does: run it on a machine with internet access, pick an area and a level of detail, and it saves that area of the <a href="https://protomaps.com" target="_blank" rel="noopener noreferrer">Protomaps</a> planet basemap as one <code>.pmtiles</code> file. Copy the file to the offline machine and import it in GLEAPP under Maps, Import. Any viewer that reads PMTiles opens it too.</p>
+          <p>Privacy: Protomaps' server sees which part of the planet you read, which is the area you ask for. When the area itself is sensitive, cut a larger one around it, or cut it on a machine that is not tied to the case.</p>
         </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
+        <div>
+          <h3>Highlights</h3>
+          <ul>
+            <li>Pick a named region or an exact box, and a detail level from zoom 0 to 15: 10 shows highways and towns, 15 every street and building. Check the size first, then download</li>
+            <li>Downloads only the tiles inside the area, read from the planet file with HTTP range requests, and an area too large for one file is refused before anything is downloaded</li>
+            <li>A stopped or failed download leaves no file that looks whole</li>
+            <li>The map data is OpenStreetMap's, under the Open Database License. The file carries the &copy; OpenStreetMap credit, and a map shown anywhere else must credit it too. Not affiliated with Protomaps or the OpenStreetMap Foundation</li>
+            <li>One Python file, standard library only, with a window and a command line. Executables for Windows, macOS and Linux (x64 and arm64). Since v0.2.0 the macOS build is an app in a disk image, signed with a Developer ID and notarized by Apple; the Windows and Linux builds are not code signed</li>
+          </ul>
         </div>
-        <div id="releases-rleapp" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases…</span></div>
-        </div>
-        <a href="https://github.com/abrignoni/RLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all RLEAPP releases on GitHub</a>
-      </section>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+      </div>
+      <div id="releases-gleapp-map-downloader" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
+      </div>
+      <a href="https://github.com/abrignoni/GLEAPP-MapDownloader/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all GLEAPP Map Downloader releases on GitHub</a>
+    </section>
 
-      <!-- VLEAPP -->
-      <section class="lp-tool-section" id="section-vleapp" data-tool="vleapp">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">Vehicle Systems</div>
-            <h2><img src="/logos/VLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">VLEAPP</h2>
-            <div class="lp-tool-fullname">Vehicle Logs, Events &amp; Protobuf Parser</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-vleapp"><i class="ti ti-star"></i>…</span><span class="lp-dl-count-badge loading" id="dlcount-releases-vleapp"><i class="ti ti-download"></i>…</span><a href="https://github.com/abrignoni/VLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+    <!-- BATCH LEAPP -->
+    <section class="lp-tool-section" id="section-batch-leapp" data-tool="batch">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">Automation &middot; macOS &middot; Windows</div>
+          <h2><img src="/logos/batch-leapp_icon_1024.png?v=20261214" alt="" width="1024" height="1024" class="lp-tool-logo-inline">Batch LEAPP</h2>
+          <div class="lp-tool-fullname">Run iLEAPP, ALEAPP, RLEAPP, VLEAPP or DLEAPP across a folder of extractions</div>
         </div>
-        <div class="lp-install-box">
-          <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
-          <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="VLEAPP" aria-label="Copy VLEAPP tap command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask vleapp</code><button class="lp-brew-copy" data-copy="brew install --cask vleapp" data-tool="VLEAPP" aria-label="Copy VLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-          <div class="lp-install-note">VLEAPP is one program now. The <code>vleapp</code> cask installs VLEAPP.app and links its command line as <code>vleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line. The old formula was replaced by this cask. Homebrew can migrate an existing install.</div>
-          <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="https://leapps.org/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-batch-leapp"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-batch-leapp"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/batch-leapp" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+      </div>
+      <div class="lp-about-box">
+        <div>
+          <h3>What is Batch LEAPP?</h3>
+          <p>Point it at a directory and it finds every extraction inside, runs iLEAPP, ALEAPP, RLEAPP, VLEAPP or DLEAPP against each one, one at a time by default or in parallel with <code>--jobs</code>, and builds a single report index linking every result, with SHA-256 hashing and a manifest for your case file.</p>
         </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
+        <div>
+          <h3>Highlights</h3>
+          <ul>
+            <li>One index.html linking every report and LAVA project</li>
+            <li>SHA-256 manifest (CSV &amp; JSON) for casework</li>
+            <li>GUI and CLI &mdash; prebuilt for macOS and Windows</li>
+            <li><a href="/blog-post?post=2026-06-28-batch-leapp">Read the announcement post</a></li>
+          </ul>
         </div>
-        <div id="releases-vleapp" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases…</span></div>
-        </div>
-        <a href="https://github.com/abrignoni/VLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all VLEAPP releases on GitHub</a>
-      </section>
+      </div>
+      <div class="lp-status-bar">
+        <div class="lp-status-dot"></div>
+        <span class="lp-status-text">Live releases</span>
+      </div>
+      <div id="releases-batch-leapp" class="lp-releases-list">
+        <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
+      </div>
+      <a href="https://github.com/abrignoni/batch-leapp/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all Batch LEAPP releases on GitHub</a>
+    </section>
 
-      <!-- DLEAPP -->
-      <section class="lp-tool-section" id="section-dleapp" data-tool="dleapp">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">Desktop &middot; Everything Else</div>
-            <h2><img src="/logos/DLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">DLEAPP</h2>
-            <div class="lp-tool-fullname">Desktop Logs, Events and Protobuf Parser</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-dleapp"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-dleapp"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/DLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
+    <!-- CODE SIGNING POLICY -->
+    <section class="lp-tool-section" id="code-signing-policy">
+      <div class="lp-tool-header">
+        <div class="lp-tool-header-left">
+          <div class="lp-tool-platform">Windows builds</div>
+          <h2>Code signing policy</h2>
+          <div class="lp-tool-fullname">How the Windows builds of the LEAPPs are signed</div>
         </div>
-        <div class="lp-about-box">
-          <div>
-            <h3>What is DLEAPP?</h3>
-            <p>Parse desktop-application artifacts (Electron, Chromium, and friends) &mdash; plus any artifact that doesn't fit the platform-specific LEAPPs. If it doesn't belong in iLEAPP, ALEAPP, RLEAPP, or VLEAPP, it belongs here.</p>
-          </div>
-          <div>
-            <h3>Highlights</h3>
-            <ul>
-              <li>Prebuilt packages for Windows, macOS, and Linux, one program that is both the window and the command line, so no Python is needed</li>
-              <li>Apple Silicon and Intel builds for macOS; x64 and arm64 for Windows and Linux</li>
-              <li>Growing parser set &mdash; contributions welcome</li>
-            </ul>
-          </div>
+      </div>
+      <div class="lp-about-box">
+        <div>
+          <h3>Status</h3>
+          <p>Windows releases of iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP and GLEAPP are signed from December 14, 2026. The publisher Windows shows is Alexis Brignoni, the maintainer of the LEAPPs. Earlier releases are not signed.</p>
+          <p>They are signed with <a href="https://learn.microsoft.com/azure/artifact-signing/" target="_blank" rel="noopener noreferrer">Azure Artifact Signing</a>, Microsoft's signing service.</p>
+          <p>GitHub Actions builds each release from source in the tool's own repository and signs it in the same run. The release is made as a draft, and an approver publishes it.</p>
+          <p>What is signed is each tool's single-file program, the one executable in its portable zip. Third-party files packed inside it, such as Mandiant's Unified Log parser in iLEAPP and DLEAPP, are not signed on their own.</p>
+          <p>Windows may still say "Windows protected your PC" while a release is new. Check that the publisher is Alexis Brignoni, then choose More info and Run anyway.</p>
         </div>
-        <div class="lp-install-box">
-          <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
-          <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="DLEAPP" aria-label="Copy DLEAPP tap command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask dleapp</code><button class="lp-brew-copy" data-copy="brew install --cask dleapp" data-tool="DLEAPP" aria-label="Copy DLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-          <div class="lp-install-note">DLEAPP is one program now. The <code>dleapp</code> cask installs DLEAPP.app and links its command line as <code>dleapp</code>: started with no arguments it opens the window, and given arguments it runs as the command line.</div>
-          <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="https://leapps.org/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
+        <div>
+          <h3>Team roles</h3>
+          <ul>
+            <li>Committers and reviewers: <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">abrignoni</a>, <a href="https://github.com/Johann-PLW" target="_blank" rel="noopener noreferrer">Johann-PLW</a>, <a href="https://github.com/stark4n6" target="_blank" rel="noopener noreferrer">stark4n6</a>, <a href="https://github.com/JamesHabben" target="_blank" rel="noopener noreferrer">JamesHabben</a></li>
+            <li>GLEAPP committers and reviewers also include <a href="https://github.com/charpy4n6" target="_blank" rel="noopener noreferrer">charpy4n6</a></li>
+            <li>Approvers: <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">abrignoni</a>, <a href="https://github.com/Johann-PLW" target="_blank" rel="noopener noreferrer">Johann-PLW</a></li>
+          </ul>
+          <h3>Privacy</h3>
+          <p>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</p>
         </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
-        </div>
-        <div id="releases-dleapp" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
-        </div>
-        <a href="https://github.com/abrignoni/DLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all DLEAPP releases on GitHub</a>
-      </section>
+      </div>
+    </section>
 
-      <!-- GLEAPP -->
-      <section class="lp-tool-section" id="section-gleapp" data-tool="gleapp">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">Images &middot; Video</div>
-            <h2><img src="/logos/GLEAPP_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">GLEAPP</h2>
-            <div class="lp-tool-fullname">Graphics, Logs, Examination, Automated Processing, Parsing</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-gleapp"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-gleapp"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/GLEAPP" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
-        </div>
-        <div class="lp-about-box">
-          <div>
-            <h3>What is GLEAPP?</h3>
-            <p>Triage and analysis for large sets of images and video. GLEAPP ingests media from folders, full file system extractions and disk images, hashes and de-duplicates it, reads metadata, pulls video key frames, matches known-hash lists, and opens a local review gallery to work the backlog in.</p>
-            <p>It is a tool for authorized examiners. It ships no illegal-content hash database and downloads nothing. It never assigns a category. Face detection and skin-tone ratio are triage signals, and visual similarity groups files for the examiner to review.</p>
-          </div>
-          <div>
-            <h3>Highlights</h3>
-            <ul>
-              <li>Reads folders, full file system extractions, and E01 or raw disk images, walking each file system file by file, with optional recovery of deleted media</li>
-              <li>Exact and visual de-duplication, EXIF and GPS metadata, video key frames, and known-hash matching (Project VIC, CAID-style, CSV, and the NSRL RDS)</li>
-              <li>HTML contact sheet, CSV, JSON, KMZ, and a LAVA project as output</li>
-              <li>Offline maps: import an area cut by the <a href="#section-gleapp-map-downloader">GLEAPP Map Downloader</a> under Maps, Import. GLEAPP makes no network requests of its own. On Windows, Microsoft's WebView2 runtime may send its own diagnostic data</li>
-              <li>Builds for Windows, macOS (Apple silicon and Intel), and Linux, so no Python is needed</li>
-            </ul>
-          </div>
-        </div>
-        <div class="lp-install-box">
-          <div class="lp-install-head"><i class="ti ti-brand-apple"></i>Fastest install &mdash; macOS via Homebrew</div>
-          <div class="lp-install-row"><span class="lp-install-tag">Tap</span><code>brew trust leapps-org/leapps; brew tap leapps-org/leapps</code><button class="lp-brew-copy" data-copy="brew trust leapps-org/leapps; brew tap leapps-org/leapps" data-tool="GLEAPP" aria-label="Copy GLEAPP tap command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-row"><span class="lp-install-tag">App</span><code>brew install --cask gleapp</code><button class="lp-brew-copy" data-copy="brew install --cask gleapp" data-tool="GLEAPP" aria-label="Copy GLEAPP app install command"><i class="ti ti-copy"></i></button></div>
-          <div class="lp-install-note">Run the Tap line once. Current Homebrew may require you to trust the tap first, which is what <code>brew trust</code> does. An older Homebrew that has no <code>brew trust</code> command can leave that part out.</div>
-          <div class="lp-install-note">The <code>gleapp</code> cask installs GLEAPP.app and links a <code>gleapp</code> command that opens the window. <code>gleapp web</code> opens the same interface in a browser.</div>
-          <div class="lp-install-note">On Windows or installing manually? Grab a build below, or see the <a href="https://leapps.org/blog-post?post=installing-leapps-with-homebrew">Homebrew guide</a>.</div>
-        </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
-        </div>
-        <div id="releases-gleapp" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
-        </div>
-        <a href="https://github.com/abrignoni/GLEAPP/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all GLEAPP releases on GitHub</a>
-      </section>
-
-      <!-- GLEAPP MAP DOWNLOADER -->
-      <section class="lp-tool-section" id="section-gleapp-map-downloader" data-tool="gleapp">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">Companion to GLEAPP &middot; Offline maps</div>
-            <h2><img src="/logos/GLEAPP-MapDownloader_icon.png" alt="" width="256" height="256" class="lp-tool-logo-inline">GLEAPP Map Downloader</h2>
-            <div class="lp-tool-fullname">Cut an area of the planet map into one file for GLEAPP's offline maps</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-gleapp-map-downloader"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-gleapp-map-downloader"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/GLEAPP-MapDownloader" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
-        </div>
-        <div class="lp-about-box">
-          <div>
-            <h3>What is it?</h3>
-            <p>GLEAPP makes no network requests of its own, so its maps have to come from somewhere. The Map Downloader is the part that does: run it on a machine with internet access, pick an area and a level of detail, and it saves that area of the <a href="https://protomaps.com" target="_blank" rel="noopener noreferrer">Protomaps</a> planet basemap as one <code>.pmtiles</code> file. Copy the file to the offline machine and import it in GLEAPP under Maps, Import. Any viewer that reads PMTiles opens it too.</p>
-            <p>Privacy: Protomaps' server sees which part of the planet you read, which is the area you ask for. When the area itself is sensitive, cut a larger one around it, or cut it on a machine that is not tied to the case.</p>
-          </div>
-          <div>
-            <h3>Highlights</h3>
-            <ul>
-              <li>Pick a named region or an exact box, and a detail level from zoom 0 to 15: 10 shows highways and towns, 15 every street and building. Check the size first, then download</li>
-              <li>Downloads only the tiles inside the area, read from the planet file with HTTP range requests, and an area too large for one file is refused before anything is downloaded</li>
-              <li>A stopped or failed download leaves no file that looks whole</li>
-              <li>The map data is OpenStreetMap's, under the Open Database License. The file carries the &copy; OpenStreetMap credit, and a map shown anywhere else must credit it too. Not affiliated with Protomaps or the OpenStreetMap Foundation</li>
-              <li>One Python file, standard library only, with a window and a command line. Executables for Windows, macOS and Linux (x64 and arm64). Since v0.2.0 the macOS build is an app in a disk image, signed with a Developer ID and notarized by Apple; the Windows and Linux builds are not code signed</li>
-            </ul>
-          </div>
-        </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
-        </div>
-        <div id="releases-gleapp-map-downloader" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
-        </div>
-        <a href="https://github.com/abrignoni/GLEAPP-MapDownloader/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all GLEAPP Map Downloader releases on GitHub</a>
-      </section>
-
-      <!-- BATCH LEAPP -->
-      <section class="lp-tool-section" id="section-batch-leapp" data-tool="batch">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">Automation &middot; macOS &middot; Windows</div>
-            <h2><img src="/logos/batch-leapp_icon_1024.png" alt="" width="1024" height="1024" class="lp-tool-logo-inline">Batch LEAPP</h2>
-            <div class="lp-tool-fullname">Run iLEAPP, ALEAPP, RLEAPP, VLEAPP or DLEAPP across a folder of extractions</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-batch-leapp"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-batch-leapp"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/batch-leapp" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
-        </div>
-        <div class="lp-about-box">
-          <div>
-            <h3>What is Batch LEAPP?</h3>
-            <p>Point it at a directory and it finds every extraction inside, runs iLEAPP, ALEAPP, RLEAPP, VLEAPP or DLEAPP against each one, one at a time by default or in parallel with <code>--jobs</code>, and builds a single report index linking every result, with SHA-256 hashing and a manifest for your case file.</p>
-          </div>
-          <div>
-            <h3>Highlights</h3>
-            <ul>
-              <li>One index.html linking every report and LAVA project</li>
-              <li>SHA-256 manifest (CSV &amp; JSON) for casework</li>
-              <li>GUI and CLI &mdash; prebuilt for macOS and Windows</li>
-              <li><a href="https://leapps.org/blog-post?post=2026-06-28-batch-leapp">Read the announcement post</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="lp-status-bar">
-          <div class="lp-status-dot"></div>
-          <span class="lp-status-text">Live releases</span>
-        </div>
-        <div id="releases-batch-leapp" class="lp-releases-list">
-          <div class="lp-loading"><span>Fetching releases&hellip;</span></div>
-        </div>
-        <a href="https://github.com/abrignoni/batch-leapp/releases" class="lp-view-all" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i>View all Batch LEAPP releases on GitHub</a>
-      </section>
-
-      <!-- CODE SIGNING POLICY -->
-      <section class="lp-tool-section" id="code-signing-policy">
-        <div class="lp-tool-header">
-          <div class="lp-tool-header-left">
-            <div class="lp-tool-platform">Windows builds</div>
-            <h2>Code signing policy</h2>
-            <div class="lp-tool-fullname">How the Windows builds of the LEAPPs are signed</div>
-          </div>
-        </div>
-        <div class="lp-about-box">
-          <div>
-            <h3>Status</h3>
-            <p>Windows releases of iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP and GLEAPP are signed from December 14, 2026. The publisher Windows shows is Alexis Brignoni, the maintainer of the LEAPPs. Earlier releases are not signed.</p>
-            <p>They are signed with <a href="https://learn.microsoft.com/azure/artifact-signing/" target="_blank" rel="noopener noreferrer">Azure Artifact Signing</a>, Microsoft's signing service.</p>
-            <p>GitHub Actions builds each release from source in the tool's own repository and signs it in the same run. The release is made as a draft, and an approver publishes it.</p>
-            <p>What is signed is each tool's single-file program, the one executable in its portable zip. Third-party files packed inside it, such as Mandiant's Unified Log parser in iLEAPP and DLEAPP, are not signed on their own.</p>
-            <p>Windows may still say "Windows protected your PC" while a release is new. Check that the publisher is Alexis Brignoni, then choose More info and Run anyway.</p>
-          </div>
-          <div>
-            <h3>Team roles</h3>
-            <ul>
-              <li>Committers and reviewers: <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">abrignoni</a>, <a href="https://github.com/Johann-PLW" target="_blank" rel="noopener noreferrer">Johann-PLW</a>, <a href="https://github.com/stark4n6" target="_blank" rel="noopener noreferrer">stark4n6</a>, <a href="https://github.com/JamesHabben" target="_blank" rel="noopener noreferrer">JamesHabben</a></li>
-              <li>GLEAPP committers and reviewers also include <a href="https://github.com/charpy4n6" target="_blank" rel="noopener noreferrer">charpy4n6</a></li>
-              <li>Approvers: <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">abrignoni</a>, <a href="https://github.com/Johann-PLW" target="_blank" rel="noopener noreferrer">Johann-PLW</a></li>
-            </ul>
-            <h3>Privacy</h3>
-            <p>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</p>
-          </div>
-        </div>
-      </section>
-
-    </div>
   </div>
-  </main>
-
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav class="flinks" aria-label="Site pages"><a href="/about">About</a><a href="/releases" aria-current="page">Releases</a><a href="/releases#section-launcher">LEAPP Launcher</a><a href="/#lava">LAVA</a><a href="/probes">Probes</a><a href="/device-tools">Device tools</a><a href="/artifacts">Artifacts</a><a href="/docs">Docs</a><a href="/stats">Stats</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a><a href="/guides">Guides</a><a href="/resources">Resources</a><a href="/designs">Design reviews</a><a href="/scoreboard">Scoreboard</a><a href="/about#contributors">Contributors</a><a href="/about#translators">Translators</a><a href="/#faq">FAQ</a><a href="/#mentions">Featured</a><a href="/mailing">Mailing list</a><a href="/releases#code-signing-policy">Code signing policy</a></nav>
+  <div class="flinks"><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer">RSS</a></div>
+  <p class="legal">© 2026 LEAPPs. Free tools, built by the community. LEAPPs under MIT, LAVA is freeware.</p>
+</div></footer>
+<button type="button" class="totop" aria-label="Back to top"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m-6 6 6-6 6 6"/></svg></button>
+<dialog id="search" aria-labelledby="search-title"><div class="inner">
+  <div class="dialogtitle"><h2 id="search-title">Search LEAPPs</h2><button type="button" class="close">Close</button></div>
+  <div class="searchbox"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search artifacts, posts and pages" aria-label="Search artifacts, posts and pages" autocomplete="off" spellcheck="false"></div>
+  <div class="examples">Try <button type="button">WhatsApp</button><button type="button">sms.db</button><button type="button">Find My</button><button type="button">Chrome</button></div>
+  <div class="results" hidden><p role="status"></p><div class="matches"></div><a class="deeper" href="/artifacts"></a></div>
+</div></dialog>
+<script src="/js/field.js?v=20261215"></script>
   <!-- FOOTER -->
-    <footer class="lp-footer">
-    <div class="lp-footer-inner">
-      <div class="lp-footer-brand">
-        <a href="https://leapps.org/" class="lp-footer-wordmark">LEAPPs</a>
-        <p class="lp-footer-tagline">Free, open-source digital forensics tools for practitioners worldwide.</p>
-        <div class="lp-footer-connect">Connect</div>
-        <div class="lp-footer-social">
-          <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ti ti-brand-github"></i></a>
-          <a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ti ti-brand-discord"></i></a>
-          <a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
-          <a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
-          <a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed"><i class="ti ti-rss"></i></a>
-        </div>
-      </div>
-      <div class="lp-footer-cols">
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Explore</div>
-          <a href="https://leapps.org/releases">Releases</a>
-          <a href="https://leapps.org/probes">Probes</a>
-          <a href="https://leapps.org/device-tools">Device Tools</a>
-          <a href="https://leapps.org/artifacts">Artifacts</a>
-          <a href="https://leapps.org/docs">Docs</a>
-          <a href="https://leapps.org/changelog">Changelog</a>
-          <a href="https://leapps.org/stats">Stats</a>
-          <a href="https://leapps.org/releases#code-signing-policy">Code signing policy</a>
-        </div>
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Community</div>
-          <a href="https://leapps.org/blog">Blog</a>
-          <a href="https://leapps.org/scoreboard">Scoreboard</a>
-          <a href="https://leapps.org/resources">Resources</a>
-          <a href="https://leapps.org/designs">Design Reviews</a>
-          <a href="https://leapps.org/guides">Guides</a>
-          <a href="https://leapps.org/mailing">Mailing List</a>
-          <a href="https://leapps.org/about">About</a>
-        </div>
-      </div>
-    </div>
-    <div class="lp-footer-bottom">
-      <span>© 2026 LEAPPs · Free tools · LEAPPs under MIT · LAVA is freeware</span>
-      <span>Built by the community</span>
-    </div>
-  </footer>
 
   <script>
     const tools = [
@@ -1217,13 +1075,13 @@
         // releases / unparseable assets); otherwise the friendly label with
         // the filename in the tooltip. Copy-URL and SHA-256 buttons always kept.
         function assetBtn(a, ai, label, primary) {
-          const dlCount = a.download_count > 0 ? `<span style="font-size:.75rem;margin-left:.35rem"><i class="ti ti-download" style="font-size:.75rem"></i>${formatStars(a.download_count)}</span>` : '';
+          const dlCount = a.download_count > 0 ? `<span style="font-size: 0.84rem;margin-left:.35rem"><i class="ti ti-download" style="font-size: 0.84rem"></i>${formatStars(a.download_count)}</span>` : '';
           const copyId = `copy-${id}-${i}-${ai}`;
           const hashId = `hash-${id}-${i}-${ai}`;
           const digest = a.digest ? a.digest.replace(/^sha256:/, '') : '';
           const hashBtn = digest ? `<button class="lp-copy-btn" id="${hashId}" onclick="copySha('${digest}','${hashId}')" title="Copy SHA-256 hash"><i class="ti ti-fingerprint"></i></button>` : '';
           const text = label || `${getOSIcon(a.name)} ${a.name}`;
-          return `<div style="display:inline-flex;align-items:center;gap:0"><a href="${a.browser_download_url}" class="lp-asset-btn ${primary ? 'primary' : ''}" target="_blank" rel="noopener noreferrer" title="${a.name}">${text} ${a.size ? '<span style="font-size:.75rem">' + formatBytes(a.size) + '</span>' : ''} ${dlCount}</a><button class="lp-copy-btn" id="${copyId}" onclick="copyUrl('${a.browser_download_url}','${copyId}')" title="Copy download URL"><i class="ti ti-clipboard"></i></button>${hashBtn}</div>`;
+          return `<div style="display:inline-flex;align-items:center;gap:0"><a href="${a.browser_download_url}" class="lp-asset-btn ${primary ? 'primary' : ''}" target="_blank" rel="noopener noreferrer" title="${a.name}">${text} ${a.size ? '<span style="font-size: 0.84rem">' + formatBytes(a.size) + '</span>' : ''} ${dlCount}</a><button class="lp-copy-btn" id="${copyId}" onclick="copyUrl('${a.browser_download_url}','${copyId}')" title="Copy download URL"><i class="ti ti-clipboard"></i></button>${hashBtn}</div>`;
         }
 
         let assetBtns = '';
@@ -1330,14 +1188,7 @@
       }
     }
 
-    Promise.all(tools.map(fetchReleases)).then(() => {
-      if (window.location.hash) {
-        const target = document.querySelector(window.location.hash);
-        if (target) {
-          setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 100);
-        }
-      }
-    });
+    window.Field.holdSection(Promise.all(tools.map(fetchReleases)));
 
     // Copy-to-clipboard for the Homebrew install commands
     document.querySelectorAll('.lp-brew-copy').forEach(btn => {
@@ -1360,22 +1211,6 @@
       });
     });
 
-    // Mobile hamburger menu
-    const hamburger = document.getElementById('lp-hamburger');
-    const mobileMenu = document.getElementById('lp-mobile-menu');
-    hamburger.addEventListener('click', function() {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-    });
-    function closeMobileMenu() {
-      hamburger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-    }
-    document.addEventListener('click', function(e) {
-      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
-        closeMobileMenu();
-      }
-    });
 
     // Fetch star counts
     function formatStars(n) {
@@ -1509,201 +1344,8 @@
       if (inner) inner.setAttribute('data-print-date', new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
     });
   </script>
-  <script>
-    (function(){
-      var btn=document.getElementById('lp-theme-toggle');
-      var icon=document.getElementById('lp-theme-icon');
-      var t=localStorage.getItem('lp-theme')||'dark';
-      function apply(theme){
-        document.documentElement.setAttribute('data-theme',theme);
-        icon.className=theme==='light'?'ti ti-moon':'ti ti-sun';
-      }
-      apply(t);
-      btn.addEventListener('click',function(){t=t==='dark'?'light':'dark';localStorage.setItem('lp-theme',t);apply(t);});
-    })();
-  </script>
 
-</div>
-  <script>
-    // Footer active state
-    (function() {
-      var path = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-      document.querySelectorAll('.lp-footer-col a').forEach(function(a) {
-        var href = a.getAttribute('href') || '';
-        var ap = href.replace(/https:\/\/leapps\.org/, '').replace(/\/+$/, '') || '/';
-        if (ap === path) { a.style.color = 'var(--gold-text)'; a.setAttribute('aria-current', 'page'); }
-      });
-    })();
-  </script>
-  <script>
-    // Back to top button
-    (function() {
-      var btn = document.createElement('button');
-      btn.setAttribute('aria-label', 'Back to top');
-      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
-      btn.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;width:48px;height:48px;background:#F5C020;color:#0E0E0E;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s,background .2s;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.4);';
-      document.body.appendChild(btn);
-      function getScrollTop() { return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0; }
-      function onScroll() {
-        if (getScrollTop() > 200) { btn.style.opacity='1'; btn.style.pointerEvents='auto'; }
-        else { btn.style.opacity='0'; btn.style.pointerEvents='none'; }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.addEventListener('scroll', onScroll, { passive: true });
-      btn.addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
-        document.body.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-      btn.addEventListener('mouseover', function() { btn.style.background='#D4A010'; });
-      btn.addEventListener('mouseout', function() { btn.style.background='#F5C020'; });
-    })();
-  </script>
-  <script>
-    // Site search
-    (function() {
-      const WORKER = 'https://leapps-api.4n6-198.workers.dev';
-      const TOOLS = [
-        { id: 'ileapp', name: 'iLEAPP', repo: 'abrignoni/iLEAPP' },
-        { id: 'aleapp', name: 'ALEAPP', repo: 'abrignoni/ALEAPP' },
-        { id: 'rleapp', name: 'RLEAPP', repo: 'abrignoni/RLEAPP' },
-        { id: 'vleapp', name: 'VLEAPP', repo: 'abrignoni/VLEAPP' },
-        { id: 'dleapp', name: 'DLEAPP', repo: 'abrignoni/DLEAPP' },
-      ];
-      let cache = null, loading = false;
 
-      window.getData = async function getData() {
-        if (cache) return cache;
-        if (loading) return null;
-        loading = true;
-        try {
-          const [blogRes, pagesRes, ...artifactRess] = await Promise.all([
-            fetch(`/blog/posts/index.json`).then(r => r.ok ? r.json() : []),
-            fetch(`/search-index.json`).then(r => r.ok ? r.json() : []),
-            ...TOOLS.map(t => fetch(`${WORKER}/repos/${t.repo}/contents/scripts/artifacts`).then(r => r.ok ? r.json() : []).then(files => ({ tool: t, files })))
-          ]);
-          const posts = Array.isArray(blogRes) ? blogRes : [];
-          const pages = Array.isArray(pagesRes) ? pagesRes : [];
-          const artifacts = [];
-          artifactRess.forEach(({ tool, files }) => {
-            if (!Array.isArray(files)) return;
-            files.filter(f => f.name.endsWith('.py') && f.name !== '__init__.py').forEach(f => {
-              artifacts.push({ name: f.name.replace('.py', '').replace(/_/g, ' '), tool: tool.name, url: `https://leapps.org/artifacts?q=${encodeURIComponent(f.name.replace(/\.py$/, ""))}` });
-            });
-          });
-          cache = { posts, artifacts, pages };
-        } catch(e) { cache = { posts: [], artifacts: [], pages: [] }; }
-        loading = false;
-        return cache;
-      }
-
-      function renderResults(query, data) {
-        const q = query.toLowerCase().trim();
-        const el = document.getElementById('lp-search-results');
-        if (!q) { el.style.display = 'none'; return; }
-
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 5);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-
-        if (!posts.length && !arts.length && !pages.length) {
-          el.innerHTML = '<div class="lp-search-empty">No results found.</div>';
-          el.style.display = 'block';
-          return;
-        }
-
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => {
-            html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`;
-          });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => {
-            html += `<a class="lp-search-item" href="${a.url}">${a.name} <span class="lp-search-badge">${a.tool}</span></a>`;
-          });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => {
-            html += `<a class="lp-search-item" href="${p.url}">${p.title} <span class="lp-search-badge">${p.page}</span></a>`;
-          });
-        }
-        el.innerHTML = html;
-        el.style.display = 'block';
-      }
-
-      const input = document.getElementById('lp-search-input');
-      const results = document.getElementById('lp-search-results');
-      if (!input) return;
-
-      let debounce;
-      input.addEventListener('input', async () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }, 200);
-      });
-      input.addEventListener('focus', async () => {
-        if (input.value.length > 1) {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }
-        // Prefetch on first focus
-        getData();
-      });
-      document.addEventListener('click', e => {
-        if (!document.getElementById('lp-search-wrap')?.contains(e.target)) {
-          results.style.display = 'none';
-        }
-      });
-    })();
-  </script>
-  <script>
-    // Mobile search
-    (function() {
-      const input = document.getElementById('lp-mobile-search-input');
-      const results = document.getElementById('lp-mobile-search-results');
-      if (!input) return;
-      let debounce;
-      input.addEventListener('input', () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderMobileResults(input.value, data);
-        }, 200);
-      });
-      function renderMobileResults(query, data) {
-        const q = query.toLowerCase().trim();
-        if (!q) { results.style.display = 'none'; return; }
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 4);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        if (!posts.length && !arts.length && !pages.length) {
-          results.innerHTML = '<div class="lp-search-empty" style="padding:.75rem;color:var(--muted);font-family:var(--font-mono);font-size:.75rem;text-align:center;">No results found.</div>';
-          results.style.display = 'block'; return;
-        }
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => { html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`; });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => { html += `<a class="lp-search-item" href="${a.url}">${a.name}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${a.tool}</span></a>`; });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => { html += `<a class="lp-search-item" href="${p.url}">${p.title}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${p.page}</span></a>`; });
-        }
-        results.innerHTML = html;
-        results.style.display = 'block';
-      }
-    })();
-  </script>
   <script src="/analytics.js?v=20261123" defer></script>
 </body>
 </html>

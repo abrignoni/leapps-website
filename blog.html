@@ -24,159 +24,16 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
   <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
-  <meta name="theme-color" content="#F5C020" />
+  <meta name="theme-color" content="#11191F" />
   <meta name="author" content="Alexis Brignoni" />
   <meta name="google-site-verification" content="4NRgfrYq66eJKZVReVwQNbH_cyJI4bLQXXnrm8WuW9A" />
   <link rel="canonical" href="https://leapps.org/blog" />
   <link rel="alternate" type="application/rss+xml" title="LEAPPs Blog" href="https://leapps-api.4n6-198.workers.dev/blog/feed" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261214" />
-  <style>
-img { max-width: 100%; display: block; }
-.blog-wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 3rem 2rem 5rem;
-    }
-.blog-header {
-      margin-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
-    }
-.blog-header h1 {
-      font-family: var(--font-head);
-      font-size: 3rem;
-      font-weight: 900;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      line-height: 1;
-      color: var(--gold-text);
-    }
-.blog-header p {
-      margin-top: .75rem;
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 540px;
-    }
-.blog-header-actions {
-      margin-top: 1.25rem;
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-    }
-.btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .8rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      font-weight: 600;
-      padding: .45rem 1rem;
-      transition: border-color .2s, color .2s;
-      font-family: var(--font-head);
-    }
-.btn-outline:hover { border-color: var(--gold); color: var(--gold-text); }
-.post-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-.post-card {
-      display: block;
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.5rem 1.75rem;
-      transition: border-color .2s, background .2s;
-    }
-.post-card:hover {
-      border-color: var(--gold);
-      background: var(--surface);
-      filter: brightness(1.1);
-    }
-.post-card-meta {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      color: var(--muted);
-      margin-bottom: .6rem;
-    }
-.post-card-meta .date { color: var(--gold-text); }
-.post-card h2 {
-      font-family: var(--font-head);
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: .02em;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: .5rem;
-      line-height: 1.2;
-    }
-.post-card p {
-      color: var(--muted);
-      font-size: .9rem;
-      line-height: 1.5;
-    }
-.post-card-tags {
-      display: flex;
-      gap: .5rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-.tag {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: .15rem .5rem;
-      letter-spacing: .05em;
-    }
-.post-card:hover .tag { border-color: #3a3a3a; }
-.card-author { cursor: pointer; transition: color .2s; }
-.card-author:hover { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
-.pin-badge {
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      letter-spacing: .1em;
-      color: var(--gold-text);
-      border: 1px solid var(--gold);
-      padding: .1rem .45rem;
-      text-transform: uppercase;
-    }
-.lp-filter-select { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: .4rem 2rem .4rem .75rem; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .5rem center; transition: border-color .2s; }
-.lp-filter-select:hover, .lp-filter-select:focus { border-color: var(--gold); }
-.lp-load-more { display: block; width: 100%; margin-top: 2rem; padding: .75rem; border: 1px solid var(--border); background: none; color: var(--muted); font-family: var(--font-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: border-color .2s, color .2s; }
-.lp-load-more:hover { border-color: var(--gold); color: var(--gold-text); }
-.state-msg {
-      text-align: center;
-      padding: 4rem 0;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: .875rem;
-    }
-.state-msg .icon { font-size: 2rem; margin-bottom: 1rem; color: var(--gold-text); }
-.lp-page { min-height: 100vh; background: var(--off-black); }
-[data-theme="light"] .lp-page { background: #F5F2EC; }
-[data-theme="light"] .post-card { background: #EAE6DE; border-color: #C8C3B8; }
-[data-theme="light"] .post-card:hover { background: #D8D3C8; border-color: #B8A88A; }
-[data-theme="light"] .lp-filter-select { background: #EAE6DE; color: #1C1A14; border-color: #C8C3B8; }
-@media (max-width: 768px) {
-  .blog-header h1 { font-size: 2.2rem; }
-  .blog-header-actions { flex-wrap: wrap; }
-  .lp-filter-select { max-width: 100%; min-width: 0; }
-}
-  </style>
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('lp-theme')||'dark');</script>
+  <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/field.css?v=20261215" />
+  <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -194,947 +51,208 @@ img { max-width: 100%; display: block; }
   </script>
 </head>
 <body>
-<a class="lp-skip-link" href="#main">Skip to content</a>
-<div class="lp-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav id="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#tools">Tools</a><a href="/artifacts">Artifacts</a><a href="/blog" aria-current="page">Blog</a><a href="/docs">Docs</a><a href="/about#contributors">Community</a><a class="menu-only" href="/releases">Releases</a><a class="menu-only" href="/stats">Stats</a><a class="menu-only" href="/changelog">Changelog</a><a class="menu-only" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <a class="gh" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <button type="button" class="find"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> Search</button>
+  <button type="button" class="theme-switch" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.5 4.5l2 2m11 11 2 2m-15 0 2-2m11-11 2-2"/></g><path class="moon" d="M20.3 14a8.74 8.74 0 0 1-10.5-11A9.1 9.1 0 1 0 20.3 14Z"/></svg></button>
+  <button type="button" class="menu" aria-label="Open menu" aria-controls="mainnav" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1">
+<h1 class="sr">LEAPPs blog</h1>
 
-  <nav class="lp-nav">
-    <a href="https://leapps.org" class="lp-nav-logo">LEAPPs</a>
-    <ul class="lp-nav-links">
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Tools <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
-          <a href="https://leapps.org#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
-          <a href="https://leapps.org/releases#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
-          <a href="https://leapps.org/releases"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
-          <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
-          <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
-          <a href="https://leapps.org/artifacts"><i class="ti ti-database" aria-hidden="true"></i>Artifacts</a>
-          <a href="https://leapps.org/docs"><i class="ti ti-book" aria-hidden="true"></i>Docs</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/stats">Stats</a></li>
-      <li><a href="https://leapps.org/changelog">Changelog</a></li>
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Community <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#faq"><i class="ti ti-help-circle" aria-hidden="true"></i>FAQ</a>
-          <a href="https://leapps.org#mentions"><i class="ti ti-award" aria-hidden="true"></i>Featured</a>
-          <a href="https://leapps.org/about#contributors"><i class="ti ti-users" aria-hidden="true"></i>Contributors</a>
-          <a href="https://leapps.org/scoreboard"><i class="ti ti-trophy" aria-hidden="true"></i>Scoreboard</a>
-          <a href="https://leapps.org/mailing"><i class="ti ti-mail" aria-hidden="true"></i>Mailing List</a>
-          <a href="https://leapps.org/designs"><i class="ti ti-notes" aria-hidden="true"></i>Design Reviews</a>
-          <a href="https://leapps.org/guides"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>Guides</a>
-          <a href="https://leapps.org/resources"><i class="ti ti-books" aria-hidden="true"></i>Resources</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/blog" class="active">Blog</a></li>
-      <li><a href="https://leapps.org/about">About</a></li>
-      <li><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-    </ul>
-    <div class="lp-search-wrap" id="lp-search-wrap">
-      <svg class="lp-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-search-input" id="lp-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-search-results" id="lp-search-results"></div>
-    </div>
-    <a href="https://leapps.org/releases" class="lp-nav-cta">Download</a>
-    <button class="lp-theme-toggle" id="lp-theme-toggle" aria-label="Toggle theme"><i class="ti ti-sun" id="lp-theme-icon" aria-hidden="true"></i></button>
-    <button class="lp-hamburger" id="lp-hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-  <div class="lp-mobile-menu" id="lp-mobile-menu">
-    <div class="lp-mobile-search">
-      <svg class="lp-mobile-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-mobile-search-input" id="lp-mobile-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-mobile-search-results" id="lp-mobile-search-results"></div>
-    </div>
+<!-- FEATURED STORY. To feature another post, change the post link (three places), the headline,
+     the summary, and the author and date. A second link after the button is optional. Replace the drawing, or delete the
+     whole coverart link to run without one. -->
+<section class="wrap coverstory" aria-label="Featured post"><div>
+  <p class="kicker">From the blog<span class="sep">/</span>LAVA</p>
+  <h2><a href="/blog-post?post=2026-12-05-so-your-tool-has-a-chatbox">So your tool <em>has a chatbox</em></a></h2>
+  <p>Every digital forensics tool either has an AI-powered chatbox or is about to get one. What should an examiner know before using an answer in a case?</p>
+  <div class="byline">Alexis Brignoni<span class="sep">/</span>Dec 5, 2026</div>
+  <div class="actions"><a class="cta" href="/blog-post?post=2026-12-05-so-your-tool-has-a-chatbox">Read the post</a></div></div>
+  <a class="coverart" href="/blog-post?post=2026-12-05-so-your-tool-has-a-chatbox" aria-label="Read So your tool has a chatbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 410" aria-label="A chat bubble above a stack of report pages, with a line from the answer to one row" role="img"><defs><pattern id="chatbox-hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(38)"><path d="M1 0V4" stroke="#152633" stroke-width=".85"/></pattern><pattern id="chatbox-cross" patternUnits="userSpaceOnUse" width="31" height="31"><path d="M15 12v6m-3-3h6" stroke="#152633" stroke-width="1" opacity=".24"/></pattern></defs><rect width="630" height="410" fill="url(#chatbox-cross)"/><g stroke-linejoin="round" stroke-linecap="round"><g transform="matrix(0.94 0.47 -0.74 0.52 282 170)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="url(#chatbox-hatch)" stroke="none"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 162)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#152633" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 159.0)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#152633" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 160)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#faf9f4" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 158.0)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#faf9f4" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 156)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#faf9f4" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 149)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#152633" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 146.0)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#152633" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 147)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#faf9f4" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 145.0)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#faf9f4" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 143)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#faf9f4" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 137)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#152633" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 133.5)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#152633" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 135)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#faf9f4" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 132.5)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#faf9f4" stroke="#152633" stroke-width="1.9"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 282 130)"><path d="M9 0H267Q276 0 276 9V197Q276 206 267 206H9Q0 206 0 197V9Q0 0 9 0Z" fill="#faf9f4" stroke="#152633" stroke-width="1.9"/><path d="M0 30V9Q0 0 9 0H267Q276 0 276 9V30Z" fill="#152633" stroke="#152633"/><path d="M14 15.5h12" stroke="#faf9f4" stroke-width="3" fill="none"/><path d="M46 15.5h52" stroke="#faf9f4" stroke-width="3" fill="none"/><path d="M124 15.5h84" stroke="#faf9f4" stroke-width="3" fill="none"/><path d="M218 15.5h42" stroke="#faf9f4" stroke-width="3" fill="none"/><path d="M14 41h8" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M46 41h44" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M124 41h94.4" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M218 41h40" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M0 52H276" stroke="#152633" stroke-width=".8" fill="none"/><path d="M14 63h8" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M46 63h50" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M124 63h73.60000000000001" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M218 63h52" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M0 74H276" stroke="#152633" stroke-width=".8" fill="none"/><path d="M14 85h8" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M46 85h38" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M124 85h83.2" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M218 85h34" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M0 96H276" stroke="#152633" stroke-width=".8" fill="none"/><path d="M0 96H276V118H0Z" fill="#c43d24" stroke="#c43d24"/><path d="M14 107h8" stroke="#faf9f4" stroke-width="2.6" fill="none"/><path d="M46 107h48" stroke="#faf9f4" stroke-width="2.6" fill="none"/><path d="M124 107h70.4" stroke="#faf9f4" stroke-width="2.6" fill="none"/><path d="M218 107h46" stroke="#faf9f4" stroke-width="2.6" fill="none"/><path d="M0 118H276" stroke="#152633" stroke-width=".8" fill="none"/><path d="M14 129h8" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M46 129h52" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M124 129h89.60000000000001" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M218 129h38" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M0 140H276" stroke="#152633" stroke-width=".8" fill="none"/><path d="M14 151h8" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M46 151h40" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M124 151h67.2" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M218 151h50" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M0 162H276" stroke="#152633" stroke-width=".8" fill="none"/><path d="M14 173h8" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M46 173h46" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M124 173h80.0" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M218 173h42" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M0 184H276" stroke="#152633" stroke-width=".8" fill="none"/><path d="M14 195h8" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M46 195h36" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M124 195h62.400000000000006" stroke="#152633" stroke-width="2.6" fill="none"/><path d="M218 195h48" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M34 30V206" stroke="#152633" stroke-width=".8" fill="none"/><path d="M112 30V206" stroke="#152633" stroke-width=".8" fill="none"/><path d="M206 30V206" stroke="#152633" stroke-width=".8" fill="none"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 312 21)"><path d="M16 0H174Q190 0 190 16V100Q190 116 174 116H70L44 143 40 116H16Q0 116 0 100V16Q0 0 16 0Z" fill="#152633" stroke="#152633" stroke-width="2.1"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 312 16.5)"><path d="M16 0H174Q190 0 190 16V100Q190 116 174 116H70L44 143 40 116H16Q0 116 0 100V16Q0 0 16 0Z" fill="#152633" stroke="#152633" stroke-width="2.1"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 312 19)"><path d="M16 0H174Q190 0 190 16V100Q190 116 174 116H70L44 143 40 116H16Q0 116 0 100V16Q0 0 16 0Z" fill="#faf9f4" stroke="#152633" stroke-width="2.1"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 312 15.5)"><path d="M16 0H174Q190 0 190 16V100Q190 116 174 116H70L44 143 40 116H16Q0 116 0 100V16Q0 0 16 0Z" fill="#faf9f4" stroke="#152633" stroke-width="2.1"/></g><g transform="matrix(0.94 0.47 -0.74 0.52 312 12)"><path d="M16 0H174Q190 0 190 16V100Q190 116 174 116H70L44 143 40 116H16Q0 116 0 100V16Q0 0 16 0Z" fill="#faf9f4" stroke="#152633" stroke-width="2.1"/><path d="M20 24h92" stroke="#152633" stroke-width="4" fill="none"/><path d="M20 41h150" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M20 54h128" stroke="#64727a" stroke-width="2.6" fill="none"/><path d="M25 70H171Q176 70 176 75V99Q176 104 171 104H25Q20 104 20 99V75Q20 70 25 70Z" fill="none" stroke="#c43d24" stroke-width="2.2"/><path d="M32 87h74" stroke="#c43d24" stroke-width="3.4" fill="none"/><circle cx="150" cy="87" r="8" fill="#c43d24" stroke="none"/></g><path d="M388.6 127.7V278.5" fill="none" stroke="#faf9f4" stroke-width="5"/><path d="M388.6 127.7V278.5" fill="none" stroke="#c43d24" stroke-width="2.4" stroke-dasharray="5 6"/><path d="M202.8 185.6 L172.8 151.6 L90.8 151.6" fill="none" stroke="#c43d24" stroke-width="1.4"/><text x="90.82" y="143.64" text-anchor="start" fill="#c43d24" stroke="none" font-family="IBM Plex Mono, monospace" font-size="16">Row 4</text></g></svg></a>
+</section>
+<!-- END FEATURED STORY -->
 
-    <details class="lp-mm-group">
-      <summary>Tools</summary>
-      <a href="https://leapps.org#tools" onclick="closeMobileMenu()">All Tools</a>
-      <a href="https://leapps.org#lava" onclick="closeMobileMenu()">LAVA</a>
-      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
-      <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
-      <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
-      <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
-      <a href="https://leapps.org/artifacts" onclick="closeMobileMenu()">Artifacts</a>
-      <a href="https://leapps.org/docs" onclick="closeMobileMenu()">Docs</a>
-    </details>
-    <a href="https://leapps.org/stats" onclick="closeMobileMenu()">Stats</a>
-    <a href="https://leapps.org/changelog" onclick="closeMobileMenu()">Changelog</a>
-    <details class="lp-mm-group">
-      <summary>Community</summary>
-      <a href="https://leapps.org#faq" onclick="closeMobileMenu()">FAQ</a>
-      <a href="https://leapps.org#mentions" onclick="closeMobileMenu()">Featured</a>
-      <a href="https://leapps.org/about#contributors" onclick="closeMobileMenu()">Contributors</a>
-      <a href="https://leapps.org/scoreboard" onclick="closeMobileMenu()">Scoreboard</a>
-      <a href="https://leapps.org/mailing" onclick="closeMobileMenu()">Mailing List</a>
-      <a href="https://leapps.org/designs" onclick="closeMobileMenu()">Design Reviews</a>
-      <a href="https://leapps.org/guides" onclick="closeMobileMenu()">Guides</a>
-      <a href="https://leapps.org/resources" onclick="closeMobileMenu()">Resources</a>
-    </details>
-    <a href="https://leapps.org/blog" onclick="closeMobileMenu()">Blog</a>
-    <a href="https://leapps.org/about" onclick="closeMobileMenu()">About</a>
-    <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()">GitHub</a>
-  </div>
-
-  <main id="main" tabindex="-1" class="blog-wrap">
-    <header class="blog-header">
-      <h1>Blog</h1>
-      <p>Forensics deep dives, tool updates, artifact write-ups, and community contributions.</p>
-      <div class="blog-header-actions">
-        <a href="https://github.com/abrignoni/leapps-website/blob/main/blog/posts/" target="_blank" rel="noopener noreferrer" class="btn-outline">
-          <i class="ti ti-brand-github"></i> View on GitHub
-        </a>
-        <a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer" class="btn-outline">
-          <i class="ti ti-rss"></i> RSS Feed
-        </a>
-        <a href="https://leapps.org/mailing" class="btn-outline">
-          <i class="ti ti-mail"></i> Get posts by email
-        </a>
-        <a href="https://leapps.org/blog-post?post=2026-06-05-introducing-the-leapps-blog" class="btn-outline">
-          <i class="ti ti-pencil"></i> How to contribute
-        </a>
-      </div>
-    </header>
-
-    <div id="tag-filter" style="display:none;margin-bottom:1.5rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;">
-      <span style="font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:.25rem;">Filter:</span>
-    </div>
-
-    <!-- The cards below are generated from blog/posts/index.json and are the
-         markup crawlers (and readers without JS) see. The grid script replaces
-         them with the filterable, paginated version on load. Do not edit by
-         hand — run scripts/generate_blog_index.py. -->
-    <div id="post-list" class="post-list">
+<section class="panel archive" id="posts"><div class="wrap">
+  <div class="archivebar"><h2>All posts</h2><label class="searchbox"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search the blog" aria-label="Search the blog" autocomplete="off"></label><select id="topic" aria-label="Topic"><option value="">All topics</option></select><select id="writer" aria-label="Author"><option value="">All authors</option></select></div>
+  <div id="blogcount" role="status"></div>
+  <!-- The rows below are generated from blog/posts/index.json and are the markup crawlers (and
+       readers without JS) see. The script replaces them with the filterable, paged version on
+       load. Do not edit by hand: run scripts/generate_blog_index.py. -->
+    <div id="post-list" class="archivelist">
       <!-- BEGIN post cards (generated by scripts/generate_blog_index.py) -->
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-12-05-so-your-tool-has-a-chatbox">
-        <div class="post-card-meta">
-          <span class="date">December 5, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>So your tool has a chatbox. Now what?</h2>
-        <p>Every digital forensics tool either has an AI-powered chatbox or is about to get one. What should an examiner know before using an answer in a case?</p>
-        <div class="post-card-tags"><span class="tag">LAVA</span><span class="tag">AI</span><span class="tag">LLM</span><span class="tag">DFIR</span><span class="tag">opinion</span><span class="tag">validation</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-11-27-leapps-ai-assisted-verification-and-validation-at-scale">
-        <div class="post-card-meta">
-          <span class="date">November 27, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>LEAPPs: AI-assisted verification &amp; validation at scale</h2>
-        <p>Every artifact in the LEAPPs ends up in someone&#x27;s report. So I have built a set of checks around artifact work. This post follows a piece of work through all of them, so you can copy what helps your own tool.</p>
-        <div class="post-card-tags"><span class="tag">LEAPPs</span><span class="tag">verification</span><span class="tag">validation</span><span class="tag">AI</span><span class="tag">leapp-quality-kit</span><span class="tag">DFIR</span><span class="tag">open source</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-11-26-find-my-searchpartyd-in-ileapp">
-        <div class="post-card-meta">
-          <span class="date">November 26, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Find My in iLEAPP, building on Josh Hickman&#x27;s Lost Apples</h2>
-        <p>Josh Hickman worked out how the encrypted Find My files in searchpartyd fit together. We checked the findings we could test against nine extractions, and they held. iLEAPP now reads those stores too, with a few more artifacts, the write-ahead log read state by state, and the daily addresses each item broadcasts.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">Find My</span><span class="tag">searchpartyd</span><span class="tag">AirTag</span><span class="tag">Lost Apples</span><span class="tag">DFIR</span><span class="tag">open source</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-11-25-tiled-app-snapshots-ios-26-27">
-        <div class="post-card-meta">
-          <span class="date">November 25, 2026</span>
-          <span class="card-author" data-author="charpy4n6" title="More by charpy4n6">charpy4n6</span>
-        </div>
-        <h2>Tiled App Snapshots in iOS 26 and 27</h2>
-        <p>On recent iPhones, many App Snapshots in iLEAPP came out as horizontal streaks. Apple had changed how the images are stored inside the files. Here is what changed, in plain terms, and how iLEAPP now puts the pictures back together.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">images</span><span class="tag">artifacts</span><span class="tag">snapshots</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-11-13-kdl-and-appwalk">
-        <div class="post-card-meta">
-          <span class="date">November 13, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>KDL and AppWalk, two tools that work with the phone itself</h2>
-        <p>KDL writes down what you do on a test phone, so a forensic tool can be checked against known data. AppWalk documents what an app shows on a phone under examination, screen by screen, from your computer. Both keep a hash-chained log. Free and open source.</p>
-        <div class="post-card-tags"><span class="tag">KDL</span><span class="tag">AppWalk</span><span class="tag">Android</span><span class="tag">known data</span><span class="tag">validation</span><span class="tag">DFIR</span><span class="tag">open source</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-11-06-lava-field-guide">
-        <div class="post-card-meta">
-          <span class="date">November 6, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Reviewing, Tagging, and Exporting LEAPP Cases with LAVA</h2>
-        <p>LAVA is the LEAPPs viewer. It opens the case that iLEAPP, ALEAPP and the rest of the family produce and turns millions of parsed rows into something you can filter, read as conversations, place on a timeline, tag, and hand to someone else. Here is the workflow, start to finish.</p>
-        <div class="post-card-tags"><span class="tag">LAVA</span><span class="tag">LEAPPs</span><span class="tag">DFIR</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-10-29-chromium-file-system-survives-history">
-        <div class="post-card-meta">
-          <span class="date">October 29, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Clearing history does not clear Chromium&#x27;s File System storage</h2>
-        <p>Websites can save real files inside a Chromium browser. On Android, those files stayed after browsing history was cleared in a known-data test. ALEAPP now reads them, building on Ryan Benson&#x27;s 2019 work.</p>
-        <div class="post-card-tags"><span class="tag">ALEAPP</span><span class="tag">Android</span><span class="tag">Chromium</span><span class="tag">Chrome</span><span class="tag">browsers</span><span class="tag">artifacts</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-10-23-keepsafe-android-aleapp">
-        <div class="post-card-meta">
-          <span class="date">October 23, 2026</span>
-          <span class="card-author" data-author="Heather Charpentier and Alexis Brignoni" title="More by Heather Charpentier and Alexis Brignoni">Heather Charpentier and Alexis Brignoni</span>
-        </div>
-        <h2>KeepSafe for Android Caught an Intruder. It Was Me.</h2>
-        <p>KeepSafe hides photos behind a PIN, a decoy vault and a fake calculator. It also quietly photographs anyone who gets the PIN wrong. I found that out by finding the top of my own head in the extraction. Here is how the app stores its data and what the new ALEAPP module reports.</p>
-        <div class="post-card-tags"><span class="tag">ALEAPP</span><span class="tag">Android</span><span class="tag">artifacts</span><span class="tag">research</span><span class="tag">media</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-10-23-ffs-zip-mac-times-part-two">
-        <div class="post-card-meta">
-          <span class="date">October 23, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Full File System extractions in Zip: MAC times, part two</h2>
-        <p>The times stored inside full file system zips do not always mean what their labels say. CLBX zips put the access time in every slot, and GrayKey style zips carry a fourth time. Here is how CTF writeups and a photo&#x27;s EXIF settled it, and what changed in the LEAPPs.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">RLEAPP</span><span class="tag">VLEAPP</span><span class="tag">DLEAPP</span><span class="tag">timestamps</span><span class="tag">zip</span><span class="tag">validation</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-10-20-put-ai-in-the-code-not-the-conclusions">
-        <div class="post-card-meta">
-          <span class="date">October 20, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>DFIR Thoughts: Put AI in the code, not the conclusions</h2>
-        <p>Handing examiners a chatbot that draws conclusions from parsed data is the wrong way to bring AI into digital forensics. Here is why, and what I do instead with a known-data corpus, tested code and CI checks.</p>
-        <div class="post-card-tags"><span class="tag">AI</span><span class="tag">LLM</span><span class="tag">DFIR</span><span class="tag">opinion</span><span class="tag">validation</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-10-18-dropbox-dbx-decryption-revisited">
-        <div class="post-card-meta">
-          <span class="date">October 18, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Dropbox DBX Decryption, Nine Years Later</h2>
-        <p>An update to the 2017 Zena Forensics post on decrypting Dropbox DBX files. The key moved out of DPAPI and into a file next to the databases. Heather and I built DLEAPP artifacts that read it, plus the sync history, file trees, thumbnails and more.</p>
-        <div class="post-card-tags"><span class="tag">DLEAPP</span><span class="tag">Windows</span><span class="tag">Dropbox</span><span class="tag">cloud</span><span class="tag">artifacts</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-10-03-unified-log-artifacts-ileapp-dleapp">
-        <div class="post-card-meta">
-          <span class="date">October 3, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Nineteen New Unified Log Artifacts for iLEAPP and DLEAPP</h2>
-        <p>Six new unified log artifacts for iOS in iLEAPP and thirteen for macOS in DLEAPP, what each one was measured on, and what none of them can tell you. Also why the iOS queries could not simply be copied over to the Mac.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">DLEAPP</span><span class="tag">iOS</span><span class="tag">macOS</span><span class="tag">unified logs</span><span class="tag">artifacts</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=introducing-gleapp">
-        <div class="post-card-meta">
-          <span class="date">September 25, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Meet GLEAPP, Media Triage Built for the Backlog</h2>
-        <p>A modern extraction can hold tens of thousands of images and videos. GLEAPP hashes and de-duplicates them, finds the same face across the case, puts geolocated files on an offline map, and gives you a gallery built for categorizing. Free and open source.</p>
-        <div class="post-card-tags"><span class="tag">GLEAPP</span><span class="tag">media</span><span class="tag">triage</span><span class="tag">Project VIC</span><span class="tag">images</span><span class="tag">video</span><span class="tag">DFIR</span><span class="tag">open source</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=apple-intelligence-platform-knowledge-graph">
-        <div class="post-card-meta">
-          <span class="date">September 23, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Reading the iPhone Knowledge Graph, and Checking Its Work</h2>
-        <p>Your iPhone quietly builds a knowledge graph about you: who you know, where you go, what you run. iLEAPP now reads it, and the inferred locations line up with a documented activity log on Josh Hickman&#x27;s public iOS 17 image.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">knowledge graph</span><span class="tag">Intelligence Platform</span><span class="tag">location</span><span class="tag">DFIR</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-09-04-you-down-with-mmkv">
-        <div class="post-card-meta">
-          <span class="date">September 4, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>You down with MMKV?</h2>
-        <p>An interview with MMKV, the key-value store inside TikTok, Discord, Coinbase and more than a billion WeChat accounts. It never takes a note down, its neighbor knows when it is locked, and one zero byte means three different things.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">MMKV</span><span class="tag">artifacts</span><span class="tag">research</span><span class="tag">tools</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-09-01-powerlog-timestamps-and-the-1971-clock">
-        <div class="post-card-meta">
-          <span class="date">September 1, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Powerlog Timestamps, Offsets, and a Clock That Thinks It&#x27;s 1971</h2>
-        <p>A powerlog row does not store the time. It stores a stopwatch, and a second table tells you how far off it is. Here is why the offset is 69 seconds on one phone and 54 years on another, why forensic tools disagree, and which columns actually need the correction.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">PowerLog</span><span class="tag">timestamps</span><span class="tag">DFIR</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-08-31-the-vleapp-revival">
-        <div class="post-card-meta">
-          <span class="date">August 31, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>The VLEAPP Revival. Reading the Whole Head Unit.</h2>
-        <p>VLEAPP sat mostly still for twenty-one months because it could only take logical extractions, and vehicle evidence does not arrive that way. This month it came back. Raw head unit images and native Berla iVe exports now go straight in, read through seven filesystem families plus QNX boot images, most of which no mainstream open source tool could touch. Here is what landed, how it was validated, and what we need from you.</p>
-        <div class="post-card-tags"><span class="tag">VLEAPP</span><span class="tag">vehicle forensics</span><span class="tag">QNX</span><span class="tag">qnxprobe</span><span class="tag">filesystems</span><span class="tag">raw images</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-08-25-the-app-is-gone">
-        <div class="post-card-meta">
-          <span class="date">August 25, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>The App Is Gone. The Story Isn&#x27;t.</h2>
-        <p>A current app list answers one question. Installation logs, App Store databases, Biome streams, and deletion records answer several others. We went back to an iOS workflow from 2018, tested it from iOS 12 through iOS 26, fixed what the real data exposed, and found a much better way to tell the story.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">Mobile Installation</span><span class="tag">Biome</span><span class="tag">app history</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-08-10-ios-app-snapshots-seven-years-later">
-        <div class="post-card-meta">
-          <span class="date">August 10, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>iOS App Snapshots, Seven Years Later: The Screen, the Scene, and Three Clocks</h2>
-        <p>iOS still keeps app-switcher snapshots, but the storage moved, scenes arrived, and that mysterious second timestamp finally has a name—not a license to overclaim. We went back to the files, joined the picture to its manifest, and tested the result from iOS 12 through iOS 26.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">App Snapshots</span><span class="tag">KTX</span><span class="tag">SplashBoard</span><span class="tag">DFIR</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-08-07-using-ai-effectively-in-digital-forensics">
-        <div class="post-card-meta">
-          <span class="date">August 7, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Using AI Effectively in Digital Forensics</h2>
-        <p>A decent version of most digital forensics software can now be made at home, in a few hours, by a user that does not code. What does that mean for vendors and for us as users, and what actually makes someone an expert in the AI context? Five qualities.</p>
-        <div class="post-card-tags"><span class="tag">AI</span><span class="tag">LLM</span><span class="tag">DFIR</span><span class="tag">opinion</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-08-04-telegram-system-events-reference">
-        <div class="post-card-meta">
-          <span class="date">August 4, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Telegram System Events: The Cross-Platform Reference</h2>
-        <p>Every system event Telegram can record in a chat, on both iOS and Android, with what each one means, what the clients call it on each platform, and which ones the LEAPPs parsers decode in detail.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">Telegram</span><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Reference</span><span class="tag">DFIR</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-08-04-telegram-ios-android-coverage">
-        <div class="post-card-meta">
-          <span class="date">August 4, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Telegram on Both Sides: New iOS and Android Coverage in iLEAPP and ALEAPP</h2>
-        <p>Telegram now has fifteen artifacts across iLEAPP and ALEAPP, covering accounts, chats, contacts, cached profiles, and the app settings that tell you whether media ever touched the device. Here is what we added, what it proves, and the parts we could not validate.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">Telegram</span><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Settings</span><span class="tag">DFIR</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-08-03-android-usagestats-recent-tasks">
-        <div class="post-card-meta">
-          <span class="date">August 3, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Every Step You Take, Eight Years Later: Android UsageStats and Recent Tasks</h2>
-        <p>Android&#x27;s pattern-of-life evidence grew from readable XML into tokenized protobufs carrying app lifecycle, lock state, notifications, services, task roots, and more. We went back to the source, updated ALEAPP, and came away with better data—and better warnings about what it actually proves.</p>
-        <div class="post-card-tags"><span class="tag">ALEAPP</span><span class="tag">Android</span><span class="tag">UsageStats</span><span class="tag">Recent Tasks</span><span class="tag">Pattern of Life</span><span class="tag">DFIR</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-08-01-unified-log-predicate-reference">
-        <div class="post-card-meta">
-          <span class="date">August 1, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Apple Unified Log Predicates in iLEAPP: The Reference</h2>
-        <p>Every Unified Log message predicate iLEAPP searches for, artifact by artifact, with the processes involved, the iOS versions each pattern was observed on, the sources that documented them, and the caveats that keep you honest.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">Unified Logs</span><span class="tag">LAVA</span><span class="tag">DFIR</span><span class="tag">Reference</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-07-29-apple-unified-logs">
-        <div class="post-card-meta">
-          <span class="date">July 29, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Extracting, Processing, and Querying Apple Unified Logs from an iOS Device</h2>
-        <p>Apple Unified Logs can show locks, app launches, connectivity, navigation, and more. iLEAPP now parses them natively on Windows, Linux, and macOS. No Mac and no JSON conversion required. Here is the updated workflow.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">Unified Logs</span><span class="tag">LAVA</span><span class="tag">DFIR</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=introducing-dleapp">
-        <div class="post-card-meta">
-          <span class="date">July 27, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Introducing DLEAPP</h2>
-        <p>The seventh LEAPP is here. DLEAPP parses desktop application artifacts — Discord, Signal, WhatsApp, and Wire so far — and gives a home to any artifact that does not fit the other LEAPPs. Packaged for Windows, macOS, and Linux.</p>
-        <div class="post-card-tags"><span class="tag">DLEAPP</span><span class="tag">desktop</span><span class="tag">Electron</span><span class="tag">artifacts</span><span class="tag">announcement</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-07-25-everybody-gets-a-release">
-        <div class="post-card-meta">
-          <span class="date">July 25, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Everybody Gets a Release!</h2>
-        <p>iLEAPP, ALEAPP, RLEAPP, and VLEAPP are all at v2026.2.0, and LAVA is at v0.14.0. Biome artifacts, iOS 26 photos, AI image provenance, recovered clipboards, a Snapchat overhaul, row tagging in LAVA, and a lot more.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">RLEAPP</span><span class="tag">VLEAPP</span><span class="tag">LAVA</span><span class="tag">releases</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=digital-forensics-now-en-espanol">
-        <div class="post-card-meta">
-          <span class="date">July 25, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Digital Forensics Now Ahora Habla Español</h2>
-        <p>The Digital Forensics Now podcast now has a Spanish edition, in our own voices, built with open source AI models running locally and verified line by line by a native speaker. Para la comunidad DFIR de habla hispana.</p>
-        <div class="post-card-tags"><span class="tag">podcast</span><span class="tag">español</span><span class="tag">community</span><span class="tag">AI</span><span class="tag">Digital Forensics Now</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-07-22-astc-cython-and-bugs">
-        <div class="post-card-meta">
-          <span class="date">July 22, 2026</span>
-          <span class="card-author" data-author="Bruno Constanzo" title="More by Bruno Constanzo">Bruno Constanzo</span>
-        </div>
-        <h2>ASTC, Cython, and bugs!</h2>
-        <p>What do texture decompression, C-extensions for python, and LEAPPs have in common? Read to find out!</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">artifacts</span><span class="tag">Cython</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=feature-leapps-recent-run-history">
-        <div class="post-card-meta">
-          <span class="date">July 20, 2026</span>
-          <span class="card-author" data-author="James Habben" title="More by James Habben">James Habben</span>
-        </div>
-        <h2>Feature Highlight: Recent Run History in LAVA</h2>
-        <p>A quick look at the new opt-in LEAPPs recent run history feature and how LAVA can use it to put recent parser outputs right on the welcome screen.</p>
-        <div class="post-card-tags"><span class="tag">LAVA</span><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">RLEAPP</span><span class="tag">VLEAPP</span><span class="tag">features</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=united-ios-app-artifacts">
-        <div class="post-card-meta">
-          <span class="date">July 15, 2026</span>
-          <span class="card-author" data-author="James Habben" title="More by James Habben">James Habben</span>
-        </div>
-        <h2>A Trip Through the United iOS App</h2>
-        <p>A look at United Airlines iOS app research in iLEAPP, including where the data lived, which rabbit holes mattered, and why nearby app/plugin data can change the shape of the parser.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">artifacts</span><span class="tag">United</span><span class="tag">travel</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-07-12-be-careful-what-you-wish-for">
-        <div class="post-card-meta">
-          <span class="date">July 12, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Be Careful What You Wish For</h2>
-        <p>The genie can grant almost anything. It cannot grant you judgment. And judgment is the one thing you need in order to control it.</p>
-        <div class="post-card-tags"><span class="tag">AI</span><span class="tag">LLM</span><span class="tag">DFIR</span><span class="tag">opinion</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-07-12-ai-image-provenance">
-        <div class="post-card-meta">
-          <span class="date">July 12, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Spotting AI Generated Images in iLEAPP and ALEAPP</h2>
-        <p>iLEAPP and ALEAPP can now flag AI generated images by reading content provenance two ways, C2PA Content Credentials manifests and the IPTC Digital Source Type in XMP. Pure Python, no new dependencies, and usable today straight from the source.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">C2PA</span><span class="tag">IPTC</span><span class="tag">AI</span><span class="tag">provenance</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-07-11-the-rules-keep-changing">
-        <div class="post-card-meta">
-          <span class="date">July 11, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>The Rules Keep Changing</h2>
-        <p>The first fully LLM-generated set of artifacts lands in iLEAPP: fourteen Biome parsers built from public community research and test data, 3,668 rows of previously unparsed data on the first clean pass. If coding is now accessible to everyone, what does that mean for tooling in digital forensics?</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">Biome</span><span class="tag">LLM</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-07-08-app-coverage-analysis">
-        <div class="post-card-meta">
-          <span class="date">July 8, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>The Apps We Are Not Parsing (Yet)</h2>
-        <p>Batch LEAPP now answers a question I have wanted answered for years. Out of all the apps installed on our test devices, which ones do the LEAPPs actually parse, and which ones are we missing? One flag, one database, and a data-driven module-writing roadmap.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">LAVA</span><span class="tag">batch</span><span class="tag">coverage</span><span class="tag">tools</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-07-02-life360">
-        <div class="post-card-meta">
-          <span class="date">July 2, 2026</span>
-          <span class="card-author" data-author="Heather Charpentier" title="More by Heather Charpentier">Heather Charpentier</span>
-        </div>
-        <h2>SELECT * FROM life360 WHERE alibi = FALSE;</h2>
-        <p>A forensic analysis of the Life360 app on Android — account identifiers, Circle members, saved Places and alerts, pet trackers, drives and driving events, location history, waypoints, and battery levels, all now supported in ALEAPP.</p>
-        <div class="post-card-tags"><span class="tag">ALEAPP</span><span class="tag">Android</span><span class="tag">Life360</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=home-depot-ios-artifacts">
-        <div class="post-card-meta">
-          <span class="date">June 29, 2026</span>
-          <span class="card-author" data-author="James Habben" title="More by James Habben">James Habben</span>
-        </div>
-        <h2>Getting It Done with Home Depot iOS Artifacts</h2>
-        <p>A look at new iLEAPP parsing for the Home Depot iOS app, including account details, store preferences, searches, viewed products, shopping lists, cached location, and a few useful cache artifacts.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">artifacts</span><span class="tag">Home Depot</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-06-28-batch-leapp">
-        <div class="post-card-meta">
-          <span class="date">June 28, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Introducing Batch LEAPP</h2>
-        <p>Batch LEAPP runs any LEAPP tool across an entire folder of extractions and builds one report index that links every result, with hashing and a manifest for your case file. Here is what it does and how to get it.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">RLEAPP</span><span class="tag">VLEAPP</span><span class="tag">tools</span><span class="tag">batch</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=installing-leapps-with-homebrew">
-        <div class="post-card-meta">
-          <span class="date">June 28, 2026</span>
-          <span class="card-author" data-author="James Habben" title="More by James Habben">James Habben</span>
-        </div>
-        <h2>Installing LEAPPs and LAVA on macOS with Homebrew</h2>
-        <p>Mac users can install the LEAPPs, GLEAPP and LAVA with a few Homebrew commands from the LEAPPs tap.</p>
-        <div class="post-card-tags"><span class="tag">LEAPPs</span><span class="tag">LAVA</span><span class="tag">macOS</span><span class="tag">Homebrew</span><span class="tag">installation</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-06-26-decoding-apple-atx-images">
-        <div class="post-card-meta">
-          <span class="date">June 26, 2026</span>
-          <span class="card-author" data-author="James Habben" title="More by James Habben">James Habben</span>
-        </div>
-        <h2>Decoding Apple ATX Images in iLEAPP</h2>
-        <p>Wallpaper research led to a broader Apple image-cache problem: ATX texture files. Here is how iLEAPP now parses and decodes many of them, with a reusable parser that should be easy to port into other tools.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">images</span><span class="tag">artifacts</span><span class="tag">research</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-06-24-ios-wallpaper-springboard">
-        <div class="post-card-meta">
-          <span class="date">June 24, 2026</span>
-          <span class="card-author" data-author="James Habben" title="More by James Habben">James Habben</span>
-        </div>
-        <h2>Recovering Pre-iOS 16 Wallpaper from SpringBoard</h2>
-        <p>A quick research note on extracting older iOS wallpaper files from SpringBoard, including legacy cpbitmap conversion and JPG thumbnail handling in iLEAPP.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">iOS</span><span class="tag">SpringBoard</span><span class="tag">artifacts</span><span class="tag">media</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-06-14-how-to-write-an-ileapp-module">
-        <div class="post-card-meta">
-          <span class="date">June 14, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>How to Write an iLEAPP Module</h2>
-        <p>The LEAPPs ecosystem runs on contributions. A module is a single Python file, and this guide walks through everything: module structure, SQLite and plist parsing, timestamps, media, LAVA conversation view, the checks pull requests run, and submitting one.</p>
-        <div class="post-card-tags"><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">RLEAPP</span><span class="tag">VLEAPP</span><span class="tag">DLEAPP</span><span class="tag">contributing</span><span class="tag">development</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-06-10-leapping-with-lava">
-        <div class="post-card-meta">
-          <span class="date">June 10, 2026</span>
-          <span class="card-author" data-author="Kevin Pagano" title="More by Kevin Pagano">Kevin Pagano</span>
-        </div>
-        <h2>LEAPPing with LAVA</h2>
-        <p>LAVA is another way to view reports created out of iLEAPP, ALEAPP, RLEAPP, and VLEAPP. Here is a look at the new features that make it stand out from the HTML reporting it is set to replace.</p>
-        <div class="post-card-tags"><span class="tag">LAVA</span><span class="tag">iLEAPP</span><span class="tag">ALEAPP</span><span class="tag">RLEAPP</span><span class="tag">VLEAPP</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-06-07-website-enhancements">
-        <div class="post-card-meta">
-          <span class="date">June 7, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Website Update - Search, Better Docs, and More</h2>
-        <p>The LEAPPs website got a big update. Here is a rundown of everything that changed, from site-wide search to improved docs and a more consistent footer across every page.</p>
-        <div class="post-card-tags"><span class="tag">announcement</span><span class="tag">website</span><span class="tag">updates</span></div>
-      </a>
-      <a class="post-card" href="https://leapps.org/blog-post?post=2026-06-05-introducing-the-leapps-blog">
-        <div class="post-card-meta">
-          <span class="date">June 5, 2026</span>
-          <span class="card-author" data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span>
-        </div>
-        <h2>Introducing the LEAPPs Blog</h2>
-        <p>The LEAPPs project now has a blog — a place for artifact deep dives, tool updates, and community write-ups. Here&#x27;s how it works and how you can contribute.</p>
-        <div class="post-card-tags"><span class="tag">announcement</span><span class="tag">community</span><span class="tag">contributing</span></div>
-      </a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-12-05-so-your-tool-has-a-chatbox"><time datetime="2026-12-05">Dec 5, 2026</time><div><h3>So your tool has a chatbox. Now what?</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">LAVA</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-11-27-leapps-ai-assisted-verification-and-validation-at-scale"><time datetime="2026-11-27">Nov 27, 2026</time><div><h3>LEAPPs: AI-assisted verification &amp; validation at scale</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">LEAPPs</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-11-26-find-my-searchpartyd-in-ileapp"><time datetime="2026-11-26">Nov 26, 2026</time><div><h3>Find My in iLEAPP, building on Josh Hickman&#x27;s Lost Apples</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-11-25-tiled-app-snapshots-ios-26-27"><time datetime="2026-11-25">Nov 25, 2026</time><div><h3>Tiled App Snapshots in iOS 26 and 27</h3><span data-author="charpy4n6" title="More by charpy4n6">charpy4n6</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-11-13-kdl-and-appwalk"><time datetime="2026-11-13">Nov 13, 2026</time><div><h3>KDL and AppWalk, two tools that work with the phone itself</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">KDL</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-11-06-lava-field-guide"><time datetime="2026-11-06">Nov 6, 2026</time><div><h3>Reviewing, Tagging, and Exporting LEAPP Cases with LAVA</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">LAVA</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-10-29-chromium-file-system-survives-history"><time datetime="2026-10-29">Oct 29, 2026</time><div><h3>Clearing history does not clear Chromium&#x27;s File System storage</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">ALEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-10-23-keepsafe-android-aleapp"><time datetime="2026-10-23">Oct 23, 2026</time><div><h3>KeepSafe for Android Caught an Intruder. It Was Me.</h3><span data-author="Heather Charpentier and Alexis Brignoni" title="More by Heather Charpentier and Alexis Brignoni">Heather Charpentier and Alexis Brignoni</span></div><span class="tag">ALEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-10-23-ffs-zip-mac-times-part-two"><time datetime="2026-10-23">Oct 23, 2026</time><div><h3>Full File System extractions in Zip: MAC times, part two</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-10-20-put-ai-in-the-code-not-the-conclusions"><time datetime="2026-10-20">Oct 20, 2026</time><div><h3>DFIR Thoughts: Put AI in the code, not the conclusions</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">AI</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-10-18-dropbox-dbx-decryption-revisited"><time datetime="2026-10-18">Oct 18, 2026</time><div><h3>Dropbox DBX Decryption, Nine Years Later</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">DLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-10-03-unified-log-artifacts-ileapp-dleapp"><time datetime="2026-10-03">Oct 3, 2026</time><div><h3>Nineteen New Unified Log Artifacts for iLEAPP and DLEAPP</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=introducing-gleapp"><time datetime="2026-09-25">Sep 25, 2026</time><div><h3>Meet GLEAPP, Media Triage Built for the Backlog</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">GLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=apple-intelligence-platform-knowledge-graph"><time datetime="2026-09-23">Sep 23, 2026</time><div><h3>Reading the iPhone Knowledge Graph, and Checking Its Work</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-09-04-you-down-with-mmkv"><time datetime="2026-09-04">Sep 4, 2026</time><div><h3>You down with MMKV?</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-09-01-powerlog-timestamps-and-the-1971-clock"><time datetime="2026-09-01">Sep 1, 2026</time><div><h3>Powerlog Timestamps, Offsets, and a Clock That Thinks It&#x27;s 1971</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-08-31-the-vleapp-revival"><time datetime="2026-08-31">Aug 31, 2026</time><div><h3>The VLEAPP Revival. Reading the Whole Head Unit.</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">VLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-08-25-the-app-is-gone"><time datetime="2026-08-25">Aug 25, 2026</time><div><h3>The App Is Gone. The Story Isn&#x27;t.</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-08-10-ios-app-snapshots-seven-years-later"><time datetime="2026-08-10">Aug 10, 2026</time><div><h3>iOS App Snapshots, Seven Years Later: The Screen, the Scene, and Three Clocks</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-08-07-using-ai-effectively-in-digital-forensics"><time datetime="2026-08-07">Aug 7, 2026</time><div><h3>Using AI Effectively in Digital Forensics</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">AI</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-08-04-telegram-system-events-reference"><time datetime="2026-08-04">Aug 4, 2026</time><div><h3>Telegram System Events: The Cross-Platform Reference</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-08-04-telegram-ios-android-coverage"><time datetime="2026-08-04">Aug 4, 2026</time><div><h3>Telegram on Both Sides: New iOS and Android Coverage in iLEAPP and ALEAPP</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-08-03-android-usagestats-recent-tasks"><time datetime="2026-08-03">Aug 3, 2026</time><div><h3>Every Step You Take, Eight Years Later: Android UsageStats and Recent Tasks</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">ALEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-08-01-unified-log-predicate-reference"><time datetime="2026-08-01">Aug 1, 2026</time><div><h3>Apple Unified Log Predicates in iLEAPP: The Reference</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-07-29-apple-unified-logs"><time datetime="2026-07-29">Jul 29, 2026</time><div><h3>Extracting, Processing, and Querying Apple Unified Logs from an iOS Device</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=introducing-dleapp"><time datetime="2026-07-27">Jul 27, 2026</time><div><h3>Introducing DLEAPP</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">DLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-07-25-everybody-gets-a-release"><time datetime="2026-07-25">Jul 25, 2026</time><div><h3>Everybody Gets a Release!</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=digital-forensics-now-en-espanol"><time datetime="2026-07-25">Jul 25, 2026</time><div><h3>Digital Forensics Now Ahora Habla Español</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">podcast</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-07-22-astc-cython-and-bugs"><time datetime="2026-07-22">Jul 22, 2026</time><div><h3>ASTC, Cython, and bugs!</h3><span data-author="Bruno Constanzo" title="More by Bruno Constanzo">Bruno Constanzo</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=feature-leapps-recent-run-history"><time datetime="2026-07-20">Jul 20, 2026</time><div><h3>Feature Highlight: Recent Run History in LAVA</h3><span data-author="James Habben" title="More by James Habben">James Habben</span></div><span class="tag">LAVA</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=united-ios-app-artifacts"><time datetime="2026-07-15">Jul 15, 2026</time><div><h3>A Trip Through the United iOS App</h3><span data-author="James Habben" title="More by James Habben">James Habben</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-07-12-be-careful-what-you-wish-for"><time datetime="2026-07-12">Jul 12, 2026</time><div><h3>Be Careful What You Wish For</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">AI</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-07-12-ai-image-provenance"><time datetime="2026-07-12">Jul 12, 2026</time><div><h3>Spotting AI Generated Images in iLEAPP and ALEAPP</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-07-11-the-rules-keep-changing"><time datetime="2026-07-11">Jul 11, 2026</time><div><h3>The Rules Keep Changing</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-07-08-app-coverage-analysis"><time datetime="2026-07-08">Jul 8, 2026</time><div><h3>The Apps We Are Not Parsing (Yet)</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-07-02-life360"><time datetime="2026-07-02">Jul 2, 2026</time><div><h3>SELECT * FROM life360 WHERE alibi = FALSE;</h3><span data-author="Heather Charpentier" title="More by Heather Charpentier">Heather Charpentier</span></div><span class="tag">ALEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=home-depot-ios-artifacts"><time datetime="2026-06-29">Jun 29, 2026</time><div><h3>Getting It Done with Home Depot iOS Artifacts</h3><span data-author="James Habben" title="More by James Habben">James Habben</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-06-28-batch-leapp"><time datetime="2026-06-28">Jun 28, 2026</time><div><h3>Introducing Batch LEAPP</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=installing-leapps-with-homebrew"><time datetime="2026-06-28">Jun 28, 2026</time><div><h3>Installing LEAPPs and LAVA on macOS with Homebrew</h3><span data-author="James Habben" title="More by James Habben">James Habben</span></div><span class="tag">LEAPPs</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-06-26-decoding-apple-atx-images"><time datetime="2026-06-26">Jun 26, 2026</time><div><h3>Decoding Apple ATX Images in iLEAPP</h3><span data-author="James Habben" title="More by James Habben">James Habben</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-06-24-ios-wallpaper-springboard"><time datetime="2026-06-24">Jun 24, 2026</time><div><h3>Recovering Pre-iOS 16 Wallpaper from SpringBoard</h3><span data-author="James Habben" title="More by James Habben">James Habben</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-06-14-how-to-write-an-ileapp-module"><time datetime="2026-06-14">Jun 14, 2026</time><div><h3>How to Write an iLEAPP Module</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">iLEAPP</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-06-10-leapping-with-lava"><time datetime="2026-06-10">Jun 10, 2026</time><div><h3>LEAPPing with LAVA</h3><span data-author="Kevin Pagano" title="More by Kevin Pagano">Kevin Pagano</span></div><span class="tag">LAVA</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-06-07-website-enhancements"><time datetime="2026-06-07">Jun 7, 2026</time><div><h3>Website Update - Search, Better Docs, and More</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">announcement</span></a>
+      <a class="postrow" href="https://leapps.org/blog-post?post=2026-06-05-introducing-the-leapps-blog"><time datetime="2026-06-05">Jun 5, 2026</time><div><h3>Introducing the LEAPPs Blog</h3><span data-author="Alexis Brignoni" title="More by Alexis Brignoni">Alexis Brignoni</span></div><span class="tag">announcement</span></a>
       <!-- END post cards -->
     </div>
-  </main>
+  <div class="pager" hidden><button type="button" class="prev">Previous</button><span></span><button type="button" class="next">Next</button></div>
+  <div class="blogfoot"><a class="underline" href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer">RSS feed</a><a class="underline" href="/mailing">Get posts by email</a><a class="underline" href="/blog-post?post=2026-06-05-introducing-the-leapps-blog">How to contribute a post</a><a class="underline" href="https://github.com/abrignoni/leapps-website/tree/main/blog/posts" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav class="flinks" aria-label="Site pages"><a href="/about">About</a><a href="/releases">Releases</a><a href="/releases#section-launcher">LEAPP Launcher</a><a href="/#lava">LAVA</a><a href="/probes">Probes</a><a href="/device-tools">Device tools</a><a href="/artifacts">Artifacts</a><a href="/docs">Docs</a><a href="/stats">Stats</a><a href="/changelog">Changelog</a><a href="/blog" aria-current="page">Blog</a><a href="/guides">Guides</a><a href="/resources">Resources</a><a href="/designs">Design reviews</a><a href="/scoreboard">Scoreboard</a><a href="/about#contributors">Contributors</a><a href="/about#translators">Translators</a><a href="/#faq">FAQ</a><a href="/#mentions">Featured</a><a href="/mailing">Mailing list</a><a href="/releases#code-signing-policy">Code signing policy</a></nav>
+  <div class="flinks"><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer">RSS</a></div>
+  <p class="legal">© 2026 LEAPPs. Free tools, built by the community. LEAPPs under MIT, LAVA is freeware.</p>
+</div></footer>
+<button type="button" class="totop" aria-label="Back to top"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m-6 6 6-6 6 6"/></svg></button>
+<dialog id="search" aria-labelledby="search-title"><div class="inner">
+  <div class="dialogtitle"><h2 id="search-title">Search LEAPPs</h2><button type="button" class="close">Close</button></div>
+  <div class="searchbox"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search artifacts, posts and pages" aria-label="Search artifacts, posts and pages" autocomplete="off" spellcheck="false"></div>
+  <div class="examples">Try <button type="button">WhatsApp</button><button type="button">sms.db</button><button type="button">Find My</button><button type="button">Chrome</button></div>
+  <div class="results" hidden><p role="status"></p><div class="matches"></div><a class="deeper" href="/artifacts"></a></div>
+</div></dialog>
+<script src="/js/field.js?v=20261215"></script>
+<script>
+(function () {
+  const { esc, norm, terms, postUrl, shortDate } = window.Field;
+  const $ = id => document.getElementById(id);
+  const PAGE_SIZE = 10, list = $('post-list'), pager = document.querySelector('.pager');
+  let posts = [], page = 1;
 
-    <footer class="lp-footer">
-    <div class="lp-footer-inner">
-      <div class="lp-footer-brand">
-        <a href="https://leapps.org/" class="lp-footer-wordmark">LEAPPs</a>
-        <p class="lp-footer-tagline">Free, open-source digital forensics tools for practitioners worldwide.</p>
-        <div class="lp-footer-connect">Connect</div>
-        <div class="lp-footer-social">
-          <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ti ti-brand-github"></i></a>
-          <a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ti ti-brand-discord"></i></a>
-          <a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
-          <a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
-          <a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed"><i class="ti ti-rss"></i></a>
-        </div>
-      </div>
-      <div class="lp-footer-cols">
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Explore</div>
-          <a href="https://leapps.org/releases">Releases</a>
-          <a href="https://leapps.org/probes">Probes</a>
-          <a href="https://leapps.org/device-tools">Device Tools</a>
-          <a href="https://leapps.org/artifacts">Artifacts</a>
-          <a href="https://leapps.org/docs">Docs</a>
-          <a href="https://leapps.org/changelog">Changelog</a>
-          <a href="https://leapps.org/stats">Stats</a>
-          <a href="https://leapps.org/releases#code-signing-policy">Code signing policy</a>
-        </div>
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Community</div>
-          <a href="https://leapps.org/blog">Blog</a>
-          <a href="https://leapps.org/scoreboard">Scoreboard</a>
-          <a href="https://leapps.org/resources">Resources</a>
-          <a href="https://leapps.org/designs">Design Reviews</a>
-          <a href="https://leapps.org/guides">Guides</a>
-          <a href="https://leapps.org/mailing">Mailing List</a>
-          <a href="https://leapps.org/about">About</a>
-        </div>
-      </div>
-    </div>
-    <div class="lp-footer-bottom">
-      <span>© 2026 LEAPPs · Free tools · LEAPPs under MIT · LAVA is freeware</span>
-      <span>Built by the community</span>
-    </div>
-  </footer>
-</div>
+  // Shareable filters: /blog?tag=X&author=Y&q=Z
+  const params = new URLSearchParams(location.search);
+  const state = { tag: params.get('tag') || '', author: params.get('author') || '', q: (params.get('q') || '').trim() };
+  $('query').value = state.q;
+  function syncUrl() {
+    const p = new URLSearchParams();
+    Object.entries(state).forEach(([k, v]) => { if (v) p.set(k, v); });
+    const qs = p.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+  }
 
-  <script>
-    const yrEl = document.getElementById('yr'); if (yrEl) yrEl.textContent = new Date().getFullYear();
+  // "A and B" is one byline and two authors. The full byline works as a filter too.
+  const writers = p => String(p.author || '').split(' and ');
+  const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 
-    const WORKER = 'https://leapps-api.4n6-198.workers.dev';
+  // The same markup cards_block() in scripts/generate_blog_index.py writes.
+  const row = p => `<a class="postrow" href="${postUrl(p.slug)}"><time datetime="${esc(p.date)}">${shortDate(p.date)}</time><div><h3>${esc(p.title)}</h3><span data-author="${esc(p.author)}" title="More by ${esc(p.author)}">${esc(p.author)}</span></div><span class="tag">${esc(p.pinned ? 'Pinned' : (p.tags || [])[0] || 'LEAPPs')}</span></a>`;
 
-    function formatDate(iso) {
-      const d = new Date(iso + 'T00:00:00');
-      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  function fill(sel, label, names, counts, current) {
+    if (current && !names.some(n => same(n, current))) names.push(current);
+    sel.innerHTML = `<option value="">${label}</option>` + names.map(n => `<option value="${esc(n)}">${esc(n)}${counts[n.toLowerCase()] ? ` (${counts[n.toLowerCase()]})` : ''}</option>`).join('');
+    sel.value = names.find(n => same(n, current)) || '';
+  }
+  function tally(values) {
+    const counts = {}, names = [];
+    values.forEach(v => { const k = v.toLowerCase(); if (!counts[k]) { counts[k] = 0; names.push(v); } counts[k]++; });
+    return [names.sort((a, b) => a.localeCompare(b)), counts];
+  }
+  function draw() {
+    const words = terms(state.q);
+    const found = posts.filter(p => (!state.tag || (p.tags || []).some(t => same(t, state.tag)))
+      && (!state.author || same(p.author, state.author) || writers(p).some(w => same(w, state.author)))
+      && (!state.q || (words.length && words.every(w => p.find.includes(w)))));
+    const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+    page = Math.min(page, pages);
+    const filtered = state.tag || state.author || state.q;
+    $('blogcount').innerHTML = `${found.length} post${found.length === 1 ? '' : 's'}${filtered ? '<button type="button">Clear filters</button>' : ''}`;
+    list.innerHTML = found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(row).join('') || '<p class="empty">No posts match those filters.</p>';
+    pager.hidden = pages === 1;
+    pager.querySelector('span').textContent = `Page ${page} of ${pages}`;
+    pager.querySelector('.prev').disabled = page <= 1;
+    pager.querySelector('.next').disabled = page >= pages;
+  }
+  function change(patch) {
+    Object.assign(state, patch);
+    page = 1;
+    syncUrl();
+    draw();
+  }
+  $('query').addEventListener('input', e => change({ q: e.target.value.trim() }));
+  $('topic').addEventListener('change', e => change({ tag: e.target.value }));
+  $('writer').addEventListener('change', e => change({ author: e.target.value }));
+  $('blogcount').addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    $('query').value = $('topic').value = $('writer').value = '';
+    change({ tag: '', author: '', q: '' });
+    $('query').focus();
+  });
+  // A click on the author name filters by that author; the rest of the row opens the post.
+  list.addEventListener('click', e => {
+    const el = e.target.closest('[data-author]');
+    if (!el || !posts.length || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const author = el.dataset.author;
+    if (![...$('writer').options].some(o => same(o.value, author))) $('writer').add(new Option(author, author));
+    $('writer').value = author;
+    change({ author });
+    if (window.gtag) window.gtag('event', 'author_filter', { author });
+  });
+  pager.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    page += b.classList.contains('next') ? 1 : -1;
+    draw();
+    $('posts').scrollIntoView({ block: 'start', behavior: 'instant' });
+    const first = list.querySelector('a');
+    if (first) first.focus({ preventScroll: true });
+  });
+
+  (async function load() {
+    try {
+      const res = await fetch('/blog/posts/index.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      posts = data.sort((a, b) => !!b.pinned - !!a.pinned || b.date.localeCompare(a.date));
+      posts.forEach(p => { p.find = [p.title, p.author, p.excerpt, ...(p.tags || [])].map(norm).join(' '); });
+      fill($('topic'), 'All topics', ...tally(posts.flatMap(p => p.tags || [])), state.tag);
+      fill($('writer'), 'All authors', ...tally(posts.flatMap(writers)), state.author);
+      draw();
+    } catch (err) {
+      // The generated rows stay on the page, so the archive still works without the filters.
+      $('blogcount').innerHTML = 'The filters could not load. The full list is below.';
+      console.error('Blog index error:', err);
     }
-
-    function slugToUrl(slug) {
-      return `https://leapps.org/blog-post?post=${encodeURIComponent(slug)}`;
-    }
-
-    const PAGE_SIZE = 8;
-    let allPosts = [], activeTag = null, activeAuthor = null, visibleCount = PAGE_SIZE;
-    // shareable filters: /blog?tag=X&author=Y
-    {
-      const params = new URLSearchParams(window.location.search);
-      activeTag = params.get('tag') || null;
-      activeAuthor = params.get('author') || null;
-    }
-    function syncFilterUrl() {
-      const params = new URLSearchParams();
-      if (activeTag) params.set('tag', activeTag);
-      if (activeAuthor) params.set('author', activeAuthor);
-      const qs = params.toString();
-      history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
-    }
-
-    function postCard(post) {
-      return `<a class="post-card" href="${slugToUrl(post.slug)}">
-        <div class="post-card-meta">
-          <span class="date">${formatDate(post.date)}</span>
-          <span class="card-author" data-author="${post.author.replace(/\"/g,'&quot;')}" title="More by ${post.author}">${post.author}</span>
-          ${post.pinned ? `<span class="pin-badge">Pinned</span>` : ''}
-        </div>
-        <h2>${post.title}</h2>
-        <p>${post.excerpt}</p>
-        ${post.tags && post.tags.length ? `<div class="post-card-tags">${post.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
-      </a>`;
-    }
-
-    function renderPosts() {
-      const container = document.getElementById('post-list');
-      let filtered = activeTag ? allPosts.filter(p => p.tags && p.tags.includes(activeTag)) : allPosts;
-      if (activeAuthor) filtered = filtered.filter(p => p.author === activeAuthor);
-      const slice = filtered.slice(0, visibleCount);
-
-      if (!filtered.length) {
-        container.innerHTML = `<div class="state-msg"><div class="icon"><i class="ti ti-filter-off"></i></div>No posts match that filter.</div>`;
-        return;
-      }
-
-      const cards = slice.map(postCard).join('');
-      const loadMore = filtered.length > visibleCount
-        ? `<button class="lp-load-more" id="load-more-btn">Load more (${filtered.length - visibleCount} remaining)</button>`
-        : '';
-      container.innerHTML = cards + loadMore;
-
-      const btn = document.getElementById('load-more-btn');
-      if (btn) btn.addEventListener('click', () => { visibleCount += PAGE_SIZE; renderPosts(); });
-    }
-
-    function buildTagFilter(posts) {
-      const tagCounts = {};
-      posts.forEach(p => (p.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
-      const tags = Object.keys(tagCounts).sort();
-      if (!tags.length) return;
-
-      const filterEl = document.getElementById('tag-filter');
-      filterEl.style.display = 'flex';
-
-      const select = document.createElement('select');
-      select.className = 'lp-filter-select';
-
-      const allOpt = document.createElement('option');
-      allOpt.value = '';
-      allOpt.textContent = 'All posts';
-      select.appendChild(allOpt);
-
-      tags.forEach(tag => {
-        const opt = document.createElement('option');
-        opt.value = tag;
-        opt.textContent = `${tag} (${tagCounts[tag]})`;
-        select.appendChild(opt);
-      });
-
-      select.value = activeTag || '';
-      select.addEventListener('change', () => {
-        activeTag = select.value || null;
-        visibleCount = PAGE_SIZE;
-        syncFilterUrl();
-        renderPosts();
-      });
-
-      filterEl.appendChild(select);
-
-      // author dropdown
-      const authorCounts = {};
-      posts.forEach(p => { if (p.author) authorCounts[p.author] = (authorCounts[p.author] || 0) + 1; });
-      const authors = Object.keys(authorCounts).sort();
-      if (authors.length > 1) {
-        const aSelect = document.createElement('select');
-        aSelect.className = 'lp-filter-select';
-        const aAll = document.createElement('option');
-        aAll.value = '';
-        aAll.textContent = 'All authors';
-        aSelect.appendChild(aAll);
-        authors.forEach(a => {
-          const opt = document.createElement('option');
-          opt.value = a;
-          opt.textContent = `${a} (${authorCounts[a]})`;
-          aSelect.appendChild(opt);
-        });
-        aSelect.value = activeAuthor || '';
-        aSelect.addEventListener('change', () => {
-          activeAuthor = aSelect.value || null;
-          visibleCount = PAGE_SIZE;
-          syncFilterUrl();
-          renderPosts();
-        });
-        filterEl.appendChild(aSelect);
-        window.__authorSelect = aSelect;
-      }
-    }
-
-    // clicking an author on a card filters by that author (card is a link, so intercept)
-    document.getElementById('post-list').addEventListener('click', (e) => {
-      const el = e.target.closest('.card-author');
-      if (!el) return;
-      e.preventDefault();
-      e.stopPropagation();
-      activeAuthor = el.getAttribute('data-author');
-      if (window.__authorSelect) window.__authorSelect.value = activeAuthor;
-      visibleCount = PAGE_SIZE;
-      syncFilterUrl();
-      renderPosts();
-      if (window.gtag) window.gtag('event', 'author_filter', { author: activeAuthor });
-    });
-
-    async function loadPosts() {
-      const container = document.getElementById('post-list');
-      try {
-        const res = await fetch(`/blog/posts/index.json`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const posts = await res.json();
-
-        if (!posts.length) {
-          container.innerHTML = `<div class="state-msg"><div class="icon"><i class="ti ti-pencil-off"></i></div>No posts yet.</div>`;
-          return;
-        }
-
-        allPosts = posts.sort((a, b) => {
-          if (a.pinned && !b.pinned) return -1;
-          if (!a.pinned && b.pinned) return 1;
-          return b.date.localeCompare(a.date);
-        });
-        buildTagFilter(allPosts);
-        renderPosts();
-      } catch (err) {
-        container.innerHTML = `
-          <div class="state-msg">
-            <div class="icon"><i class="ti ti-alert-triangle"></i></div>
-            Failed to load posts. <a href="https://github.com/abrignoni/leapps-website/tree/main/blog/posts" target="_blank" rel="noopener noreferrer" style="color: var(--gold-text)">View on GitHub</a>
-          </div>`;
-        console.error('Blog index error:', err);
-      }
-    }
-
-    loadPosts();
-
-    // Mobile menu
-    const hamburger = document.getElementById('lp-hamburger');
-    const mobileMenu = document.getElementById('lp-mobile-menu');
-    hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
-    function closeMobileMenu() { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }
-    document.addEventListener('click', e => { if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMobileMenu(); });
-  </script>
-  <script>
-    (function(){
-      var btn=document.getElementById('lp-theme-toggle');
-      var icon=document.getElementById('lp-theme-icon');
-      var t=localStorage.getItem('lp-theme')||'dark';
-      function apply(theme){
-        document.documentElement.setAttribute('data-theme',theme);
-        icon.className=theme==='light'?'ti ti-moon':'ti ti-sun';
-      }
-      apply(t);
-      btn.addEventListener('click',function(){t=t==='dark'?'light':'dark';localStorage.setItem('lp-theme',t);apply(t);});
-    })();
-  </script>
-  <script>
-    // Footer active state
-    (function() {
-      var path = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-      document.querySelectorAll('.lp-footer-col a').forEach(function(a) {
-        var href = a.getAttribute('href') || '';
-        var ap = href.replace(/https:\/\/leapps\.org/, '').replace(/\/+$/, '') || '/';
-        if (ap === path) { a.style.color = 'var(--gold-text)'; a.setAttribute('aria-current', 'page'); }
-      });
-    })();
-  </script>
-  <script>
-    // Back to top button
-    (function() {
-      var btn = document.createElement('button');
-      btn.setAttribute('aria-label', 'Back to top');
-      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
-      btn.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;width:48px;height:48px;background:#F5C020;color:#0E0E0E;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s,background .2s;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.4);';
-      document.body.appendChild(btn);
-      function getScrollTop() { return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0; }
-      function onScroll() {
-        if (getScrollTop() > 200) { btn.style.opacity='1'; btn.style.pointerEvents='auto'; }
-        else { btn.style.opacity='0'; btn.style.pointerEvents='none'; }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.addEventListener('scroll', onScroll, { passive: true });
-      btn.addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
-        document.body.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-      btn.addEventListener('mouseover', function() { btn.style.background='#D4A010'; });
-      btn.addEventListener('mouseout', function() { btn.style.background='#F5C020'; });
-    })();
-  </script>
-  <script>
-    // Site search
-    (function() {
-      const WORKER = 'https://leapps-api.4n6-198.workers.dev';
-      const TOOLS = [
-        { id: 'ileapp', name: 'iLEAPP', repo: 'abrignoni/iLEAPP' },
-        { id: 'aleapp', name: 'ALEAPP', repo: 'abrignoni/ALEAPP' },
-        { id: 'rleapp', name: 'RLEAPP', repo: 'abrignoni/RLEAPP' },
-        { id: 'vleapp', name: 'VLEAPP', repo: 'abrignoni/VLEAPP' },
-        { id: 'dleapp', name: 'DLEAPP', repo: 'abrignoni/DLEAPP' },
-      ];
-      let cache = null, loading = false;
-
-      window.getData = async function getData() {
-        if (cache) return cache;
-        if (loading) return null;
-        loading = true;
-        try {
-          const [blogRes, pagesRes, ...artifactRess] = await Promise.all([
-            fetch(`/blog/posts/index.json`).then(r => r.ok ? r.json() : []),
-            fetch(`/search-index.json`).then(r => r.ok ? r.json() : []),
-            ...TOOLS.map(t => fetch(`${WORKER}/repos/${t.repo}/contents/scripts/artifacts`).then(r => r.ok ? r.json() : []).then(files => ({ tool: t, files })))
-          ]);
-          const posts = Array.isArray(blogRes) ? blogRes : [];
-          const pages = Array.isArray(pagesRes) ? pagesRes : [];
-          const artifacts = [];
-          artifactRess.forEach(({ tool, files }) => {
-            if (!Array.isArray(files)) return;
-            files.filter(f => f.name.endsWith('.py') && f.name !== '__init__.py').forEach(f => {
-              artifacts.push({ name: f.name.replace('.py', '').replace(/_/g, ' '), tool: tool.name, url: `https://leapps.org/artifacts?q=${encodeURIComponent(f.name.replace(/\.py$/, ""))}` });
-            });
-          });
-          cache = { posts, artifacts, pages };
-        } catch(e) { cache = { posts: [], artifacts: [], pages: [] }; }
-        loading = false;
-        return cache;
-      }
-
-      function renderResults(query, data) {
-        const q = query.toLowerCase().trim();
-        const el = document.getElementById('lp-search-results');
-        if (!q) { el.style.display = 'none'; return; }
-
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 5);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-
-        if (!posts.length && !arts.length && !pages.length) {
-          el.innerHTML = '<div class="lp-search-empty">No results found.</div>';
-          el.style.display = 'block';
-          return;
-        }
-
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => {
-            html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`;
-          });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => {
-            html += `<a class="lp-search-item" href="${a.url}">${a.name} <span class="lp-search-badge">${a.tool}</span></a>`;
-          });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => {
-            html += `<a class="lp-search-item" href="${p.url}">${p.title} <span class="lp-search-badge">${p.page}</span></a>`;
-          });
-        }
-        el.innerHTML = html;
-        el.style.display = 'block';
-      }
-
-      const input = document.getElementById('lp-search-input');
-      const results = document.getElementById('lp-search-results');
-      if (!input) return;
-
-      let debounce;
-      input.addEventListener('input', async () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }, 200);
-      });
-      input.addEventListener('focus', async () => {
-        if (input.value.length > 1) {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }
-        // Prefetch on first focus
-        getData();
-      });
-      document.addEventListener('click', e => {
-        if (!document.getElementById('lp-search-wrap')?.contains(e.target)) {
-          results.style.display = 'none';
-        }
-      });
-    })();
-  </script>
-  <script>
-    // Mobile search
-    (function() {
-      const input = document.getElementById('lp-mobile-search-input');
-      const results = document.getElementById('lp-mobile-search-results');
-      if (!input) return;
-      let debounce;
-      input.addEventListener('input', () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderMobileResults(input.value, data);
-        }, 200);
-      });
-      function renderMobileResults(query, data) {
-        const q = query.toLowerCase().trim();
-        if (!q) { results.style.display = 'none'; return; }
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 4);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        if (!posts.length && !arts.length && !pages.length) {
-          results.innerHTML = '<div class="lp-search-empty" style="padding:.75rem;color:var(--muted);font-family:var(--font-mono);font-size:.75rem;text-align:center;">No results found.</div>';
-          results.style.display = 'block'; return;
-        }
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => { html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`; });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => { html += `<a class="lp-search-item" href="${a.url}">${a.name}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${a.tool}</span></a>`; });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => { html += `<a class="lp-search-item" href="${p.url}">${p.title}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${p.page}</span></a>`; });
-        }
-        results.innerHTML = html;
-        results.style.display = 'block';
-      }
-    })();
-  </script>
-  <script src="/analytics.js?v=20261123" defer></script>
+  })();
+})();
+</script>
+<script src="/analytics.js?v=20261123" defer></script>
 </body>
 </html>
