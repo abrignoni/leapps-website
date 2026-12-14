@@ -99,6 +99,8 @@ em { font-style: italic; }
 .filters button { font-size: .96rem; color: var(--muted); font-weight: 600; line-height: 2.1; }
 .filters button[aria-pressed=true], .filters button:hover { box-shadow: 0 2px var(--accent); color: var(--accent); }
 .list { border-top: 1px solid var(--rule); }
+.alsotools { color: var(--muted); padding-top: 1.3rem; }
+.alsotools a { color: var(--ink); font-weight: 600; }
 .row { display: grid; grid-template-columns: 22% 19% 1fr auto; gap: .8rem; align-items: center; border-bottom: 1px solid var(--stroke); padding: 1.14rem 0; }
 .name { display: flex; align-items: center; gap: 1rem; font-weight: 700; letter-spacing: -.033em; font-size: 1.36rem; }
 .os { font-weight: 600; }
