@@ -1,6 +1,5 @@
-/* Field guide: the look of the homepage, the artifact catalog, the blog and its posts.
-   These four pages load this file instead of global.css. The other pages still use global.css.
-   Bump the ?v= token on all four pages when this file or js/field.js changes. */
+/* Field guide: the look every page shares. The pages that keep their own inline styles also load
+   field-pages.css. Bump the ?v= token on every page when this file or js/field.js changes. */
 
 /* Type */
 @font-face { font-family: 'DM Sans'; src: url(/fonts/DMSans-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
@@ -21,7 +20,7 @@
   --sans: 'DM Sans', Arial, sans-serif;
   --serif: 'Newsreader', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  /* Names from global.css that the consent banner and some posts use. */
+  /* Older names that the consent banner, some posts and the pages' inline styles use. */
   --surface: var(--panel); --surface2: var(--over); --border: var(--stroke); --text: var(--ink);
   --off-black: var(--bg); --gold: var(--accent); --gold-dk: var(--accent); --gold-text: var(--accent); --on-gold: var(--on-accent);
   --font-head: var(--sans); --font-body: var(--sans); --font-mono: var(--mono);
@@ -141,6 +140,8 @@ em { font-style: italic; }
 .traits p { color: var(--muted); font-size: .97rem; line-height: 1.55; }
 .faq-item { border-top: 1px solid var(--stroke); }
 .faq-item:last-child { border-bottom: 1px solid var(--stroke); }
+/* Hidden until Find opens them, but their borders would still stack up as a thick line. */
+.faq-item[hidden] { border: 0; }
 .faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1.5rem; text-align: left; padding: 1.05rem 0; font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; }
 .faq-trigger::after, .entry summary::after { content: ''; flex: none; width: 16px; height: 16px; background: linear-gradient(var(--accent), var(--accent)) center / 16px 1.6px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 1.6px 16px no-repeat; }
 .faq-trigger[aria-expanded=true]::after, .entry[open] > summary::after { background-size: 16px 1.6px, 0 0; }

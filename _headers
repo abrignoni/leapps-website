@@ -26,3 +26,11 @@
 # Shared stylesheet — 1 hour, so cross-page navigation reuses it.
 /css/*
   Cache-Control: public, max-age=3600
+
+# Shared script: 1 hour, the same as the stylesheets.
+/js/*
+  Cache-Control: public, max-age=3600
+
+# Fonts: 30 days. Use a new file name when a font changes.
+/fonts/*
+  Cache-Control: public, max-age=2592000

@@ -161,3 +161,9 @@ main .lp-tool-nav .lp-tool-pill { color: var(--ink); }
 main .lp-principles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 main .lp-submit-cta { margin-bottom: 2.8rem; }
 @media (max-width: 768px) { main .lp-sidebar-links { gap: .1rem 1.3rem; } }
+main :is(.lp-latest-badge, .lp-cl-latest) { background: none; }
+main .lp-contrib-tag-lang { background: none; }
+:root[data-theme=dark] .rank-legend .rank-card:last-child .rank-card-title { color: #f0607b; }
+:root[data-theme=dark] { --rank-6-text: #f0607b; }
+main .lp-status-sep { color: var(--muted); }
+main .lp-sidebar .lp-sidebar-links a i { color: var(--muted); }
