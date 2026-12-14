@@ -214,6 +214,16 @@
   }
   $$('dialog .close').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 
+  // ── Printing ─────────────────────────────────────────────────────────────
+  // Closed "Details and limits" blocks would not print: open them, then put back.
+  let opened = [];
+  window.addEventListener('beforeprint', () => {
+    const shut = $$('.lp-more:not([open])');
+    shut.forEach(d => { d.open = true; });
+    opened = opened.concat(shut);
+  });
+  window.addEventListener('afterprint', () => { opened.forEach(d => { d.open = false; }); opened = []; });
+
   // ── Back to top ──────────────────────────────────────────────────────────
   const up = $('.totop');
   const onScroll = () => up.classList.toggle('on', window.scrollY > 600);
