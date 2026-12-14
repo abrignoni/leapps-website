@@ -660,7 +660,7 @@
           <ul>
             <li>It never writes to the image.</li>
             <li><strong>Locked volumes:</strong> it opens BitLocker and encrypted APFS with the password or recovery key. Without one, it reports the volume as locked.</li>
-            <li>It recovers deleted files from YAFFS2, JFFS2 and UBIFS. If part of a file is gone, it refuses that file.</li>
+            <li>It can recover deleted files from YAFFS2, JFFS2 and UBIFS. If part of a file is gone, it refuses that file.</li>
             <li>It does not read Lx01.</li>
           </ul>
         </div>
@@ -780,6 +780,7 @@
           <h3>Know before you use it</h3>
           <ul>
             <li>It does not join <code>SegmentTemplate</code> DASH streams, encrypted media tracks, or items from an encrypted index without its key.</li>
+            <li>A joined file can be incomplete. Check the result reported for each item.</li>
             <li>A video the app already cleared from the cache is gone.</li>
             <li>It writes only to your output folder and a temporary copy of the index database.</li>
           </ul>
@@ -827,7 +828,7 @@
       <div class="lp-about-box lp-about-short">
         <div>
           <h3>What it does</h3>
-          <p>Chrome on Android can cache video in pieces that will not play on their own. This lists every cache entry and rebuilds that video as regular MP4 files.</p>
+          <p>Chrome on Android can cache video in pieces that will not play on their own. This lists every cache entry and rebuilds what it can of that video as regular MP4 files.</p>
           <ul>
             <li>Shows each entry's URL, HTTP status, content type and times</li>
             <li>Copies the video and audio samples exactly as stored</li>

@@ -445,7 +445,7 @@
       <div class="lp-about-box lp-about-short">
         <div>
           <h3>What it does</h3>
-          <p>An Android app that logs what you do on a test phone, and when: taps, typed text, screens, incoming messages and calls. Use the log as known data to build and check a parser.</p>
+          <p>An Android app that logs what you do on a test phone, and when: taps, typed text and screens in the apps you pick. Use the log as known data to build and check a parser.</p>
           <ul>
             <li>Rules for 13 apps, including WhatsApp, Signal, Telegram and Snapchat. You can teach it others</li>
             <li>A screenshot each time you tap MARK (Android 11 or later)</li>
@@ -456,6 +456,7 @@
           <h3>Know before you use it</h3>
           <ul>
             <li><strong>Test phones only. Never install it on an evidence device.</strong> It records typed text and screens in the apps you pick, plus System UI and Settings.</li>
+            <li>Incoming messages and calls are logged from their notifications, plus messages that arrive in a chat you have open. Do not treat the log as a complete record of what arrived.</li>
             <li>The log shows if a row was changed, but rows cut off the end can go unnoticed. Write down the latest row hash and compare it later.</li>
             <li>It is not on Google Play. Check the APK's hash and signer before you install it. Both are covered in the details below.</li>
           </ul>
@@ -504,7 +505,7 @@
       <div class="lp-about-box lp-about-short">
         <div>
           <h3>What it does</h3>
-          <p>Runs on your computer and walks an Android app screen by screen, saving a screenshot and the text of each one. Every run gets a hash-chained log, a transcript and a PDF report.</p>
+          <p>Runs on your computer and walks an Android app screen by screen, saving a screenshot and the text the app reported for each one. Every run gets a hash-chained log, a transcript and a PDF report.</p>
           <ul>
             <li>Profiles for 14 apps, including WhatsApp, Signal and Telegram, say who sent each message. You can teach it others</li>
             <li>Has a four-step window and a command line</li>
