@@ -746,14 +746,7 @@
       }
     }
 
-    Promise.all(tools.map(fetchReleases)).then(() => {
-      if (window.location.hash) {
-        const target = document.querySelector(window.location.hash);
-        if (target) {
-          setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 100);
-        }
-      }
-    });
+    window.Field.holdSection(Promise.all(tools.map(fetchReleases)));
 
     // Copy-to-clipboard for the Homebrew install commands
     document.querySelectorAll('.lp-brew-copy').forEach(btn => {

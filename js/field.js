@@ -35,7 +35,32 @@
     const d = new Date(iso + 'T00:00:00');
     return isNaN(d) ? String(iso || '') : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
   };
-  window.Field = { API, TOOLS, RESEARCH, esc, norm, terms, stem, postUrl, moduleUrl, shortDate };
+
+  // Release lists arrive one at a time and push the page down. Keep the section named in the
+  // address in place until they are all in, unless the reader has started moving around.
+  function holdSection(done) {
+    let hold = true;
+    const release = () => { hold = false; };
+    const jump = () => {
+      const el = hold && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el) el.scrollIntoView({ behavior: 'instant' });
+    };
+    const again = () => { hold = true; jump(); };
+    const moves = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
+    moves.forEach(m => window.addEventListener(m, release, { passive: true }));
+    window.addEventListener('hashchange', again);
+    const size = new ResizeObserver(jump);
+    size.observe(document.querySelector('main'));
+    jump();
+    done.then(() => setTimeout(() => {
+      jump();
+      size.disconnect();
+      window.removeEventListener('hashchange', again);
+      moves.forEach(m => window.removeEventListener(m, release));
+    }, 300));
+  }
+
+  window.Field = { API, TOOLS, RESEARCH, esc, norm, terms, stem, postUrl, moduleUrl, shortDate, holdSection };
 
   // ── Theme ────────────────────────────────────────────────────────────────
   // The head script sets data-theme before the first paint. This handles the switch.
