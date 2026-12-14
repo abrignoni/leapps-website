@@ -138,6 +138,8 @@
   }
   let wait;
   $('.find').addEventListener('click', openSearch);
+  // A search field uses Escape to clear itself first, so close the window here.
+  $('#search').addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); $('#search').close(); } });
   field.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(search, 120); });
   field.addEventListener('keydown', async e => {
     if (e.key !== 'Enter' || !field.value.trim()) return;

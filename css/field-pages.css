@@ -1,0 +1,163 @@
+/* Field guide: the 13 pages that keep their own inline styles (releases, probes, device tools, docs,
+   stats, changelog, about, guides, mailing, resources, scoreboard, design reviews, 404).
+   Loaded after field.css and after each page's <style>, so a rule here sets the shared look
+   and the page's own rules keep its layout. Bump the ?v= token on those pages when it changes. */
+
+/* Tool and rank colors, from each tool's brand palette. The -rgb twin feeds rgba(). */
+:root {
+  --color-lava-text: #0D5F90;
+  --color-kdl-text: #A82C28;
+  --color-launcher-text: #11655B;
+  --color-ileapp-text: #B70005;
+  --color-aleapp-text: #2A660D;
+  --color-rleapp-text: #79510A;
+  --color-vleapp-text: #545A65;
+  --color-dleapp-text: #7B34B9;
+  --color-gleapp-text: #8D470D;
+  --color-probes-text: #425D74;
+  --rank-1-text: #385E77;
+  --rank-2-text: #2F5C8B;
+  --rank-3-text: #79458E;
+  --rank-4-text: #6E560E;
+  --rank-5-text: #8B471B;
+  --rank-6-text: #A12E44;
+  --color-lang-text: #303A6A;
+  --color-ileapp: #C90005; --color-ileapp-rgb: 201,0,5;
+  --color-aleapp: #398A11; --color-aleapp-rgb: 57,138,17;
+  --color-rleapp: #FDA915; --color-rleapp-rgb: 253,169,21;
+  --color-vleapp: #69717E; --color-vleapp-rgb: 105,113,126;
+  --color-dleapp: #933EDC; --color-dleapp-rgb: 147,62,220;
+  --color-gleapp: #A4530F; --color-gleapp-rgb: 164,83,15;
+  --color-launcher: #1B8F80; --color-launcher-rgb: 27,143,128;
+  --color-probes: #46627A; --color-probes-rgb: 70,98,122;
+}
+:root[data-theme=dark] {
+  --color-ileapp: #F5161F; --color-ileapp-rgb: 245,22,31;
+  --color-aleapp: #6FD127; --color-aleapp-rgb: 111,209,39;
+  --color-rleapp: #FDEC30; --color-rleapp-rgb: 253,236,48;
+  --color-vleapp: #27CFFC; --color-vleapp-rgb: 39,207,252;
+  --color-dleapp: #CF7BFB; --color-dleapp-rgb: 207,123,251;
+  --color-gleapp: #FD9B41; --color-gleapp-rgb: 253,155,65;
+  --color-lava: #0F6CA4; --color-lava-rgb: 15,108,164;
+  --color-lava-text: #5AB0E6;
+  --color-kdl-text: #EC6A66;
+  --color-launcher: #2FD6BE; --color-launcher-rgb: 47,214,190;
+  --color-launcher-text: var(--color-launcher);
+  --color-probes: #8FA9BF; --color-probes-rgb: 143,169,191;
+  --rank-1: #6CB4E4;
+  --rank-2: #4A90D9;
+  --rank-3: #9B59B6;
+  --rank-4: #F5C020;
+  --rank-5: #E8762D;
+  --rank-6: #E0405E;
+  --color-ileapp-text: #FF5A60;
+  --color-aleapp-text: var(--color-aleapp);
+  --color-rleapp-text: var(--color-rleapp);
+  --color-vleapp-text: var(--color-vleapp);
+  --color-dleapp-text: var(--color-dleapp);
+  --color-gleapp-text: var(--color-gleapp);
+  --color-probes-text: var(--color-probes);
+  --rank-1-text: var(--rank-1);
+  --rank-2-text: var(--rank-2);
+  --rank-3-text: #B57AD0;
+  --rank-4-text: var(--rank-4);
+  --rank-5-text: var(--rank-5);
+  --rank-6-text: var(--rank-6);
+  --color-lang-text: #A9B4E8;
+}
+
+/* Page frame */
+:where(main, main *) { margin: 0; padding: 0; }
+:where(main) p { line-height: 1.6; }
+.lp-header, .lp-page-header { padding: 2.8rem 0 2.5rem; border-bottom: 1px solid var(--rule); background: none; overflow: visible; }
+.lp-header::before, .lp-header::after, .lp-page-header::before, .lp-page-header::after { display: none; }
+.lp-header-inner, .lp-page-header-inner { width: min(87%, 80rem); max-width: none; margin-inline: auto; padding: 0; }
+.lp-eyebrow, .lp-section-label { display: block; font: 400 .86rem/1.5 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .085em; margin: 0 0 .55rem; }
+.lp-header h1, .lp-page-header h1 { font: 400 clamp(3rem, 5vw, 4.7rem)/1.04 var(--serif); letter-spacing: -.039em; margin: 0 0 1rem; color: var(--ink); }
+.lp-header p, .lp-page-header p { font-size: 1.14rem; line-height: 1.5; color: var(--soft); max-width: 46rem; margin: 0; text-wrap: pretty; }
+.lp-main, .lp-docs-wrap, .lp-wrap { width: min(87%, 80rem); max-width: none; margin-inline: auto; padding-inline: 0; }
+.lp-main h2, .lp-section-title { font: 700 1.9rem/1.15 var(--sans); letter-spacing: -.033em; color: var(--ink); }
+.lp-main h3 { letter-spacing: -.02em; }
+.lp-updated { font: 400 .86rem/1.5 var(--mono); color: var(--muted); margin-top: .9rem; }
+
+/* Buttons */
+.lp-btn-primary, .lp-dl-btn { border-radius: 5px; font-weight: 600; }
+.lp-btn-outline { border-radius: 5px; font-weight: 600; border-color: var(--input-line); }
+main .lp-btn-primary:hover { background: var(--ink); color: var(--bg) !important; }
+
+/* Surfaces: thin rules and flat panels */
+.lp-tool-pill { border: 0; border-radius: 0; background: none; padding: .2rem 0; font: 600 .96rem var(--sans); color: var(--ink); text-decoration: none; }
+.lp-tool-pill:hover { color: var(--accent); background: none; }
+.lp-tool-nav { gap: .5rem 1.6rem; margin-top: 1.6rem; }
+
+/* Page colors that are too light on the light theme. */
+[data-theme="light"] .lp-output-badge.html { color: #2C6075; }
+[data-theme="light"] .lp-output-badge.tsv { color: #4F5F1B; }
+[data-theme="light"] .lp-output-badge.kml { color: #8B471B; }
+[data-theme="light"] .lp-code span.st { color: #4F5F1B; }
+[data-theme="light"] .lp-cl-tool.batch, [data-theme="light"] .lp-latest-chip-tool.batch,
+[data-theme="light"] .lp-tool-card-batch .lp-tool-tag, [data-theme="light"] .lp-tool-card-batch .lp-tool-name { color: #11655B; }
+[data-theme="light"] .lp-tool-card-batch .lp-tool-link, [data-theme="light"] .lp-dl-btn-batch { color: #11655B !important; }
+[data-theme="light"] .lp-cl-tool.appwalk, [data-theme="light"] .lp-latest-chip-tool.appwalk { color: #13645C; }
+[data-theme="light"] .lp-tool-desc, [data-theme="light"] .lp-prose-section p,
+[data-theme="light"] .breadcrumb .sep, [data-theme="light"] .lp-status-sep { color: var(--muted); }
+[data-theme="light"] .lp-dl-daily, [data-theme="light"] .lp-dl-summary-num { color: var(--text) !important; }
+[data-theme="light"] .pos-num.pos-1 { color: var(--accent); }
+[data-theme="light"] .pos-num.pos-2 { color: #5F5F5F; }
+[data-theme="light"] .pos-num.pos-3 { color: #8B471B; }
+/* Inline links need more than color to stand out from light theme body text. */
+[data-theme="light"] main :is(p, li, td, .lp-faq-answer, .lp-install-note, .post-subscribe-alt) > a:not([class]):not(nav a, .lp-sidebar-links a, .breadcrumb a) { text-decoration: underline !important; }
+/* A selected control needs a visible edge, not only a change of hue. */
+[data-theme="light"] :is(.lp-filter-btn.active, .lp-os-btn.active, .lp-sb-tool-btn.active, .lp-tool-btn.active, .lp-dl-toggle button.active, .lp-picker button.active) { border-color: currentColor !important; }
+[data-theme="light"] :is(.lp-tab.active, .lp-page-nav-inner a.active) { border-bottom-color: currentColor !important; }
+[data-theme="light"] .lp-show-more:hover { opacity: 1; text-decoration: underline; }
+[data-theme="light"] .lp-footer-col a[aria-current="page"] { text-decoration: underline; }
+/* Small controls keep a 24px touch target on phones. */
+@media (max-width: 768px) {
+  body :is(.lp-paths-toggle, .lp-show-more, .lp-drill-btn, .lp-share-btn, .lp-cl-link) { min-height: 24px; min-width: 24px; }
+}
+
+/* Shared components */
+main .lp-tool-pill, main .lp-tool-pill[data-tool] { color: var(--ink); }
+main .lp-tool-pill:hover { color: var(--accent); }
+main .lp-sidebar-title { font: 400 .86rem/1.5 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .085em; margin-bottom: .5rem; }
+main .lp-sidebar-links { gap: 0; }
+main .lp-sidebar-links a, main .lp-sidebar-links a[data-tool] { border: 0; padding: .5rem 0; font-size: .96rem; font-weight: 600; color: var(--ink); background: none; }
+main .lp-sidebar-links a[data-tool] i, main .lp-sidebar-links i { color: var(--muted); }
+main .lp-sidebar-links a:hover, main .lp-sidebar-links a:hover i { color: var(--accent); background: none; }
+main .lp-about-box h3 { color: var(--ink); font-size: 1.05rem; }
+main .lp-tool-platform { color: var(--muted); }
+main .lp-code { background: var(--panel); border-left-width: 1px; border-color: var(--stroke); border-radius: 4px; color: var(--ink); }
+main .lp-tool-logo-inline { border-radius: 22%; }
+main .lp-dl-btn.primary, main .lp-asset-btn.primary { border-radius: 4px; }
+main .lp-asset-btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg) !important; }
+main .lp-about-box p + p { margin-top: .75rem; }
+
+/* Grids drawn with 1px gaps: the cells carry the lines, so an unfilled last row stays empty */
+main :is(.lp-guide-grid, .lp-principles, .lp-mentions-grid, .lp-latest-row, .lp-metric-grid, .lp-chart-grid, .lp-dl-summary, .rank-legend, .lp-review-meta, .lp-review-grid) { background: none; border-color: transparent; }
+main :is(.lp-guide-grid, .lp-principles, .lp-mentions-grid, .lp-latest-row, .lp-metric-grid, .lp-chart-grid, .lp-dl-summary, .rank-legend, .lp-review-meta, .lp-review-grid) > * { box-shadow: 0 0 0 1px var(--stroke); }
+
+/* Reading width */
+main .lp-prose-section p { max-width: 46rem; font-size: 1.03rem; line-height: 1.65; }
+
+/* Page by page */
+main .lp-header-inner { text-align: left; }
+main .lp-perks { justify-content: flex-start; }
+main .lp-note { text-align: left; }
+main .lp-form-wrap { max-width: 46rem; padding: 1.2rem; background: #fff; border-radius: 4px; }
+main .lp-page-nav { background: var(--bg); }
+main .lp-page-nav-inner { width: min(87%, 80rem); max-width: none; margin-inline: auto; padding-inline: 0; gap: 2rem; justify-content: flex-start; }
+main .lp-page-nav-inner a { padding-inline: 0; font-weight: 600; color: var(--ink); }
+main .lp-page-nav-inner a.active { color: var(--accent); }
+main .lp-404 { width: min(87%, 80rem); margin-inline: auto; align-items: flex-start; text-align: left; padding: 5rem 0 6rem; }
+main .lp-404::before { display: none; }
+main .lp-404 h1 { font: 400 clamp(3.3rem, 5.5vw, 5.3rem)/1.04 var(--serif); letter-spacing: -.039em; }
+main .lp-404 p { margin: 0 0 2rem; font-size: 1.14rem; color: var(--soft); max-width: 34rem; }
+main .lp-404-links, main .lp-404-quick { justify-content: flex-start; }
+main .lp-latest-row > * { display: flex; flex-direction: column; flex: 1 1 9rem; }
+main .lp-latest-chip-tool { min-height: 0; }
+main .lp-latest-chip { white-space: normal; }
+main .lp-tool-nav .lp-tool-pill { color: var(--ink); }
+main .lp-principles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+main .lp-submit-cta { margin-bottom: 2.8rem; }
+@media (max-width: 768px) { main .lp-sidebar-links { gap: .1rem 1.3rem; } }

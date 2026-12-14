@@ -124,6 +124,10 @@
 
       try {
         const res = await fetch(`/blog/posts/${encodeURIComponent(slug)}.md`);
+        if (res.status === 404) {
+          container.innerHTML = '<p class="empty">Post not found. <a class="underline" href="/blog">See all posts</a></p>';
+          return;
+        }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const raw = await res.text();
 

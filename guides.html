@@ -24,51 +24,49 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
   <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/logos/leapps-favicon-512.png" />
-  <meta name="theme-color" content="#F5C020" />
+  <meta name="theme-color" content="#11191F" />
   <meta name="author" content="Alexis Brignoni" />
   <meta name="google-site-verification" content="4NRgfrYq66eJKZVReVwQNbH_cyJI4bLQXXnrm8WuW9A" />
   <link rel="canonical" href="https://leapps.org/guides" />
   <link rel="alternate" type="application/rss+xml" title="LEAPPs Blog" href="https://leapps-api.4n6-198.workers.dev/blog/feed" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <link rel="stylesheet" href="/css/global.css?v=20261214" />
+  <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/field.css?v=20261215" />
     <style>
 .lp-header { padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
-.lp-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(245,192,32,.06) 0%, transparent 70%); pointer-events: none; }
+.lp-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 100% at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent) 0%, transparent 70%); pointer-events: none; }
 .lp-header-inner { max-width: 1000px; margin: 0 auto; }
-.lp-eyebrow { display: inline-block; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 1rem; }
-.lp-header h1 { font-family: var(--font-head); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; text-transform: uppercase; line-height: .95; margin-bottom: 1rem; }
+.lp-eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 0.84rem;   color: var(--gold-text); margin-bottom: 1rem; }
+.lp-header h1 {  font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700;  line-height: .95; margin-bottom: 1rem; }
 .lp-header h1 span { color: var(--gold-text); }
 .lp-header p { color: var(--muted); font-size: 1rem; max-width: 620px; line-height: 1.7; }
 .lp-wrap { max-width: 1000px; margin: 0 auto; padding: 3.5rem 2rem 6rem; }
 .lp-gsection { margin-bottom: 3.5rem; }
 .lp-gsection:last-child { margin-bottom: 0; }
-.lp-gsection-label { display: flex; align-items: center; gap: .5rem; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-bottom: .5rem; }
-.lp-gsection-desc { color: var(--muted); font-size: .88rem; line-height: 1.65; margin-bottom: 1.5rem; max-width: 620px; }
+.lp-gsection-label { display: flex; align-items: center; gap: .5rem;  font-size: 0.84rem;   color: var(--gold-text); margin-bottom: .5rem; }
+.lp-gsection-desc { color: var(--muted); font-size: 0.96rem; line-height: 1.65; margin-bottom: 1.5rem; max-width: 620px; }
 .lp-guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
 .lp-guide-card { background: var(--surface); padding: 1.5rem; display: flex; flex-direction: column; }
 .lp-guide-icon { font-size: 1.5rem; color: var(--gold-text); margin-bottom: .85rem; }
-.lp-guide-kicker { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
-.lp-guide-title { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--text); margin-bottom: .5rem; line-height: 1.2; }
-.lp-guide-desc { color: var(--muted); font-size: .87rem; line-height: 1.6; margin-bottom: 1rem; flex: 1; }
-.lp-guide-meta { display: flex; flex-wrap: wrap; gap: .75rem; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--muted); margin-bottom: 1rem; }
+.lp-guide-kicker {  font-size: 0.84rem;   color: var(--muted); margin-bottom: .4rem; }
+.lp-guide-title {  font-size: 1.2rem; font-weight: 700;   color: var(--text); margin-bottom: .5rem; line-height: 1.2; }
+.lp-guide-desc { color: var(--muted); font-size: 0.96rem; line-height: 1.6; margin-bottom: 1rem; flex: 1; }
+.lp-guide-meta { display: flex; flex-wrap: wrap; gap: .75rem;  font-size: 0.84rem;  color: var(--muted); margin-bottom: 1rem; }
 .lp-guide-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-.lp-guide-btn { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; padding: .45rem .9rem; border: 1px solid var(--border); color: var(--muted); text-decoration: none !important; transition: border-color .2s, color .2s, background .2s; }
+.lp-guide-btn { display: inline-flex; align-items: center; gap: .4rem;  font-size: 0.84rem;  padding: .45rem .9rem; border: 1px solid var(--border); color: var(--muted); text-decoration: none !important; transition: border-color .2s, color .2s, background .2s; }
 .lp-guide-btn:hover { border-color: var(--gold); color: var(--gold-text); }
 .lp-guide-btn.primary { background: var(--gold); border-color: var(--gold); color: var(--on-gold) !important; }
 .lp-guide-btn.primary:hover { background: var(--gold-dk); border-color: var(--gold-dk); }
-.lp-guide-dl { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); margin-left: .1rem; }
+.lp-guide-dl {  font-size: 0.84rem; color: var(--muted); margin-left: .1rem; }
 .lp-guide-btn.primary .lp-guide-dl { color: inherit; }
 .lp-guide-card.community { background: var(--off-black); }
-[data-theme="light"] .lp-guide-card.community { background: #EFECE5; }
+[data-theme="light"] .lp-guide-card.community { background: var(--code); }
 @media (max-width: 480px) {
   .lp-guide-grid { grid-template-columns: minmax(0, 1fr); }
 }
   </style>
-  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('lp-theme') || 'dark');</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -83,280 +81,174 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="/css/field-pages.css?v=20261215" />
+  <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
 </head>
 <body>
-<a class="lp-skip-link" href="#main">Skip to content</a>
-<div id="lp-root">
-
-  <nav class="lp-nav">
-    <a href="https://leapps.org" class="lp-nav-logo">LEAPPs</a>
-    <ul class="lp-nav-links">
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Tools <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#tools"><i class="ti ti-layout-grid" aria-hidden="true"></i>All Tools</a>
-          <a href="https://leapps.org#lava"><i class="ti ti-eye" aria-hidden="true"></i>LAVA</a>
-          <a href="https://leapps.org/releases#section-launcher"><i class="ti ti-rocket" aria-hidden="true"></i>LEAPP Launcher</a>
-          <a href="https://leapps.org/releases"><i class="ti ti-download" aria-hidden="true"></i>Releases</a>
-          <a href="https://leapps.org/probes"><i class="ti ti-zoom-scan" aria-hidden="true"></i>Probes</a>
-          <a href="https://leapps.org/device-tools"><i class="ti ti-device-mobile" aria-hidden="true"></i>Device Tools</a>
-          <a href="https://leapps.org/artifacts"><i class="ti ti-database" aria-hidden="true"></i>Artifacts</a>
-          <a href="https://leapps.org/docs"><i class="ti ti-book" aria-hidden="true"></i>Docs</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/stats">Stats</a></li>
-      <li><a href="https://leapps.org/changelog">Changelog</a></li>
-      <li class="lp-nav-dropdown">
-        <div class="lp-nav-dropdown-trigger">Community <i class="ti ti-chevron-down lp-chev" aria-hidden="true"></i></div>
-        <div class="lp-nav-dropdown-menu">
-          <a href="https://leapps.org#faq"><i class="ti ti-help-circle" aria-hidden="true"></i>FAQ</a>
-          <a href="https://leapps.org#mentions"><i class="ti ti-award" aria-hidden="true"></i>Featured</a>
-          <a href="https://leapps.org/about#contributors"><i class="ti ti-users" aria-hidden="true"></i>Contributors</a>
-          <a href="https://leapps.org/scoreboard"><i class="ti ti-trophy" aria-hidden="true"></i>Scoreboard</a>
-          <a href="https://leapps.org/mailing"><i class="ti ti-mail" aria-hidden="true"></i>Mailing List</a>
-          <a href="https://leapps.org/designs"><i class="ti ti-notes" aria-hidden="true"></i>Design Reviews</a>
-          <a href="https://leapps.org/guides" class="active"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>Guides</a>
-          <a href="https://leapps.org/resources"><i class="ti ti-books" aria-hidden="true"></i>Resources</a>
-        </div>
-      </li>
-      <li><a href="https://leapps.org/blog">Blog</a></li>
-      <li><a href="https://leapps.org/about">About</a></li>
-      <li><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-    </ul>
-    <div class="lp-search-wrap" id="lp-search-wrap">
-      <svg class="lp-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-search-input" id="lp-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-search-results" id="lp-search-results"></div>
-    </div>
-    <a href="https://leapps.org/releases" class="lp-nav-cta">Download</a>
-    <button class="lp-theme-toggle" id="lp-theme-toggle" aria-label="Toggle theme"><i class="ti ti-sun" id="lp-theme-icon" aria-hidden="true"></i></button>
-    <button class="lp-hamburger" id="lp-hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="lp-mobile-menu" id="lp-mobile-menu">
-    <div class="lp-mobile-search">
-      <svg class="lp-mobile-search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="lp-mobile-search-input" id="lp-mobile-search-input" type="text" placeholder="Search artifacts, posts…" autocomplete="off" />
-      <div class="lp-mobile-search-results" id="lp-mobile-search-results"></div>
-    </div>
-
-    <details class="lp-mm-group">
-      <summary>Tools</summary>
-      <a href="https://leapps.org#tools" onclick="closeMobileMenu()">All Tools</a>
-      <a href="https://leapps.org#lava" onclick="closeMobileMenu()">LAVA</a>
-      <a href="https://leapps.org/releases#section-launcher" onclick="closeMobileMenu()">LEAPP Launcher</a>
-      <a href="https://leapps.org/releases" onclick="closeMobileMenu()">Releases</a>
-      <a href="https://leapps.org/probes" onclick="closeMobileMenu()">Probes</a>
-      <a href="https://leapps.org/device-tools" onclick="closeMobileMenu()">Device Tools</a>
-      <a href="https://leapps.org/artifacts" onclick="closeMobileMenu()">Artifacts</a>
-      <a href="https://leapps.org/docs" onclick="closeMobileMenu()">Docs</a>
-    </details>
-    <a href="https://leapps.org/stats" onclick="closeMobileMenu()">Stats</a>
-    <a href="https://leapps.org/changelog" onclick="closeMobileMenu()">Changelog</a>
-    <details class="lp-mm-group">
-      <summary>Community</summary>
-      <a href="https://leapps.org#faq" onclick="closeMobileMenu()">FAQ</a>
-      <a href="https://leapps.org#mentions" onclick="closeMobileMenu()">Featured</a>
-      <a href="https://leapps.org/about#contributors" onclick="closeMobileMenu()">Contributors</a>
-      <a href="https://leapps.org/scoreboard" onclick="closeMobileMenu()">Scoreboard</a>
-      <a href="https://leapps.org/mailing" onclick="closeMobileMenu()">Mailing List</a>
-      <a href="https://leapps.org/designs" onclick="closeMobileMenu()">Design Reviews</a>
-      <a href="https://leapps.org/guides" onclick="closeMobileMenu()">Guides</a>
-      <a href="https://leapps.org/resources" onclick="closeMobileMenu()">Resources</a>
-    </details>
-    <a href="https://leapps.org/blog" onclick="closeMobileMenu()">Blog</a>
-    <a href="https://leapps.org/about" onclick="closeMobileMenu()">About</a>
-    <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()">GitHub</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav id="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#tools">Tools</a><a href="/artifacts">Artifacts</a><a href="/blog">Blog</a><a href="/docs">Docs</a><a href="/about#contributors">Community</a><a class="menu-only" href="/releases">Releases</a><a class="menu-only" href="/stats">Stats</a><a class="menu-only" href="/changelog">Changelog</a><a class="menu-only" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <a class="gh" href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <button type="button" class="find"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> Search</button>
+  <button type="button" class="theme-switch" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.5 4.5l2 2m11 11 2 2m-15 0 2-2m11-11 2-2"/></g><path class="moon" d="M20.3 14a8.74 8.74 0 0 1-10.5-11A9.1 9.1 0 1 0 20.3 14Z"/></svg></button>
+  <button type="button" class="menu" aria-label="Open menu" aria-controls="mainnav" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1">
+<header class="lp-header">
+  <div class="lp-header-inner">
+    <span class="lp-eyebrow">Community · Guides</span>
+    <h1>LEAPPs <em>guides</em></h1>
+    <p>Downloadable guides for the LEAPPs tools — field guides for specific artifact types, contributor guides for writing your own modules, and walkthroughs from the wider forensics community. All free, all PDF.</p>
   </div>
+</header>
 
-  <!-- HEADER -->
-  <main id="main" tabindex="-1">
-  <header class="lp-header">
-    <div class="lp-header-inner">
-      <span class="lp-eyebrow">Community · Guides</span>
-      <h1>LEAPPs <span>Guides</span></h1>
-      <p>Downloadable guides for the LEAPPs tools — field guides for specific artifact types, contributor guides for writing your own modules, and walkthroughs from the wider forensics community. All free, all PDF.</p>
+<div class="lp-wrap">
+
+  <!-- FIRST-PARTY GUIDES -->
+  <section class="lp-gsection">
+    <div class="lp-gsection-label"><i class="ti ti-file-type-pdf"></i> LEAPPs Guides</div>
+    <p class="lp-gsection-desc">Written and maintained by the LEAPPs project. Download counts are shown live on the <a href="/stats" style="color: var(--gold-text);text-decoration:none;">stats page</a>.</p>
+    <div class="lp-guide-grid" id="leapps-guides">
+
+      <div class="lp-guide-card">
+        <div class="lp-guide-icon"><i class="ti ti-search"></i></div>
+        <div class="lp-guide-kicker">Field Guide · iLEAPP</div>
+        <div class="lp-guide-title">Apple Unified Logs</div>
+        <div class="lp-guide-desc">Extracting, processing, and querying Apple Unified Logs from an iOS device — capturing a sysdiagnose, converting the logarchive, and running predicate queries against the results in iLEAPP and LAVA.</div>
+        <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF · 10 pages</span><span data-guide-size="apple-unified-logs-ileapp-field-guide.pdf"></span><span><i class="ti ti-calendar"></i> August 2026</span></div>
+        <div class="lp-guide-actions">
+          <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/apple-unified-logs-ileapp-field-guide.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="apple-unified-logs-ileapp-field-guide.pdf"></span></a>
+          <a class="lp-guide-btn" href="/blog-post?post=2026-07-29-apple-unified-logs"><i class="ti ti-article"></i> Read the post</a>
+        </div>
+      </div>
+
+      <div class="lp-guide-card">
+        <div class="lp-guide-icon"><i class="ti ti-list-search"></i></div>
+        <div class="lp-guide-kicker">Reference · iLEAPP</div>
+        <div class="lp-guide-title">Apple Unified Log Predicates</div>
+        <div class="lp-guide-desc">Every Unified Log message predicate iLEAPP searches for, artifact by artifact: the processes involved, the iOS versions each pattern was observed on, the research that documented them, and the caveats that keep you honest.</div>
+        <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF · 17 pages</span><span data-guide-size="apple-unified-logs-predicate-reference.pdf"></span><span><i class="ti ti-calendar"></i> August 2026</span></div>
+        <div class="lp-guide-actions">
+          <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/apple-unified-logs-predicate-reference.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="apple-unified-logs-predicate-reference.pdf"></span></a>
+          <a class="lp-guide-btn" href="/blog-post?post=2026-08-01-unified-log-predicate-reference"><i class="ti ti-article"></i> Read the post</a>
+        </div>
+      </div>
+
+      <div class="lp-guide-card">
+        <div class="lp-guide-icon"><i class="ti ti-brand-telegram"></i></div>
+        <div class="lp-guide-kicker">Reference · iLEAPP &amp; ALEAPP</div>
+        <div class="lp-guide-title">Telegram System Events</div>
+        <div class="lp-guide-desc">Every system event Telegram can record in a chat, on both iOS and Android: what each one means, what the two clients call it (the names differ between the two clients), the constructors behind them, and which ones the LEAPPs parsers decode in detail.</div>
+        <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF · 9 pages</span><span data-guide-size="telegram-system-events-reference.pdf"></span><span><i class="ti ti-calendar"></i> November 2026</span></div>
+        <div class="lp-guide-actions">
+          <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/telegram-system-events-reference.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="telegram-system-events-reference.pdf"></span></a>
+          <a class="lp-guide-btn" href="/blog-post?post=2026-08-04-telegram-system-events-reference"><i class="ti ti-article"></i> Read the post</a>
+        </div>
+      </div>
+
+      <div class="lp-guide-card">
+        <div class="lp-guide-icon"><i class="ti ti-puzzle"></i></div>
+        <div class="lp-guide-kicker">Contributor Guide · All tools</div>
+        <div class="lp-guide-title">iLEAPP Module Contributor Guide</div>
+        <div class="lp-guide-desc">Write your own artifact module: module structure and the v2 header, SQLite and plist parsing, timestamp handling, media, LAVA output including conversation view, the checks pull requests run, and submitting the pull request. Uses iLEAPP as the reference. ALEAPP, RLEAPP, VLEAPP, and DLEAPP share the same module format.</div>
+        <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF · 13 pages</span><span data-guide-size="ileapp-module-contributor-guide.pdf"></span><span><i class="ti ti-calendar"></i> September 2026</span></div>
+        <div class="lp-guide-actions">
+          <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/ileapp-module-contributor-guide.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="ileapp-module-contributor-guide.pdf"></span></a>
+          <a class="lp-guide-btn" href="/blog-post?post=2026-06-14-how-to-write-an-ileapp-module"><i class="ti ti-article"></i> Read the post</a>
+        </div>
+      </div>
+
+      <div class="lp-guide-card">
+        <div class="lp-guide-icon"><i class="ti ti-binary-tree"></i></div>
+        <div class="lp-guide-kicker">User Manual &middot; regfprobe</div>
+        <div class="lp-guide-title">regfprobe User Manual</div>
+        <div class="lp-guide-desc">Reading Windows registry hives offline with regfprobe: opening hives and the hives inside an E01, the banner that says how far to trust a hive, search, the timeline, exports, HTML reports, the Interpreted column, key profiles and the command line. It covers regfprobe after 0.2.1: the report, profiles and dark mode come in the next release. The screenshots use a made-up demo hive.</div>
+        <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF &middot; 17 pages</span><span data-guide-size="regfprobe-user-manual.pdf"></span><span><i class="ti ti-calendar"></i> November 2026</span></div>
+        <div class="lp-guide-actions">
+          <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/regfprobe-user-manual.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="regfprobe-user-manual.pdf"></span></a>
+          <a class="lp-guide-btn" href="/probes#section-regfprobe"><i class="ti ti-zoom-scan"></i> Get regfprobe</a>
+        </div>
+      </div>
+
+      <div class="lp-guide-card">
+        <div class="lp-guide-icon"><i class="ti ti-tags"></i></div>
+        <div class="lp-guide-kicker">Field Guide &middot; LAVA</div>
+        <div class="lp-guide-title">LAVA Field Guide</div>
+        <div class="lp-guide-desc">Reviewing, tagging and exporting LEAPP cases with LAVA: opening a case, filters and the time window, conversations, the Timeline, Find in all artifacts, tagging, the QC sample, and exports for sharing or for withholding privileged rows from a reviewer. It covers LAVA 2026.1.0.</div>
+        <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF &middot; 13 pages</span><span data-guide-size="lava-field-guide.pdf"></span><span><i class="ti ti-calendar"></i> November 2026</span></div>
+        <div class="lp-guide-actions">
+          <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/lava-field-guide.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="lava-field-guide.pdf"></span></a>
+          <a class="lp-guide-btn" href="/blog-post?post=2026-11-06-lava-field-guide"><i class="ti ti-article"></i> Read the post</a>
+        </div>
+      </div>
+
     </div>
-  </header>
+  </section>
 
-  <div class="lp-wrap">
+  <!-- COMMUNITY GUIDES -->
+  <section class="lp-gsection">
+    <div class="lp-gsection-label"><i class="ti ti-users"></i> Community Guides</div>
+    <p class="lp-gsection-desc">Written by others in the DFIR community and hosted on their own sites. Thank you to everyone who documents these tools.</p>
+    <div class="lp-guide-grid">
 
-    <!-- FIRST-PARTY GUIDES -->
-    <section class="lp-gsection">
-      <div class="lp-gsection-label"><i class="ti ti-file-type-pdf"></i> LEAPPs Guides</div>
-      <p class="lp-gsection-desc">Written and maintained by the LEAPPs project. Download counts are shown live on the <a href="https://leapps.org/stats" style="color: var(--gold-text);text-decoration:none;">stats page</a>.</p>
-      <div class="lp-guide-grid" id="leapps-guides">
-
-        <div class="lp-guide-card">
-          <div class="lp-guide-icon"><i class="ti ti-search"></i></div>
-          <div class="lp-guide-kicker">Field Guide · iLEAPP</div>
-          <div class="lp-guide-title">Apple Unified Logs</div>
-          <div class="lp-guide-desc">Extracting, processing, and querying Apple Unified Logs from an iOS device — capturing a sysdiagnose, converting the logarchive, and running predicate queries against the results in iLEAPP and LAVA.</div>
-          <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF · 10 pages</span><span data-guide-size="apple-unified-logs-ileapp-field-guide.pdf"></span><span><i class="ti ti-calendar"></i> August 2026</span></div>
-          <div class="lp-guide-actions">
-            <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/apple-unified-logs-ileapp-field-guide.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="apple-unified-logs-ileapp-field-guide.pdf"></span></a>
-            <a class="lp-guide-btn" href="https://leapps.org/blog-post?post=2026-07-29-apple-unified-logs"><i class="ti ti-article"></i> Read the post</a>
-          </div>
-        </div>
-
-        <div class="lp-guide-card">
-          <div class="lp-guide-icon"><i class="ti ti-list-search"></i></div>
-          <div class="lp-guide-kicker">Reference · iLEAPP</div>
-          <div class="lp-guide-title">Apple Unified Log Predicates</div>
-          <div class="lp-guide-desc">Every Unified Log message predicate iLEAPP searches for, artifact by artifact: the processes involved, the iOS versions each pattern was observed on, the research that documented them, and the caveats that keep you honest.</div>
-          <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF · 17 pages</span><span data-guide-size="apple-unified-logs-predicate-reference.pdf"></span><span><i class="ti ti-calendar"></i> August 2026</span></div>
-          <div class="lp-guide-actions">
-            <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/apple-unified-logs-predicate-reference.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="apple-unified-logs-predicate-reference.pdf"></span></a>
-            <a class="lp-guide-btn" href="https://leapps.org/blog-post?post=2026-08-01-unified-log-predicate-reference"><i class="ti ti-article"></i> Read the post</a>
-          </div>
-        </div>
-
-        <div class="lp-guide-card">
-          <div class="lp-guide-icon"><i class="ti ti-brand-telegram"></i></div>
-          <div class="lp-guide-kicker">Reference · iLEAPP &amp; ALEAPP</div>
-          <div class="lp-guide-title">Telegram System Events</div>
-          <div class="lp-guide-desc">Every system event Telegram can record in a chat, on both iOS and Android: what each one means, what the two clients call it (the names differ between the two clients), the constructors behind them, and which ones the LEAPPs parsers decode in detail.</div>
-          <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF · 9 pages</span><span data-guide-size="telegram-system-events-reference.pdf"></span><span><i class="ti ti-calendar"></i> November 2026</span></div>
-          <div class="lp-guide-actions">
-            <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/telegram-system-events-reference.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="telegram-system-events-reference.pdf"></span></a>
-            <a class="lp-guide-btn" href="https://leapps.org/blog-post?post=2026-08-04-telegram-system-events-reference"><i class="ti ti-article"></i> Read the post</a>
-          </div>
-        </div>
-
-        <div class="lp-guide-card">
-          <div class="lp-guide-icon"><i class="ti ti-puzzle"></i></div>
-          <div class="lp-guide-kicker">Contributor Guide · All tools</div>
-          <div class="lp-guide-title">iLEAPP Module Contributor Guide</div>
-          <div class="lp-guide-desc">Write your own artifact module: module structure and the v2 header, SQLite and plist parsing, timestamp handling, media, LAVA output including conversation view, the checks pull requests run, and submitting the pull request. Uses iLEAPP as the reference. ALEAPP, RLEAPP, VLEAPP, and DLEAPP share the same module format.</div>
-          <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF · 13 pages</span><span data-guide-size="ileapp-module-contributor-guide.pdf"></span><span><i class="ti ti-calendar"></i> September 2026</span></div>
-          <div class="lp-guide-actions">
-            <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/ileapp-module-contributor-guide.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="ileapp-module-contributor-guide.pdf"></span></a>
-            <a class="lp-guide-btn" href="https://leapps.org/blog-post?post=2026-06-14-how-to-write-an-ileapp-module"><i class="ti ti-article"></i> Read the post</a>
-          </div>
-        </div>
-
-        <div class="lp-guide-card">
-          <div class="lp-guide-icon"><i class="ti ti-binary-tree"></i></div>
-          <div class="lp-guide-kicker">User Manual &middot; regfprobe</div>
-          <div class="lp-guide-title">regfprobe User Manual</div>
-          <div class="lp-guide-desc">Reading Windows registry hives offline with regfprobe: opening hives and the hives inside an E01, the banner that says how far to trust a hive, search, the timeline, exports, HTML reports, the Interpreted column, key profiles and the command line. It covers regfprobe after 0.2.1: the report, profiles and dark mode come in the next release. The screenshots use a made-up demo hive.</div>
-          <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF &middot; 17 pages</span><span data-guide-size="regfprobe-user-manual.pdf"></span><span><i class="ti ti-calendar"></i> November 2026</span></div>
-          <div class="lp-guide-actions">
-            <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/regfprobe-user-manual.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="regfprobe-user-manual.pdf"></span></a>
-            <a class="lp-guide-btn" href="https://leapps.org/probes#section-regfprobe"><i class="ti ti-zoom-scan"></i> Get regfprobe</a>
-          </div>
-        </div>
-
-        <div class="lp-guide-card">
-          <div class="lp-guide-icon"><i class="ti ti-tags"></i></div>
-          <div class="lp-guide-kicker">Field Guide &middot; LAVA</div>
-          <div class="lp-guide-title">LAVA Field Guide</div>
-          <div class="lp-guide-desc">Reviewing, tagging and exporting LEAPP cases with LAVA: opening a case, filters and the time window, conversations, the Timeline, Find in all artifacts, tagging, the QC sample, and exports for sharing or for withholding privileged rows from a reviewer. It covers LAVA 2026.1.0.</div>
-          <div class="lp-guide-meta"><span><i class="ti ti-file-text"></i> PDF &middot; 13 pages</span><span data-guide-size="lava-field-guide.pdf"></span><span><i class="ti ti-calendar"></i> November 2026</span></div>
-          <div class="lp-guide-actions">
-            <a class="lp-guide-btn primary" href="https://leapps-api.4n6-198.workers.dev/downloads/lava-field-guide.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-download"></i> Download PDF<span class="lp-guide-dl" data-guide-count="lava-field-guide.pdf"></span></a>
-            <a class="lp-guide-btn" href="https://leapps.org/blog-post?post=2026-11-06-lava-field-guide"><i class="ti ti-article"></i> Read the post</a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- COMMUNITY GUIDES -->
-    <section class="lp-gsection">
-      <div class="lp-gsection-label"><i class="ti ti-users"></i> Community Guides</div>
-      <p class="lp-gsection-desc">Written by others in the DFIR community and hosted on their own sites. Thank you to everyone who documents these tools.</p>
-      <div class="lp-guide-grid">
-
-        <div class="lp-guide-card community">
-          <div class="lp-guide-icon"><i class="ti ti-brand-apple"></i></div>
-          <div class="lp-guide-kicker">Walkthrough · Hexordia</div>
-          <div class="lp-guide-title">iLEAPP Walkthrough</div>
-          <div class="lp-guide-desc">Step-by-step written guide to iLEAPP — installation, running an iOS extraction, and interpreting the parsed artifact reports.</div>
-          <div class="lp-guide-actions">
-            <a class="lp-guide-btn" href="https://www.hexordia.com/s/ILEAPP-Walkthrough.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i> Download PDF</a>
-          </div>
-        </div>
-
-        <div class="lp-guide-card community">
-          <div class="lp-guide-icon"><i class="ti ti-brand-android"></i></div>
-          <div class="lp-guide-kicker">Walkthrough · Hexordia</div>
-          <div class="lp-guide-title">ALEAPP Walkthrough</div>
-          <div class="lp-guide-desc">Step-by-step written guide to ALEAPP — installation, running an Android extraction, and interpreting the parsed artifact reports.</div>
-          <div class="lp-guide-actions">
-            <a class="lp-guide-btn" href="https://www.hexordia.com/s/ALEAPP_Walkthrough_Final.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i> Download PDF</a>
-          </div>
-        </div>
-
-        <div class="lp-guide-card community">
-          <div class="lp-guide-icon"><i class="ti ti-file-import"></i></div>
-          <div class="lp-guide-kicker">Walkthrough · Hexordia</div>
-          <div class="lp-guide-title">RLEAPP Walkthrough</div>
-          <div class="lp-guide-desc">Step-by-step written guide to RLEAPP — processing ISP and provider warrant returns and reviewing the parsed output.</div>
-          <div class="lp-guide-actions">
-            <a class="lp-guide-btn" href="https://www.hexordia.com/s/RLEAPP_Walkthrough.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i> Download PDF</a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- MORE -->
-    <section class="lp-gsection">
-      <div class="lp-gsection-label"><i class="ti ti-compass"></i> More learning</div>
-      <p class="lp-gsection-desc">Video walkthroughs, community links, and further reading live on the <a href="https://leapps.org/resources" style="color: var(--gold-text);text-decoration:none;">resources page</a>. New to the tools? Start with the <a href="https://leapps.org/docs" style="color: var(--gold-text);text-decoration:none;">quick start</a>.</p>
-    </section>
-
-  </div>
-
-  <!-- FOOTER -->
-  </main>
-
-    <footer class="lp-footer">
-    <div class="lp-footer-inner">
-      <div class="lp-footer-brand">
-        <a href="https://leapps.org/" class="lp-footer-wordmark">LEAPPs</a>
-        <p class="lp-footer-tagline">Free, open-source digital forensics tools for practitioners worldwide.</p>
-        <div class="lp-footer-connect">Connect</div>
-        <div class="lp-footer-social">
-          <a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ti ti-brand-github"></i></a>
-          <a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="ti ti-brand-discord"></i></a>
-          <a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
-          <a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
-          <a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed"><i class="ti ti-rss"></i></a>
+      <div class="lp-guide-card community">
+        <div class="lp-guide-icon"><i class="ti ti-brand-apple"></i></div>
+        <div class="lp-guide-kicker">Walkthrough · Hexordia</div>
+        <div class="lp-guide-title">iLEAPP Walkthrough</div>
+        <div class="lp-guide-desc">Step-by-step written guide to iLEAPP — installation, running an iOS extraction, and interpreting the parsed artifact reports.</div>
+        <div class="lp-guide-actions">
+          <a class="lp-guide-btn" href="https://www.hexordia.com/s/ILEAPP-Walkthrough.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i> Download PDF</a>
         </div>
       </div>
-      <div class="lp-footer-cols">
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Explore</div>
-          <a href="https://leapps.org/releases">Releases</a>
-          <a href="https://leapps.org/probes">Probes</a>
-          <a href="https://leapps.org/device-tools">Device Tools</a>
-          <a href="https://leapps.org/artifacts">Artifacts</a>
-          <a href="https://leapps.org/docs">Docs</a>
-          <a href="https://leapps.org/changelog">Changelog</a>
-          <a href="https://leapps.org/stats">Stats</a>
-          <a href="https://leapps.org/releases#code-signing-policy">Code signing policy</a>
-        </div>
-        <div class="lp-footer-col">
-          <div class="lp-footer-col-head">Community</div>
-          <a href="https://leapps.org/blog">Blog</a>
-          <a href="https://leapps.org/scoreboard">Scoreboard</a>
-          <a href="https://leapps.org/resources">Resources</a>
-          <a href="https://leapps.org/designs">Design Reviews</a>
-          <a href="https://leapps.org/guides">Guides</a>
-          <a href="https://leapps.org/mailing">Mailing List</a>
-          <a href="https://leapps.org/about">About</a>
+
+      <div class="lp-guide-card community">
+        <div class="lp-guide-icon"><i class="ti ti-brand-android"></i></div>
+        <div class="lp-guide-kicker">Walkthrough · Hexordia</div>
+        <div class="lp-guide-title">ALEAPP Walkthrough</div>
+        <div class="lp-guide-desc">Step-by-step written guide to ALEAPP — installation, running an Android extraction, and interpreting the parsed artifact reports.</div>
+        <div class="lp-guide-actions">
+          <a class="lp-guide-btn" href="https://www.hexordia.com/s/ALEAPP_Walkthrough_Final.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i> Download PDF</a>
         </div>
       </div>
+
+      <div class="lp-guide-card community">
+        <div class="lp-guide-icon"><i class="ti ti-file-import"></i></div>
+        <div class="lp-guide-kicker">Walkthrough · Hexordia</div>
+        <div class="lp-guide-title">RLEAPP Walkthrough</div>
+        <div class="lp-guide-desc">Step-by-step written guide to RLEAPP — processing ISP and provider warrant returns and reviewing the parsed output.</div>
+        <div class="lp-guide-actions">
+          <a class="lp-guide-btn" href="https://www.hexordia.com/s/RLEAPP_Walkthrough.pdf" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i> Download PDF</a>
+        </div>
+      </div>
+
     </div>
-    <div class="lp-footer-bottom">
-      <span>© 2026 LEAPPs · Free tools · LEAPPs under MIT · LAVA is freeware</span>
-      <span>Built by the community</span>
-    </div>
-  </footer>
+  </section>
+
+  <!-- MORE -->
+  <section class="lp-gsection">
+    <div class="lp-gsection-label"><i class="ti ti-compass"></i> More learning</div>
+    <p class="lp-gsection-desc">Video walkthroughs, community links, and further reading live on the <a href="/resources" style="color: var(--gold-text);text-decoration:none;">resources page</a>. New to the tools? Start with the <a href="/docs" style="color: var(--gold-text);text-decoration:none;">quick start</a>.</p>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+</main>
+<footer class="foot"><div class="wrap">
+  <a href="/" class="logo"><img src="/img/field-guide/mark.png" alt="" width="256" height="256">LEAPPs</a>
+  <nav class="flinks" aria-label="Site pages"><a href="/about">About</a><a href="/releases">Releases</a><a href="/releases#section-launcher">LEAPP Launcher</a><a href="/#lava">LAVA</a><a href="/probes">Probes</a><a href="/device-tools">Device tools</a><a href="/artifacts">Artifacts</a><a href="/docs">Docs</a><a href="/stats">Stats</a><a href="/changelog">Changelog</a><a href="/blog">Blog</a><a href="/guides" aria-current="page">Guides</a><a href="/resources">Resources</a><a href="/designs">Design reviews</a><a href="/scoreboard">Scoreboard</a><a href="/about#contributors">Contributors</a><a href="/about#translators">Translators</a><a href="/#faq">FAQ</a><a href="/#mentions">Featured</a><a href="/mailing">Mailing list</a><a href="/releases#code-signing-policy">Code signing policy</a></nav>
+  <div class="flinks"><a href="https://github.com/abrignoni" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://discord.gg/XaZaknENUR" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.linkedin.com/company/leapps/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@AlexisBrignoni" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://leapps-api.4n6-198.workers.dev/blog/feed" target="_blank" rel="noopener noreferrer">RSS</a></div>
+  <p class="legal">© 2026 LEAPPs. Free tools, built by the community. LEAPPs under MIT, LAVA is freeware.</p>
+</div></footer>
+<button type="button" class="totop" aria-label="Back to top"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m-6 6 6-6 6 6"/></svg></button>
+<dialog id="search" aria-labelledby="search-title"><div class="inner">
+  <div class="dialogtitle"><h2 id="search-title">Search LEAPPs</h2><button type="button" class="close">Close</button></div>
+  <div class="searchbox"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search artifacts, posts and pages" aria-label="Search artifacts, posts and pages" autocomplete="off" spellcheck="false"></div>
+  <div class="examples">Try <button type="button">WhatsApp</button><button type="button">sms.db</button><button type="button">Find My</button><button type="button">Chrome</button></div>
+  <div class="results" hidden><p role="status"></p><div class="matches"></div><a class="deeper" href="/artifacts"></a></div>
+</div></dialog>
+<script src="/js/field.js?v=20261215"></script>
   <script>
     // Live download counts + file sizes for the first-party guides. Counts come
     // from the same tracked-download route the buttons use, so the number next
@@ -387,209 +279,7 @@
   </script>
 
 
-</div>
 
-<script>
-  // Mobile menu
-  const hamburger = document.getElementById('lp-hamburger');
-  const mobileMenu = document.getElementById('lp-mobile-menu');
-  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-  function closeMobileMenu() { mobileMenu.classList.remove('open'); }
-
-  // Theme toggle
-  const toggle = document.getElementById('lp-theme-toggle');
-  const icon = document.getElementById('lp-theme-icon');
-  function applyTheme(t) {
-    document.documentElement.setAttribute('data-theme', t);
-    icon.className = t === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
-  }
-  applyTheme(localStorage.getItem('lp-theme') || 'dark');
-  toggle.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('lp-theme', next);
-    applyTheme(next);
-  });
-</script>
-  <script>
-    // Footer active state
-    (function() {
-      var path = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-      document.querySelectorAll('.lp-footer-col a').forEach(function(a) {
-        var href = a.getAttribute('href') || '';
-        var ap = href.replace(/https:\/\/leapps\.org/, '').replace(/\/+$/, '') || '/';
-        if (ap === path) { a.style.color = 'var(--gold-text)'; a.setAttribute('aria-current', 'page'); }
-      });
-    })();
-  </script>
-  <script>
-    // Back to top button
-    (function() {
-      var btn = document.createElement('button');
-      btn.setAttribute('aria-label', 'Back to top');
-      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
-      btn.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;width:48px;height:48px;background:#F5C020;color:#0E0E0E;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s,background .2s;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.4);';
-      document.body.appendChild(btn);
-      function getScrollTop() { return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0; }
-      function onScroll() {
-        if (getScrollTop() > 200) { btn.style.opacity='1'; btn.style.pointerEvents='auto'; }
-        else { btn.style.opacity='0'; btn.style.pointerEvents='none'; }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      document.addEventListener('scroll', onScroll, { passive: true });
-      btn.addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
-        document.body.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-      btn.addEventListener('mouseover', function() { btn.style.background='#D4A010'; });
-      btn.addEventListener('mouseout', function() { btn.style.background='#F5C020'; });
-    })();
-  </script>
-  <script>
-    // Site search
-    (function() {
-      const WORKER = 'https://leapps-api.4n6-198.workers.dev';
-      const TOOLS = [
-        { id: 'ileapp', name: 'iLEAPP', repo: 'abrignoni/iLEAPP' },
-        { id: 'aleapp', name: 'ALEAPP', repo: 'abrignoni/ALEAPP' },
-        { id: 'rleapp', name: 'RLEAPP', repo: 'abrignoni/RLEAPP' },
-        { id: 'vleapp', name: 'VLEAPP', repo: 'abrignoni/VLEAPP' },
-        { id: 'dleapp', name: 'DLEAPP', repo: 'abrignoni/DLEAPP' },
-      ];
-      let cache = null, loading = false;
-
-      window.getData = async function getData() {
-        if (cache) return cache;
-        if (loading) return null;
-        loading = true;
-        try {
-          const [blogRes, pagesRes, ...artifactRess] = await Promise.all([
-            fetch(`/blog/posts/index.json`).then(r => r.ok ? r.json() : []),
-            fetch(`/search-index.json`).then(r => r.ok ? r.json() : []),
-            ...TOOLS.map(t => fetch(`${WORKER}/repos/${t.repo}/contents/scripts/artifacts`).then(r => r.ok ? r.json() : []).then(files => ({ tool: t, files })))
-          ]);
-          const posts = Array.isArray(blogRes) ? blogRes : [];
-          const pages = Array.isArray(pagesRes) ? pagesRes : [];
-          const artifacts = [];
-          artifactRess.forEach(({ tool, files }) => {
-            if (!Array.isArray(files)) return;
-            files.filter(f => f.name.endsWith('.py') && f.name !== '__init__.py').forEach(f => {
-              artifacts.push({ name: f.name.replace('.py', '').replace(/_/g, ' '), tool: tool.name, url: `https://leapps.org/artifacts?q=${encodeURIComponent(f.name.replace(/\.py$/, ""))}` });
-            });
-          });
-          cache = { posts, artifacts, pages };
-        } catch(e) { cache = { posts: [], artifacts: [], pages: [] }; }
-        loading = false;
-        return cache;
-      }
-
-      function renderResults(query, data) {
-        const q = query.toLowerCase().trim();
-        const el = document.getElementById('lp-search-results');
-        if (!q) { el.style.display = 'none'; return; }
-
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 5);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 4);
-
-        if (!posts.length && !arts.length && !pages.length) {
-          el.innerHTML = '<div class="lp-search-empty">No results found.</div>';
-          el.style.display = 'block';
-          return;
-        }
-
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => {
-            html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`;
-          });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => {
-            html += `<a class="lp-search-item" href="${a.url}">${a.name} <span class="lp-search-badge">${a.tool}</span></a>`;
-          });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => {
-            html += `<a class="lp-search-item" href="${p.url}">${p.title} <span class="lp-search-badge">${p.page}</span></a>`;
-          });
-        }
-        el.innerHTML = html;
-        el.style.display = 'block';
-      }
-
-      const input = document.getElementById('lp-search-input');
-      const results = document.getElementById('lp-search-results');
-      if (!input) return;
-
-      let debounce;
-      input.addEventListener('input', async () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }, 200);
-      });
-      input.addEventListener('focus', async () => {
-        if (input.value.length > 1) {
-          const data = await getData();
-          if (data) renderResults(input.value, data);
-        }
-        // Prefetch on first focus
-        getData();
-      });
-      document.addEventListener('click', e => {
-        if (!document.getElementById('lp-search-wrap')?.contains(e.target)) {
-          results.style.display = 'none';
-        }
-      });
-    })();
-  </script>
-  <script>
-    // Mobile search
-    (function() {
-      const input = document.getElementById('lp-mobile-search-input');
-      const results = document.getElementById('lp-mobile-search-results');
-      if (!input) return;
-      let debounce;
-      input.addEventListener('input', () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(async () => {
-          const data = await getData();
-          if (data) renderMobileResults(input.value, data);
-        }, 200);
-      });
-      function renderMobileResults(query, data) {
-        const q = query.toLowerCase().trim();
-        if (!q) { results.style.display = 'none'; return; }
-        const posts = data.posts.filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        const arts = data.artifacts.filter(a => a.name.toLowerCase().includes(q)).slice(0, 4);
-        const pages = (data.pages||[]).filter(p => p.title.toLowerCase().includes(q) || (p.excerpt||'').toLowerCase().includes(q)).slice(0, 3);
-        if (!posts.length && !arts.length && !pages.length) {
-          results.innerHTML = '<div class="lp-search-empty" style="padding:.75rem;color:var(--muted);font-family:var(--font-mono);font-size:.75rem;text-align:center;">No results found.</div>';
-          results.style.display = 'block'; return;
-        }
-        let html = '';
-        if (posts.length) {
-          html += '<div class="lp-search-group">Blog Posts</div>';
-          posts.forEach(p => { html += `<a class="lp-search-item" href="https://leapps.org/blog-post?post=${encodeURIComponent(p.slug)}">${p.title}</a>`; });
-        }
-        if (arts.length) {
-          html += '<div class="lp-search-group">Artifacts</div>';
-          arts.forEach(a => { html += `<a class="lp-search-item" href="${a.url}">${a.name}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${a.tool}</span></a>`; });
-        }
-        if (pages.length) {
-          html += '<div class="lp-search-group">Pages</div>';
-          pages.forEach(p => { html += `<a class="lp-search-item" href="${p.url}">${p.title}<span class="lp-search-badge" style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-left:.5rem;">${p.page}</span></a>`; });
-        }
-        results.innerHTML = html;
-        results.style.display = 'block';
-      }
-    })();
-  </script>
   <script src="/analytics.js?v=20261123" defer></script>
 </body>
 </html>
