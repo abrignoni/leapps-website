@@ -14,95 +14,102 @@ const fontsDir = path.join(here, 'fonts');
 const indexPath = path.join(repo, 'blog', 'posts', 'index.json');
 const outDir = path.join(repo, 'blog', 'og');
 
-const GOLD = '#F5C020';
-const CREAM = '#F0EDE6';
-const BLACK = '#0E0E0E';
-const MUTED = '#888888';
-const RULE = '#2C2C2C';
+// Field guide palette and type, taken from css/field.css (light theme).
+const PAPER = '#faf9f4';
+const INK = '#152633';
+const MUTED = '#52616a';
+const CORAL = '#c23a20';
+const STROKE = '#c6cac7';
 
-// tool tag -> accent color + display label. Non-tool posts fall back to gold.
+// tool tag -> label shown in the coral kicker. The first tool tag in a post wins.
 const TOOLS = {
-  ileapp: { color: '#F5161F', label: 'iLEAPP' },
-  aleapp: { color: '#6FD127', label: 'ALEAPP' },
-  rleapp: { color: '#FDEC30', label: 'RLEAPP' },
-  vleapp: { color: '#27CFFC', label: 'VLEAPP' },
-  dleapp: { color: '#CF7BFB', label: 'DLEAPP' },
-  gleapp: { color: '#FD9B41', label: 'GLEAPP' },
-  batch:  { color: '#1FB8A6', label: 'BATCH LEAPP' },
-  lava:   { color: '#0F6CA4', label: 'LAVA'   },
+  ileapp: 'iLEAPP',
+  aleapp: 'ALEAPP',
+  rleapp: 'RLEAPP',
+  vleapp: 'VLEAPP',
+  dleapp: 'DLEAPP',
+  gleapp: 'GLEAPP',
+  batch: 'Batch LEAPP',
+  lava: 'LAVA',
+  kdl: 'KDL',
+  appwalk: 'AppWalk',
 };
 
+// woff copies of the site's own fonts (fonts/*.woff2), since satori cannot read woff2.
 const fonts = [
-  { name: 'Barlow Condensed', data: fs.readFileSync(path.join(fontsDir, 'BarlowCondensed-Black.woff')), weight: 900, style: 'normal' },
+  { name: 'DM Sans', data: fs.readFileSync(path.join(fontsDir, 'DMSans-ExtraBold.woff')), weight: 800, style: 'normal' },
+  { name: 'Newsreader', data: fs.readFileSync(path.join(fontsDir, 'Newsreader-Regular.woff')), weight: 400, style: 'normal' },
+  { name: 'Newsreader', data: fs.readFileSync(path.join(fontsDir, 'Newsreader-Italic.woff')), weight: 400, style: 'italic' },
   { name: 'IBM Plex Mono', data: fs.readFileSync(path.join(fontsDir, 'IBMPlexMono-Regular.woff')), weight: 400, style: 'normal' },
-  { name: 'IBM Plex Mono', data: fs.readFileSync(path.join(fontsDir, 'IBMPlexMono-Medium.woff')), weight: 500, style: 'normal' },
 ];
+
+const mark = 'data:image/png;base64,' + fs.readFileSync(path.join(repo, 'img', 'field-guide', 'mark.png')).toString('base64');
+
+// faint grid of small crosses, like the drawings on the site
+function crossGrid() {
+  let d = '';
+  for (let x = 60; x < 1200; x += 60) for (let y = 60; y < 630; y += 60) d += `M${x - 4} ${y}h8M${x} ${y - 4}v8`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><path d="${d}" stroke="${STROKE}" stroke-width="1.3" opacity=".75"/></svg>`;
+  return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+}
+const GRID = crossGrid();
 
 function fmtDate(iso) {
   const d = new Date(iso + 'T00:00:00Z');
   if (isNaN(d)) return '';
-  const m = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()];
-  return `${m} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+  return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
-function accentFor(tags) {
-  const list = (Array.isArray(tags) ? tags : []).map(t => String(t).toLowerCase());
-  // honor the post's own tag order — the first tool tag is the primary one
-  for (const tag of list) {
-    if (TOOLS[tag]) return { color: TOOLS[tag].color, label: TOOLS[tag].label };
+function toolFor(tags) {
+  for (const tag of (Array.isArray(tags) ? tags : [])) {
+    const label = TOOLS[String(tag).toLowerCase()];
+    if (label) return label;
   }
-  // non-tool post: gold accent, first tag as the eyebrow topic
-  const first = list[0];
-  return { color: GOLD, label: first ? first.toUpperCase() : null };
+  return null;
 }
 
-function titleSize(title) {
-  const n = title.length;
-  if (n <= 26) return 96;
-  if (n <= 42) return 80;
-  if (n <= 60) return 66;
-  return 56;
+function titleSize(n) {
+  if (n <= 26) return 104;
+  if (n <= 42) return 90;
+  if (n <= 60) return 76;
+  return 64;
 }
 
 // minimal element helper
-const el = (type, style, children) => ({ type, props: { style, children } });
+const el = (type, style, children, props = {}) => ({ type, props: { style, children, ...props } });
 
-function card({ title, footerLeft, accent, eyebrowMain, eyebrowAccent }) {
-  const eyebrow = el('div', { display: 'flex', flexDirection: 'row', marginTop: 20, fontFamily: 'IBM Plex Mono', fontSize: 25, letterSpacing: 3 }, [
-    el('div', { color: GOLD }, eyebrowMain),
-    ...(eyebrowAccent ? [el('div', { color: accent, marginLeft: 14 }, eyebrowAccent)] : []),
-  ]);
+// title: a string, or an array of line elements; sizeText sets the size for arrays
+function card({ kicker, title, sizeText, footerLeft }) {
+  const size = titleSize((sizeText || title).length);
 
-  const top = el('div', { display: 'flex', flexDirection: 'column' }, [
-    el('div', { fontFamily: 'Barlow Condensed', fontWeight: 900, fontSize: 50, color: CREAM, letterSpacing: 1 }, 'LEAPPs'),
-    eyebrow,
+  const top = el('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between' }, [
+    el('div', { display: 'flex', alignItems: 'center' }, [
+      el('img', { width: 51, height: 51, marginRight: 10 }, null, { src: mark, width: 51, height: 51 }),
+      el('div', { fontFamily: 'DM Sans', fontWeight: 800, fontSize: 40, color: INK, letterSpacing: -1.9 }, 'LEAPPs'),
+    ]),
+    el('div', { fontFamily: 'IBM Plex Mono', fontSize: 24, color: CORAL, letterSpacing: 2.5 }, kicker),
   ]);
 
   const titleEl = el('div', {
-    display: 'flex', fontFamily: 'Barlow Condensed', fontWeight: 900,
-    fontSize: titleSize(title), color: CREAM, textTransform: 'uppercase',
-    lineHeight: 1.0, letterSpacing: 0.5,
+    display: 'flex', flexWrap: 'wrap', maxWidth: 1030,
+    fontFamily: 'Newsreader', fontWeight: 400, fontSize: size, color: INK,
+    lineHeight: 1.04, letterSpacing: -0.035 * size,
   }, title);
 
   const footer = el('div', { display: 'flex', flexDirection: 'column' }, [
-    el('div', { width: '100%', height: 1, backgroundColor: RULE, marginBottom: 22 }, null),
-    el('div', { display: 'flex', flexDirection: 'row', justifyContent: 'space-between', fontFamily: 'IBM Plex Mono', fontSize: 24, letterSpacing: 1 }, [
+    el('div', { width: '100%', height: 2, backgroundColor: INK, marginBottom: 20 }, null),
+    el('div', { display: 'flex', flexDirection: 'row', justifyContent: 'space-between', fontFamily: 'IBM Plex Mono', fontSize: 23 }, [
       el('div', { color: MUTED }, footerLeft),
-      el('div', { color: GOLD }, 'leapps.org'),
+      el('div', { color: CORAL }, 'leapps.org'),
     ]),
   ]);
 
-  const content = el('div', {
-    display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-    width: '100%', height: '100%', padding: '74px 84px',
-  }, [top, titleEl, footer]);
-
-  const bar = el('div', { position: 'absolute', left: 0, top: 0, width: 16, height: 630, backgroundColor: accent }, null);
-
   return el('div', {
-    position: 'relative', display: 'flex', flexDirection: 'column',
-    width: 1200, height: 630, backgroundColor: BLACK, fontFamily: 'Barlow Condensed',
-  }, [bar, content]);
+    display: 'flex', width: 1200, height: 630, padding: '62px 84px 56px',
+    backgroundColor: PAPER, backgroundImage: `url(${GRID})`,
+  }, [
+    el('div', { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%' }, [top, titleEl, footer]),
+  ]);
 }
 
 async function render(vdom, outPath) {
@@ -117,25 +124,26 @@ async function main() {
 
   let made = 0;
   for (const p of posts) {
-    const { color, label } = accentFor(p.tags);
+    const tool = toolFor(p.tags);
     await render(card({
+      kicker: tool ? `BLOG · ${tool}` : 'BLOG',
       title: p.title,
-      footerLeft: `${(p.author || 'LEAPPS').toUpperCase()}${p.date ? '  ·  ' + fmtDate(p.date) : ''}`,
-      accent: color,
-      eyebrowMain: label ? 'LEAPPS BLOG ·' : 'LEAPPS BLOG',
-      eyebrowAccent: label,
+      footerLeft: `${p.author || 'LEAPPs'}${p.date ? ' · ' + fmtDate(p.date) : ''}`,
     }), path.join(outDir, `${p.slug}.png`));
     made++;
-    console.log(`  card: ${p.slug}.png  (accent ${color}${label ? ', ' + label : ''})`);
+    console.log(`  card: ${p.slug}.png${tool ? '  (' + tool + ')' : ''}`);
   }
 
-  // site-wide card — used as the OG image for non-blog pages, and as the blog fallback
+  // site-wide card: the OG image for non-blog pages, and the blog fallback.
+  // The title is the homepage headline.
   await render(card({
-    title: 'Leap ahead of the evidence',
-    footerLeft: 'iLEAPP·ALEAPP·RLEAPP·VLEAPP·DLEAPP·GLEAPP·LAVA',
-    accent: GOLD,
-    eyebrowMain: 'DIGITAL FORENSICS TOOLS',
-    eyebrowAccent: null,
+    kicker: 'DIGITAL FORENSICS TOOLS',
+    title: [
+      el('div', { display: 'flex', width: '100%' }, 'Free tools for'),
+      el('div', { display: 'flex', fontStyle: 'italic' }, 'digital forensics.'),
+    ],
+    sizeText: 'Free tools for digital forensics.',
+    footerLeft: 'LEAPPs · Launcher · Probes · LAVA',
   }), path.join(outDir, 'default.png'));
   console.log('  card: default.png');
 
