@@ -168,12 +168,13 @@ em { font-style: italic; }
 
 /* Footer */
 .foot { border-top: 1px solid var(--stroke); }
-.foot .wrap { padding-block: 2.3rem; display: grid; grid-template-columns: auto 1fr; gap: 1.6rem clamp(2rem, 9vw, 9rem); align-items: start; }
+.foot .wrap { padding-block: 2.8rem 2.4rem; display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 4fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
 .foot .logo { font-size: 1.5rem; }
-.flinks { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; font-size: .94rem; max-width: 54rem; }
-.flinks a[aria-current=page] { color: var(--accent); }
-.flinks + .flinks { grid-column: 2; color: var(--muted); margin-top: -.4rem; }
-.legal { grid-column: 2; color: var(--muted); font-size: .88rem; }
+.legal { color: var(--muted); font-size: .84rem; line-height: 1.5; margin-top: 1rem; max-width: 15rem; }
+.fcols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.8rem 1.5rem; }
+.fcols div { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; font-size: .94rem; }
+.fhead { font: 400 .76rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .085em; color: var(--muted); margin-bottom: .15rem; }
+.fcols a[aria-current=page] { color: var(--accent); }
 .totop { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--input-line); border-radius: 5px; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
 .totop.on { opacity: 1; visibility: visible; }
 
@@ -389,6 +390,7 @@ summary::-webkit-details-marker { display: none; }
   .lavasec .wrap { grid-template-columns: 1fr; gap: 1.8rem; }
   .numbers { grid-template-columns: repeat(2, 1fr); }
 }
+@media (max-width: 1080px) { .foot .wrap { grid-template-columns: 1fr; } .legal { max-width: 32rem; } }
 @media (max-width: 880px) {
   #mainnav { display: none; }
   .menu { display: flex; }
@@ -429,8 +431,9 @@ summary::-webkit-details-marker { display: none; }
   .traits { grid-template-columns: 1fr; }
   .seen a { grid-template-columns: 1fr; gap: .15rem; } .seen b + span { grid-column: 1; }
   .mailing .wrap { padding-block: 2.2rem; }
-  .foot .wrap { grid-template-columns: 1fr; gap: 1.3rem; } .flinks + .flinks, .legal { grid-column: 1; margin: 0; }
-  .flinks a { padding: .2rem 0; }
+  .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1rem; }
+  .fcols div { gap: .25rem; } .fcols a { padding: .3rem 0; }
+  .fcols div:last-child { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; column-gap: 1.3rem; } .fcols div:last-child .fhead { flex-basis: 100%; }
   .inner { padding: 1.2rem; } .videobox .inner { padding: .8rem; }
   .pageintro { padding: 2.5rem 0 1rem; display: block; } .pageintro svg { display: none; }
   .pageintro .serif { font-size: clamp(2.4rem, 10vw, 3.8rem); } .pageintro p { font-size: 1rem; max-width: 28rem; }
