@@ -41415,6 +41415,62 @@
      }
     ]
    }
+  },
+  "pstprobe": {
+   "views_daily": {
+    "2026-11-30": {
+     "count": 3,
+     "uniques": 3
+    }
+   },
+   "clones_daily": {
+    "2026-11-30": {
+     "count": 2,
+     "uniques": 2
+    }
+   },
+   "views_weekly": {
+    "2026-11-30": {
+     "count": 16,
+     "uniques": 8
+    }
+   },
+   "clones_weekly": {
+    "2026-11-30": {
+     "count": 18,
+     "uniques": 17
+    }
+   },
+   "referrers": {},
+   "paths": {}
+  },
+  "launcher": {
+   "views_daily": {
+    "2026-11-30": {
+     "count": 0,
+     "uniques": 0
+    }
+   },
+   "clones_daily": {
+    "2026-11-30": {
+     "count": 0,
+     "uniques": 0
+    }
+   },
+   "views_weekly": {
+    "2026-11-30": {
+     "count": 0,
+     "uniques": 0
+    }
+   },
+   "clones_weekly": {
+    "2026-11-30": {
+     "count": 0,
+     "uniques": 0
+    }
+   },
+   "referrers": {},
+   "paths": {}
   }
  }
 }
