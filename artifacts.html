@@ -559,7 +559,13 @@
   function linkUrls(text) {
     let out = '', last = 0;
     for (const m of text.matchAll(/\bhttps?:\/\/[^\s<>"'`]+/g)) {
-      const u = m[0].replace(/[.,;:!?)\]]+$/, '');
+      let u = m[0];
+      // Drop trailing punctuation, but keep a closing bracket that closes one inside the link.
+      for (;;) {
+        const c = u.slice(-1), open = c === ')' ? '(' : c === ']' ? '[' : '';
+        if (open ? u.split(open).length >= u.split(c).length : !/[.,;:!?]/.test(c)) break;
+        u = u.slice(0, -1);
+      }
       out += esc(text.slice(last, m.index))
         + `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\//, ''))}</a>`;
       last = m.index + u.length;
