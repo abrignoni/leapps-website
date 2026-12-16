@@ -3,16 +3,16 @@
   "window_days": 45,
   "items": [
     {
-      "name": "androidMemory",
-      "query": "androidMemory",
+      "name": "exodusWallet",
+      "query": "exodusWallet",
       "tool": "ALEAPP",
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     {
-      "name": "applePrivacyExport",
-      "query": "applePrivacyExport",
+      "name": "grindrReturn",
+      "query": "grindrReturn",
       "tool": "RLEAPP",
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     {
       "name": "photosAssetChanges",
@@ -27,16 +27,16 @@
       "date": "2026-12-13"
     },
     {
-      "name": "screenLockType",
-      "query": "screenLockType",
+      "name": "telethonSessions",
+      "query": "telethonSessions",
       "tool": "ALEAPP",
-      "date": "2026-12-14"
+      "date": "2026-12-16"
     },
     {
-      "name": "rocketChatServerArchive",
-      "query": "rocketChatServerArchive",
+      "name": "applePrivacyExport",
+      "query": "applePrivacyExport",
       "tool": "RLEAPP",
-      "date": "2026-12-01"
+      "date": "2026-12-14"
     },
     {
       "name": "photosChangeHistory",
@@ -51,16 +51,16 @@
       "date": "2026-12-13"
     },
     {
-      "name": "backupManager",
-      "query": "backupManager",
+      "name": "androidMemory",
+      "query": "androidMemory",
       "tool": "ALEAPP",
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     {
-      "name": "binanceReturns",
-      "query": "binanceReturns",
+      "name": "rocketChatServerArchive",
+      "query": "rocketChatServerArchive",
       "tool": "RLEAPP",
-      "date": "2026-11-20"
+      "date": "2026-12-01"
     },
     {
       "name": "applePush",
