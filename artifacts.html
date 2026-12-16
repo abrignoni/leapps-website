@@ -31,7 +31,7 @@
 
   <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/field.css?v=20261218" />
+  <link rel="stylesheet" href="/css/field.css?v=20261219" />
   <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
   <script type="application/ld+json">
   {
@@ -187,19 +187,30 @@
   }
   // A value that may be implicitly concatenated and/or ( ... )-wrapped
   // (description, author).
-  function extractStrJoined(body, field) {
+  // The pieces of one string value, as written: a single literal, or adjacent literals inside
+  // any number of parentheses, with comments between them. Stops at anything else.
+  function strPieces(body, field) {
     let i = findValueStart(body, field);
-    if (i < 0) return '';
+    if (i < 0) return [];
     i = skipWs(body, i);
-    if (body[i] === '(') i++;
+    const end = body[i] === '(' ? scanBalanced(body, i) : body.length;
     const parts = [];
-    while (i < body.length) {
+    while (i < end) {
       i = skipWs(body, i);
+      if (body[i] === '(' || body[i] === ')') { i++; continue; }
+      if (body[i] === '#') { while (i < end && body[i] !== '\n') i++; continue; }
       const ss = strStart(body, i);
       if (ss === -1) break;
       const r = readStr(body, ss); parts.push(r.value); i = r.end;
     }
-    return parts.join('').replace(/\s+/g, ' ').trim();
+    return parts;
+  }
+  function extractStrJoined(body, field) {
+    return strPieces(body, field).join('').replace(/\s+/g, ' ').trim();
+  }
+  // Notes keep their paragraphs: authors break them with \n, so each line is a paragraph.
+  function extractParagraphs(body, field) {
+    return strPieces(body, field).join('').split(/\n+/).map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
   }
   // A list/tuple/single-string value -> array of strings (paths, output_types).
   function extractStrList(body, field) {
@@ -325,6 +336,7 @@
       results.push({
         key, name, toolId, filename,
         description: extractStrJoined(body, 'description'),
+        notes: extractParagraphs(body, 'notes'),
         category: category || 'Uncategorized',
         author: extractStrJoined(body, 'author'),
         paths: extractStrList(body, 'paths'),
@@ -348,7 +360,7 @@
     while ((m = re.exec(block)) !== null) {
       results.push({
         key: m[1], name: m[1], toolId, filename,
-        description: '', category: m[2] || 'Uncategorized',
+        description: '', notes: [], category: m[2] || 'Uncategorized',
         author: '', paths: [], sampleData: [], outputTypes: [], lastUpdated: '', platforms: [],
       });
     }
@@ -542,6 +554,26 @@
   }
 
 
+  // Notes are long (some run past 20,000 characters), so they start closed. Each piece of text is escaped;
+  // only http(s) links are turned into anchors, with trailing punctuation left outside the link.
+  function linkUrls(text) {
+    let out = '', last = 0;
+    for (const m of text.matchAll(/\bhttps?:\/\/[^\s<>"'`]+/g)) {
+      let u = m[0];
+      // Drop trailing punctuation, but keep a closing bracket that closes one inside the link.
+      for (;;) {
+        const c = u.slice(-1), open = c === ')' ? '(' : c === ']' ? '[' : '';
+        if (open ? u.split(open).length >= u.split(c).length : !/[.,;:!?]/.test(c)) break;
+        u = u.slice(0, -1);
+      }
+      out += esc(text.slice(last, m.index))
+        + `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\//, ''))}</a>`;
+      last = m.index + u.length;
+    }
+    return out + esc(text.slice(last));
+  }
+  const notesHtml = notes => !notes.length ? ''
+    : `<details class="notes"><summary>Notes</summary>${notes.map(t => `<p>${linkUrls(t)}</p>`).join('')}</details>`;
   const pathList = paths => paths.map(p => `<code>${esc(p)}</code>`).join('');
   function record(a) {
     const tool = toolOf(a.toolId), post = RESEARCH[`${a.toolId}/${a.mod}`];
@@ -550,7 +582,7 @@
       : `<img src="/logos/${tool.name}_icon.png" width="27" height="27" alt="">${tool.name}`;
     const row = (label, html) => `<dt>${label}</dt><dd>${html}</dd>`;
     return `<details class="entry" data-id="${esc(a.id)}"${open.has(a.id) ? ' open' : ''}><summary class="align"><b>${esc(a.name)}</b><span class="toolname">${second}</span><span class="category">${esc(a.category)}</span><time>${esc(a.lastUpdated || 'No date')}</time></summary>
-      <div class="record"><div><p>${esc(a.description || 'The parser has no description.')}</p><div class="sourcelinks"><a href="${src}" target="_blank" rel="noopener noreferrer">View ${esc(a.filename)}</a>${post ? `<a href="${postUrl(post)}">Read the research</a>` : ''}<a href="${moduleUrl(a.toolId, a.mod)}">Link to this parser</a></div></div>
+      <div class="record"><div><p>${esc(a.description || 'The parser has no description.')}</p>${notesHtml(a.notes)}<div class="sourcelinks"><a href="${src}" target="_blank" rel="noopener noreferrer">View ${esc(a.filename)}</a>${post ? `<a href="${postUrl(post)}">Read the research</a>` : ''}<a href="${moduleUrl(a.toolId, a.mod)}">Link to this parser</a></div></div>
       <dl>${row('Source paths', !a.paths.length ? 'See the parser code' : a.paths.length <= 8 ? pathList(a.paths) : `${pathList(a.paths.slice(0, 6))}<details><summary>${a.paths.length - 6} more paths</summary>${pathList(a.paths.slice(6))}</details>`)}${
         a.platforms.length ? row('Platform', esc(a.platforms.join(', '))) : ''}${
         row('Output', a.outputTypes.length ? esc(a.outputTypes.join(', ').toUpperCase()) : 'No report output')}${
