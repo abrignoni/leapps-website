@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-16",
   "window_days": 45,
   "items": [
     {
-      "name": "screenLockType",
-      "query": "screenLockType",
+      "name": "androidMemory",
+      "query": "androidMemory",
       "tool": "ALEAPP",
-      "date": "2026-12-14"
+      "date": "2026-12-15"
     },
     {
       "name": "applePrivacyExport",
@@ -27,8 +27,8 @@
       "date": "2026-12-13"
     },
     {
-      "name": "backupManager",
-      "query": "backupManager",
+      "name": "screenLockType",
+      "query": "screenLockType",
       "tool": "ALEAPP",
       "date": "2026-12-14"
     },
@@ -51,8 +51,8 @@
       "date": "2026-12-13"
     },
     {
-      "name": "colorOSGallery",
-      "query": "colorOSGallery",
+      "name": "backupManager",
+      "query": "backupManager",
       "tool": "ALEAPP",
       "date": "2026-12-14"
     },
