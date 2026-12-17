@@ -3,8 +3,14 @@
   "window_days": 45,
   "items": [
     {
-      "name": "trustWallet",
-      "query": "trustWallet",
+      "name": "safariWebExtensions",
+      "query": "safariWebExtensions",
+      "tool": "iLEAPP",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "vivoFileManagerRecycleBin",
+      "query": "vivoFileManagerRecycleBin",
       "tool": "ALEAPP",
       "date": "2026-12-17"
     },
@@ -15,22 +21,22 @@
       "date": "2026-12-15"
     },
     {
-      "name": "photosAssetChanges",
-      "query": "photosAssetChanges",
-      "tool": "iLEAPP",
-      "date": "2026-12-13"
-    },
-    {
       "name": "atuinHistory",
       "query": "atuinHistory",
       "tool": "DLEAPP",
       "date": "2026-12-13"
     },
     {
-      "name": "exodusWallet",
-      "query": "exodusWallet",
+      "name": "photosAssetChanges",
+      "query": "photosAssetChanges",
+      "tool": "iLEAPP",
+      "date": "2026-12-13"
+    },
+    {
+      "name": "tonkeeper",
+      "query": "tonkeeper",
       "tool": "ALEAPP",
-      "date": "2026-12-16"
+      "date": "2026-12-17"
     },
     {
       "name": "applePrivacyExport",
@@ -39,34 +45,28 @@
       "date": "2026-12-14"
     },
     {
-      "name": "photosChangeHistory",
-      "query": "photosChangeHistory",
-      "tool": "iLEAPP",
-      "date": "2026-12-13"
-    },
-    {
       "name": "fishHistory",
       "query": "fishHistory",
       "tool": "DLEAPP",
       "date": "2026-12-13"
     },
     {
-      "name": "telethonSessions",
-      "query": "telethonSessions",
+      "name": "photosChangeHistory",
+      "query": "photosChangeHistory",
+      "tool": "iLEAPP",
+      "date": "2026-12-13"
+    },
+    {
+      "name": "trustWallet",
+      "query": "trustWallet",
       "tool": "ALEAPP",
-      "date": "2026-12-16"
+      "date": "2026-12-17"
     },
     {
       "name": "rocketChatServerArchive",
       "query": "rocketChatServerArchive",
       "tool": "RLEAPP",
       "date": "2026-12-01"
-    },
-    {
-      "name": "applePush",
-      "query": "applePush",
-      "tool": "iLEAPP",
-      "date": "2026-12-13"
     },
     {
       "name": "windowsNtfsVolumeFreeSpace",
