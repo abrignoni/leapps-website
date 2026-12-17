@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "window_days": 45,
   "items": [
     {
-      "name": "exodusWallet",
-      "query": "exodusWallet",
+      "name": "trustWallet",
+      "query": "trustWallet",
       "tool": "ALEAPP",
-      "date": "2026-12-16"
+      "date": "2026-12-17"
     },
     {
       "name": "grindrReturn",
@@ -27,8 +27,8 @@
       "date": "2026-12-13"
     },
     {
-      "name": "telethonSessions",
-      "query": "telethonSessions",
+      "name": "exodusWallet",
+      "query": "exodusWallet",
       "tool": "ALEAPP",
       "date": "2026-12-16"
     },
@@ -51,10 +51,10 @@
       "date": "2026-12-13"
     },
     {
-      "name": "androidMemory",
-      "query": "androidMemory",
+      "name": "telethonSessions",
+      "query": "telethonSessions",
       "tool": "ALEAPP",
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     {
       "name": "rocketChatServerArchive",
