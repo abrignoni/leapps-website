@@ -2795,17 +2795,17 @@
     {
       "date": "2026-12-18",
       "totals": {
-        "ileapp": 112011,
-        "aleapp": 89294,
-        "rleapp": 8427,
-        "vleapp": 4753,
-        "lava": 7408,
-        "dleapp": 3821,
-        "gleapp": 2498,
-        "batchleapp": 1329
+        "ileapp": 112071,
+        "aleapp": 89387,
+        "rleapp": 8437,
+        "vleapp": 4766,
+        "lava": 7424,
+        "dleapp": 3843,
+        "gleapp": 2510,
+        "batchleapp": 1334
       },
       "probes": {
-        "qnxprobe": 1434,
+        "qnxprobe": 1435,
         "ewfprobe": 709,
         "exoprobe": 252,
         "chromiumcacheprobe": 97,
@@ -2814,7 +2814,7 @@
         "pstprobe": 243
       },
       "launcher": {
-        "launcher": 197
+        "launcher": 213
       }
     }
   ]
