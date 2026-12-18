@@ -33,12 +33,6 @@
       "date": "2026-12-17"
     },
     {
-      "name": "photosAssetChanges",
-      "query": "photosAssetChanges",
-      "tool": "iLEAPP",
-      "date": "2026-12-13"
-    },
-    {
       "name": "applePrivacyExport",
       "query": "applePrivacyExport",
       "tool": "RLEAPP",
@@ -57,12 +51,6 @@
       "date": "2026-12-17"
     },
     {
-      "name": "photosChangeHistory",
-      "query": "photosChangeHistory",
-      "tool": "iLEAPP",
-      "date": "2026-12-13"
-    },
-    {
       "name": "rocketChatServerArchive",
       "query": "rocketChatServerArchive",
       "tool": "RLEAPP",
@@ -73,6 +61,18 @@
       "query": "windowsNtfsVolumeFreeSpace",
       "tool": "DLEAPP",
       "date": "2026-12-11"
+    },
+    {
+      "name": "tonkeeper",
+      "query": "tonkeeper",
+      "tool": "ALEAPP",
+      "date": "2026-12-17"
+    },
+    {
+      "name": "binanceReturns",
+      "query": "binanceReturns",
+      "tool": "RLEAPP",
+      "date": "2026-11-20"
     }
   ]
 }
