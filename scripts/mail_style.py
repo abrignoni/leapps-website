@@ -71,7 +71,7 @@ def kicker(text: str, size: int = 12) -> str:
 def button(href: str, label: str) -> str:
     """A coral button that keeps its padding in Outlook, which ignores padding on links."""
     return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-            f'<td bgcolor="{CORAL}" style="border-radius:5px;">'
+            f'<td bgcolor="{CORAL}" style="border-radius:5px; mso-padding-alt:13px 24px;">'
             f'<a href="{href}" style="display:inline-block; padding:13px 24px; font-family:{SANS}; '
             f'font-size:15px; font-weight:600; line-height:1; color:#ffffff; text-decoration:none; '
             f'border-radius:5px;">{html.escape(label)}</a></td></tr></table>')
@@ -107,7 +107,7 @@ def page(*, title: str, preheader: str, label: str, body: str) -> str:
   {body}
   <tr><td style="padding:22px 0 0; border-top:1px solid {STROKE}; font-family:{MONO}; font-size:12px; line-height:1.7; color:{MUTED};">
     You are receiving this because you subscribed to the LEAPPs mailing list at
-    <a href="{SITE}/mailing" style="color:{CORAL}; text-decoration:none;">leapps.org</a>.<br />
+    <a href="{SITE}/mailing" style="color:{CORAL}; text-decoration:underline;">leapps.org</a>.<br />
     <a href="[[UNSUB_LINK_EN]]" style="color:{MUTED};">Unsubscribe</a>
   </td></tr>
 </table>
