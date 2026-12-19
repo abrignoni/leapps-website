@@ -41,7 +41,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from create_mailing_draft import SITE, mailjet_post  # noqa: E402
+from create_mailing_draft import mailjet_post  # noqa: E402
+from mail_style import (INK, MONO, MUTED, SANS, SERIF, SITE, SOFT, button,  # noqa: E402
+                        kicker, long_date, page)
 
 # (display name, github repo, page and anchor on leapps.org), in the order a digest
 # lists them: the suite, its companions, the probes, then the device tools.
@@ -306,24 +308,25 @@ def render_notes(markdown: str, current: bool) -> tuple[str, str]:
     def close_list():
         if list_html:
             html_parts.append(
-                '<ul style="margin:0 0 16px; padding:0 0 0 20px; font-size:14px; '
-                'line-height:1.6; color:#CFC9BE;">' + "".join(list_html) + "</ul>")
+                f'<ul style="margin:0 0 18px; padding:0 0 0 20px; font-family:{SANS}; font-size:15px; '
+                f'line-height:1.6; color:{SOFT};">' + "".join(list_html) + "</ul>")
             text_parts.append("\n".join(list_text))
             list_html.clear()
             list_text.clear()
 
     for kind, label, body in chosen:
         if kind == "item":
-            lead = (f'<strong style="color:#F0EDE6;">{html.escape(label)}</strong> '
+            lead = (f'<strong style="color:{INK};">{html.escape(label)}</strong> '
                     if label else "")
             list_html.append(
                 f'<li style="margin:0 0 8px;">{lead}{html.escape(body)}</li>')
             list_text.append("- " + " ".join(part for part in (label, body) if part))
             continue
         close_list()
-        style = ("margin:0 0 8px; font-size:14px; font-weight:bold; color:#F0EDE6;"
+        style = (f"margin:4px 0 8px; font-family:{MONO}; font-size:12px; letter-spacing:1px; "
+                 f"text-transform:uppercase; color:{MUTED};"
                  if kind == "head" else
-                 "margin:0 0 14px; font-size:14px; line-height:1.6; color:#CFC9BE;")
+                 f"margin:0 0 14px; font-family:{SANS}; font-size:15px; line-height:1.6; color:{SOFT};")
         html_parts.append(f'<p style="{style}">{html.escape(body)}</p>')
         text_parts.append(body)
     close_list()
@@ -334,20 +337,20 @@ def render_notes(markdown: str, current: bool) -> tuple[str, str]:
     if not current and contributors:
         extras.append(welcome_line(contributors))
     for line in extras:
-        html_parts.append('<p style="margin:0 0 16px; font-size:13px; line-height:1.6; '
-                          f'color:#8A8A8A;">{html.escape(line)}</p>')
+        html_parts.append(f'<p style="margin:0 0 16px; font-family:{SANS}; font-size:14px; line-height:1.6; '
+                          f'color:{MUTED};">{html.escape(line)}</p>')
         text_parts.append(line)
     return "\n        ".join(html_parts), "\n\n".join(text_parts)
 
 
 FALLBACK_INTRO = (
-    "Fresh releases are out for the LEAPP tools. Here is what shipped and "
-    "where to get it."
+    "New versions of the LEAPP tools are out. Each one below has its main "
+    "changes and a download link."
 )
 
 CURRENT_FALLBACK_INTRO = (
-    "Here is where every LEAPP tool stands right now, with the current "
-    "version of each one and where to download it."
+    "This is where every LEAPP tool stands right now: the current version of "
+    "each one and where to download it."
 )
 
 # Style reference for the generated intro: Alexis's own words, sampled from
@@ -455,13 +458,13 @@ def build_email(releases: list, mode: str = "window") -> tuple[str, str, str]:
         # instead of listing every version.
         subject = ("Current LEAPPs versions: "
                    f"{datetime.now(timezone.utc):%B %Y}")
-        heading = "Current Versions"
+        heading = "Current versions"
         text_heading = "Current LEAPPs versions"
     else:
         versions = ", ".join(f"{r['tool']} {r['tag']}" for r in releases)
         subject = (f"New LEAPPs release{'s' if len(releases) > 1 else ''}: "
                    f"{versions}")
-        heading = f"New Release{'s' if len(releases) > 1 else ''}"
+        heading = f"New release{'s' if len(releases) > 1 else ''}"
         text_heading = "New LEAPPs releases"
     intro = generate_intro(releases, mode)
 
@@ -471,57 +474,33 @@ def build_email(releases: list, mode: str = "window") -> tuple[str, str, str]:
         notes_html, notes_text = render_notes(r["notes"], current)
         # In current mode a tool may have shipped months ago, so the date is
         # part of the answer rather than noise.
-        released = (f'<p style="margin:0 0 12px; font-size:12px; color:#8A8A8A;">'
-                    f'Released {r["published"]:%Y-%m-%d}</p>' if current else "")
+        released = (f'<p style="margin:0 0 14px; font-family:{MONO}; font-size:13px; color:{MUTED};">'
+                    f'Released {long_date(r["published"])}</p>' if current else "")
         released_text = f"Released {r['published']:%Y-%m-%d}\n" if current else ""
         link = f"{SITE}/{r['anchor']}"
         sections_html.append(f"""
-      <div style="padding:24px 28px; border-top:1px solid #2C2C2C;">
-        <p style="margin:0 0 6px; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#F5C020;">
-          {html.escape(r["tool"])}
-        </p>
-        <h2 style="margin:0 0 12px; font-size:22px; line-height:1.2; color:#F0EDE6;">
-          {html.escape(r["name"])}
-        </h2>{released}
-        {notes_html}
-        <a href="{link}"
-           style="display:inline-block; background:#F5C020; color:#0E0E0E; font-size:13px; font-weight:bold;
-                  letter-spacing:1px; text-transform:uppercase; text-decoration:none; padding:10px 22px;">
-          Download {html.escape(r["tool"])}
-        </a>
-      </div>""")
+  <tr><td style="padding:26px 0 30px; border-top:1px solid {INK};">
+    {kicker(r["tool"])}
+    <h2 style="margin:0 0 12px; font-family:{SERIF}; font-size:28px; font-weight:400; line-height:1.12; letter-spacing:-0.3px; color:{INK};">
+      {html.escape(r["name"])}
+    </h2>{released}
+    {notes_html}
+    {button(link, "Download " + r["tool"])}
+  </td></tr>""")
         notes_block = f"{notes_text}\n\n" if notes_text else ""
         sections_text.append(
             f"{r['tool']}: {r['name']}\n{released_text}\n{notes_block}"
             f"Download: {link}\n")
 
-    html_part = f"""<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8" /></head>
-<body style="margin:0; padding:0; background:#0E0E0E; font-family:Arial,Helvetica,sans-serif; color:#F0EDE6;">
-  <div style="max-width:600px; margin:0 auto; padding:24px 16px;">
-    <div style="background:#161616; border:1px solid #2C2C2C;">
-      <div style="padding:32px 28px 24px;">
-        <p style="margin:0 0 6px; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#F5C020;">
-          LEAPPs Project
-        </p>
-        <h1 style="margin:0 0 14px; font-size:28px; line-height:1.1; color:#F0EDE6;">
-          {heading}
-        </h1>
-        <p style="margin:0; font-size:15px; line-height:1.6; color:#CFC9BE;">
-          {html.escape(intro)}
-        </p>
-      </div>
-      {''.join(sections_html)}
-    </div>
-    <p style="margin:20px 8px 0; font-size:12px; line-height:1.6; color:#888888; text-align:center;">
-      You are receiving this because you subscribed to the LEAPPs mailing list at
-      <a href="{SITE}/mailing" style="color:#888888;">leapps.org</a>.<br />
-      <a href="[[UNSUB_LINK_EN]]" style="color:#888888;">Unsubscribe</a>
-    </p>
-  </div>
-</body>
-</html>"""
+    body = f"""
+  <tr><td style="padding:30px 0 30px;">
+    <h1 style="margin:0 0 14px; font-family:{SERIF}; font-size:40px; font-weight:400; line-height:1.05; letter-spacing:-0.6px; color:{INK};">
+      {heading}
+    </h1>
+    <p style="margin:0; font-family:{SANS}; font-size:17px; line-height:1.55; color:{SOFT};">{html.escape(intro)}</p>
+  </td></tr>
+  {''.join(sections_html)}"""
+    html_part = page(title=subject, preheader=intro, label="Releases", body=body)
 
     text_part = (
         f"{text_heading}\n\n"

@@ -33,9 +33,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_blog_index import parse_frontmatter  # noqa: E402
+from mail_style import (INK, MONO, MUTED, SANS, SERIF, SITE, SOFT, STROKE,  # noqa: E402
+                        button, long_date, page, tool_for)
 
 API_BASE = "https://api.mailjet.com/v3/REST"
-SITE = "https://leapps.org"
 
 
 def mailjet_post(path: str, payload: dict, key: str, secret: str) -> dict:
@@ -67,44 +68,25 @@ def build_email(meta: dict, slug: str) -> tuple[str, str]:
     post_url = f"{SITE}/blog-post?post={slug}"
     card_url = f"{SITE}/blog/og/{slug}.png"
 
-    html_part = f"""<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8" /></head>
-<body style="margin:0; padding:0; background:#0E0E0E; font-family:Arial,Helvetica,sans-serif; color:#F0EDE6;">
-  <div style="max-width:600px; margin:0 auto; padding:24px 16px;">
-    <div style="background:#161616; border:1px solid #2C2C2C;">
-      <a href="{post_url}" style="text-decoration:none;">
-        <img src="{card_url}" alt="{title}" width="600"
-             style="display:block; width:100%; height:auto; border:0;" />
-      </a>
-      <div style="padding:28px 28px 32px;">
-        <p style="margin:0 0 8px; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#F5C020;">
-          New on the LEAPPs Blog
-        </p>
-        <h1 style="margin:0 0 12px; font-size:26px; line-height:1.2;">
-          <a href="{post_url}" style="color:#F0EDE6; text-decoration:none;">{title}</a>
-        </h1>
-        <p style="margin:0 0 18px; font-size:13px; color:#888888;">
-          By {author} &middot; {date}
-        </p>
-        <p style="margin:0 0 24px; font-size:15px; line-height:1.6; color:#CFC9BE;">
-          {excerpt}
-        </p>
-        <a href="{post_url}"
-           style="display:inline-block; background:#F5C020; color:#0E0E0E; font-size:14px; font-weight:bold;
-                  letter-spacing:1px; text-transform:uppercase; text-decoration:none; padding:12px 28px;">
-          Read the post
-        </a>
-      </div>
-    </div>
-    <p style="margin:20px 8px 0; font-size:12px; line-height:1.6; color:#888888; text-align:center;">
-      You are receiving this because you subscribed to the LEAPPs mailing list at
-      <a href="{SITE}/mailing" style="color:#888888;">leapps.org</a>.<br />
-      <a href="[[UNSUB_LINK_EN]]" style="color:#888888;">Unsubscribe</a>
+    label = "New on the blog" + (f" · {tool}" if (tool := tool_for(meta.get("tags"))) else "")
+    body = f"""
+  <tr><td style="padding:26px 0 0;">
+    <a href="{post_url}" style="text-decoration:none;">
+      <img src="{card_url}" alt="{title}" width="600"
+           style="display:block; width:100%; height:auto; border:1px solid {STROKE};" />
+    </a>
+  </td></tr>
+  <tr><td style="padding:28px 0 36px;">
+    <h1 style="margin:0 0 14px; font-family:{SERIF}; font-size:36px; font-weight:400; line-height:1.08; letter-spacing:-0.5px;">
+      <a href="{post_url}" style="color:{INK}; text-decoration:none;">{title}</a>
+    </h1>
+    <p style="margin:0 0 20px; font-family:{SANS}; font-size:17px; line-height:1.55; color:{SOFT};">{excerpt}</p>
+    <p style="margin:0 0 26px; padding:12px 0 0; border-top:1px solid {INK}; font-family:{MONO}; font-size:13px; line-height:1.5; color:{MUTED};">
+      {author} &middot; {html.escape(long_date(date))}
     </p>
-  </div>
-</body>
-</html>"""
+    {button(post_url, "Read the post")}
+  </td></tr>"""
+    html_part = page(title=meta["title"], preheader=meta["excerpt"], label=label, body=body)
 
     text_part = (
         f"New on the LEAPPs Blog\n"
