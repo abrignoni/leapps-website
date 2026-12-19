@@ -8,7 +8,7 @@ excerpt: 123 people opened a pull request this year, 97 of them for the first ti
 
 # The LEAPPs and LAVA: 2026 in review
 
-![Six bars stand on a tilted sheet over a grid of small crosses, one bar for each year from 2021 to 2026. The first four are short and close in height, the fifth is taller, and the sixth, shaded red, is the tallest. A red leader line from its top reads 123 in 2026.](/blog/images/2026-12-18-leapps-and-lava-2026-in-review/year-in-review-hero.webp)
+![Six bars stand on a tilted sheet over a grid of small crosses, one bar for each year from 2021 to 2026. The first three are short and close in height, the fourth is about twice as tall, the fifth twice that again, and the sixth, shaded red, is the tallest. A red leader line from its top reads 123 in 2026.](/blog/images/2026-12-18-leapps-and-lava-2026-in-review/year-in-review-hero.webp)
 *People who opened a pull request on the LEAPPs or LAVA, one bar per year from 2021 to 2026.*
 
 2026 was the biggest year the LEAPPs have ever had. More people sent code, more tools joined the family, and LAVA (the LEAPPs Artifact Viewer App) got a timeline that puts a whole case on one page.
@@ -27,7 +27,7 @@ This post is a look back. Some numbers, the new tools, and the features I think 
 | People who opened a pull request | 82 | 123 |
 | First-time contributors | 66 | 97 |
 
-The counts cover iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, GLEAPP and LAVA, with bots left out.
+The counts cover iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, GLEAPP and LAVA. The opened and merged totals include 7 pull requests from bots; the other rows leave bots out.
 
 I want to be upfront about that first row. Of the 6,046, 4,914 are mine, 1,125 are yours and 7 came from bots. Most of mine I made working with Claude Code, an AI coding agent. It let me open far more pull requests than I ever could by hand. The number I am proudest of is the third row: pull requests from all of you more than doubled.
 
