@@ -1076,7 +1076,7 @@
         <div>
           <h3>Know before you use it</h3>
           <ul>
-            <li>The programs are not code signed yet. Windows SmartScreen and macOS Gatekeeper will each ask once.</li>
+            <li>Current releases are not code signed, so Windows SmartScreen and macOS Gatekeeper will each ask once. The Windows programs are signed from each probe's next release.</li>
             <li>Unzip to a local folder. Do not run from a network share.</li>
             <li>Each release lists SHA-256 checksums for its programs.</li>
             <li>Run as Python, some features need another file or package. The details say which.</li>
@@ -1087,7 +1087,7 @@
           <div>
             <h4>Executables</h4>
             <p>Current releases carry standalone executables for Windows, macOS and Linux, each on x64 and arm64, built by the probe's own GitHub Actions workflow from the tagged commit, with a <code>SHA256SUMS.txt</code> covering them. In current releases, each archive holds the command line tool and its window as two executables; regfprobe and pstprobe attach the two as separate files instead, listed in <code>SHA256SUMS-binaries.txt</code> for regfprobe and in <code>SHA256SUMS.txt</code> for pstprobe.</p>
-            <p>They are not code signed yet, so Windows SmartScreen and macOS Gatekeeper will each ask once. Unzip to a local folder rather than running from a network share.</p>
+            <p>Current releases are not code signed, so Windows SmartScreen and macOS Gatekeeper will each ask once. The Windows programs are signed from each probe's next release, as the <a href="/releases#code-signing-policy">code signing policy</a> says. The macOS and Linux programs are not signed yet. Unzip to a local folder rather than running from a network share.</p>
           </div>
           <div>
             <h4>Or run the Python file</h4>
@@ -1337,7 +1337,7 @@
             <ul>
               <li>DLEAPP, for its LSA secrets, Credential Manager, Vault, ARSO, Wi-Fi key and Chromium password and cookie artifacts</li>
               <li><code>python -m dpapiprobe triage --image disk.E01</code> as of v0.5.1, plus one command per step: <code>lsa</code>, <code>masterkeys</code>, <code>user-masterkeys</code>, <code>tbal</code>, <code>credential</code>, <code>vault</code>, <code>chromium</code> and more</li>
-              <li>Executables and a window, like the other probes, once the builds can be code signed</li>
+              <li>No executables or window yet, unlike the other probes</li>
             </ul>
           </div>
         </div>
