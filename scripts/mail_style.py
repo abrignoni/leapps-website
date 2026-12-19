@@ -92,7 +92,7 @@ def page(*, title: str, preheader: str, label: str, body: str) -> str:
 <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:{PAPER};">{html.escape(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background:{PAPER};">
 <tr><td align="center" style="padding:28px 16px 40px;">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; table-layout:fixed; word-wrap:break-word; overflow-wrap:anywhere;">
   <tr><td style="padding:0 0 18px; border-bottom:1px solid {STROKE};">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
       <td style="vertical-align:middle;">
