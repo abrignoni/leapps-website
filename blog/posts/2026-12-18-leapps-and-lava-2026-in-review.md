@@ -29,7 +29,7 @@ This post is a look back. Some numbers, the new tools, and the features I think 
 
 The counts cover iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, GLEAPP and LAVA, with bots left out.
 
-I want to be upfront about that first row. 4,914 of the 6,046 are mine, and most of those I made working with Claude Code, an AI coding agent. It let me open far more pull requests than I ever could by hand. The number I am proudest of is the third row: pull requests from all of you more than doubled.
+I want to be upfront about that first row. Of the 6,046, 4,914 are mine, 1,125 are yours and 7 came from bots. Most of mine I made working with Claude Code, an AI coding agent. It let me open far more pull requests than I ever could by hand. The number I am proudest of is the third row: pull requests from all of you more than doubled.
 
 The artifact count grew too. Counting the artifact entries declared in each tool's modules, iLEAPP went from about 460 at the start of the year to about 1,590, ALEAPP from about 350 to about 2,030, RLEAPP from about 175 to about 520, and VLEAPP from 39 to 216. DLEAPP, new this year, already declares about 1,000.
 
