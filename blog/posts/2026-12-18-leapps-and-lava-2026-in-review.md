@@ -42,7 +42,7 @@ The artifact count grew too. Counting the artifact entries declared in each tool
 | July | The LEAPPs move to year-based versions, starting with iLEAPP and ALEAPP 2026.1.0. RLEAPP and VLEAPP finish moving every artifact to LAVA output. LAVA 0.14 adds row tagging and subset export. DLEAPP's first public release. |
 | August | 2026.3.0: Signal and Telegram on Android, Apple Unified Logs, Biome on iOS. LAVA 0.15 adds conversation analytics. |
 | September | 2026.4.0: raw disk images and E01 files go straight into iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP. ALEAPP 2026.3.3 adds more than 70 Android parsers. GLEAPP's first release. |
-| November | LAVA 2026.1.0 brings a case-wide time window and the Timeline. 2026.5.0 gives all five LEAPPs the same new window, by @Johann-PLW. |
+| November | LAVA 2026.1.0 brings a case-wide time window and the Timeline. 2026.5.0 gives iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP the same new window, by @Johann-PLW. |
 | December | 2026.5.1: Windows builds are signed, several LEAPPs get Linux .deb and .rpm packages, ALEAPP reads Android RAM dumps. LEAPP Launcher 2026.1.0. |
 
 ## Two new LEAPPs
