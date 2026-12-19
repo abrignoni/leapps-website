@@ -519,7 +519,7 @@
             <li>USB debugging stores your computer's key on the phone. Reading the phone's identity can leave a Settings search and show the dialer in app usage.</li>
             <li>Use it with the owner's consent or other lawful authority. It does not get around any lock.</li>
             <li>Check who sent each message against the screenshots. Screens an app marks as secure come back black.</li>
-            <li>Android only. The builds are not signed yet.</li>
+            <li>Android only. The Windows builds are signed from the release after v0.3.0. The others are not signed yet.</li>
           </ul>
         </div>
         <details class="lp-more"><summary aria-label="Details and limits for AppWalk">Details and limits</summary>
@@ -539,7 +539,7 @@
               <li>Screens the app marks as secure come back black, logged as <code>blank</code></li>
               <li>Add a file after the walk (WhatsApp's Export chat zip, for example) and it joins the hash chain</li>
               <li>Documents Settings &gt; About phone as screenshots, since adb can no longer read the IMEI or phone number. On phones that give that screen's text, AppWalk reads the values out for you to check. Stock Android, Pixel included, does not. If About phone shows no IMEI, it tries Settings search and then enters <code>*#06#</code> on the dialer. It places no call and records the call log before and after</li>
-              <li>macOS, Windows and Linux, ARM64 and x64. Not signed yet: the README.txt in each pack says how to open it. Get adb from Android's SDK Platform-Tools</li>
+              <li>macOS, Windows and Linux, ARM64 and x64. The Windows builds are signed from the release after v0.3.0. The macOS and Linux builds are not signed yet: the README.txt in each pack says how to open them. Get adb from Android's SDK Platform-Tools</li>
               <li>Tried on an Android 15 emulator, a Pixel 7a with Android 17 (WhatsApp, Signal, Discord, Instagram, Threads and LinkedIn), and a Galaxy A16 5G and a moto g play with Android 16 (Google Messages, WhatsApp, Signal, Messenger, Telegram, Discord, Snapchat, Wire, LINE, TikTok, Instagram and Threads). No iOS. MIT licensed</li>
               <li><a href="https://github.com/abrignoni/appwalk/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener noreferrer">Quick start</a> and <a href="https://github.com/abrignoni/appwalk/blob/main/docs/USER_MANUAL.md" target="_blank" rel="noopener noreferrer">user manual</a></li>
             </ul>
