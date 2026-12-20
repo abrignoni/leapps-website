@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "window_days": 45,
   "items": [
     {
@@ -7,12 +7,6 @@
       "query": "chromiumExtensions",
       "tool": "ALEAPP",
       "date": "2026-12-18"
-    },
-    {
-      "name": "safariWebExtensions",
-      "query": "safariWebExtensions",
-      "tool": "iLEAPP",
-      "date": "2026-12-17"
     },
     {
       "name": "grindrReturn",
@@ -73,6 +67,12 @@
       "query": "binanceReturns",
       "tool": "RLEAPP",
       "date": "2026-11-20"
+    },
+    {
+      "name": "windowsEventLogFreeSpace",
+      "query": "windowsEventLogFreeSpace",
+      "tool": "DLEAPP",
+      "date": "2026-12-11"
     }
   ]
 }
