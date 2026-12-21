@@ -1,5 +1,21 @@
 [
   {
+    "slug": "2026-12-20-samsung-ewlogd-logs-in-aleapp",
+    "title": "Samsung logs in ALEAPP, starting from Josh Hickman's zero",
+    "date": "2026-12-20",
+    "author": "Alexis Brignoni",
+    "tags": [
+      "ALEAPP",
+      "Android",
+      "Samsung",
+      "logs",
+      "artifacts",
+      "DFIR",
+      "open source"
+    ],
+    "excerpt": "Josh Hickman worked out how to read the logs Samsung phones keep in the ewlogd folder. ALEAPP now reads them too. This is the list of the 25 artifacts, and the question each one helps answer."
+  },
+  {
     "slug": "2026-12-18-leapps-and-lava-2026-in-review",
     "title": "The LEAPPs and LAVA: 2026 in review",
     "date": "2026-12-18",
