@@ -1,5 +1,20 @@
 [
   {
+    "slug": "2026-12-21-android-memory-aleapp",
+    "title": "Reading Android RAM with ALEAPP",
+    "date": "2026-12-21",
+    "author": "charpy4n6",
+    "tags": [
+      "ALEAPP",
+      "Android",
+      "memory",
+      "RAM",
+      "artifacts",
+      "research"
+    ],
+    "excerpt": "ALEAPP can now parse an Android RAM dump! Here is what is in memory, what the 118 new Android Memory artifacts pull out of it, and what still needs testing."
+  },
+  {
     "slug": "2026-12-20-samsung-ewlogd-logs-in-aleapp",
     "title": "Samsung logs in ALEAPP, starting from Josh Hickman's zero",
     "date": "2026-12-20",
