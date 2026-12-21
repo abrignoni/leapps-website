@@ -12,17 +12,17 @@
    },
    "window": {
     "views": {
-     "count": 6085,
-     "uniques": 2381,
-     "as_of": "2026-12-20"
+     "count": 6080,
+     "uniques": 2387,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 37532,
-     "uniques": 3188,
-     "as_of": "2026-12-20"
+     "count": 41612,
+     "uniques": 3173,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "aleapp": {
    "repo": "abrignoni/ALEAPP",
@@ -35,17 +35,17 @@
    },
    "window": {
     "views": {
-     "count": 6412,
-     "uniques": 2373,
-     "as_of": "2026-12-20"
+     "count": 6291,
+     "uniques": 2319,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 34002,
-     "uniques": 2954,
-     "as_of": "2026-12-20"
+     "count": 32734,
+     "uniques": 2965,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "rleapp": {
    "repo": "abrignoni/RLEAPP",
@@ -58,17 +58,17 @@
    },
    "window": {
     "views": {
-     "count": 441,
-     "uniques": 159,
-     "as_of": "2026-12-20"
+     "count": 458,
+     "uniques": 157,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 5336,
-     "uniques": 873,
-     "as_of": "2026-12-20"
+     "count": 5174,
+     "uniques": 843,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "vleapp": {
    "repo": "abrignoni/VLEAPP",
@@ -81,17 +81,17 @@
    },
    "window": {
     "views": {
-     "count": 244,
-     "uniques": 115,
-     "as_of": "2026-12-20"
+     "count": 237,
+     "uniques": 114,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 3416,
-     "uniques": 838,
-     "as_of": "2026-12-20"
+     "count": 3335,
+     "uniques": 819,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "lava": {
    "repo": "leapps-org/LAVA-releases",
@@ -104,17 +104,17 @@
    },
    "window": {
     "views": {
-     "count": 149,
-     "uniques": 68,
-     "as_of": "2026-12-20"
+     "count": 147,
+     "uniques": 66,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 23,
-     "uniques": 21,
-     "as_of": "2026-12-20"
+     "count": 19,
+     "uniques": 17,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "dleapp": {
    "repo": "abrignoni/DLEAPP",
@@ -127,17 +127,17 @@
    },
    "window": {
     "views": {
-     "count": 398,
-     "uniques": 175,
-     "as_of": "2026-12-20"
+     "count": 391,
+     "uniques": 173,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 7063,
-     "uniques": 854,
-     "as_of": "2026-12-20"
+     "count": 6824,
+     "uniques": 831,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "gleapp": {
    "repo": "abrignoni/GLEAPP",
@@ -150,17 +150,17 @@
    },
    "window": {
     "views": {
-     "count": 164,
+     "count": 162,
      "uniques": 78,
-     "as_of": "2026-12-20"
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 634,
-     "uniques": 258,
-     "as_of": "2026-12-20"
+     "count": 636,
+     "uniques": 259,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "batchleapp": {
    "repo": "abrignoni/batch-leapp",
@@ -173,17 +173,17 @@
    },
    "window": {
     "views": {
-     "count": 38,
+     "count": 39,
      "uniques": 25,
-     "as_of": "2026-12-20"
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 174,
-     "uniques": 93,
-     "as_of": "2026-12-20"
+     "count": 167,
+     "uniques": 87,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "qnxprobe": {
    "repo": "abrignoni/qnxprobe",
@@ -196,17 +196,17 @@
    },
    "window": {
     "views": {
-     "count": 119,
-     "uniques": 53,
-     "as_of": "2026-12-20"
+     "count": 125,
+     "uniques": 54,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 656,
-     "uniques": 262,
-     "as_of": "2026-12-20"
+     "count": 660,
+     "uniques": 263,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "ewfprobe": {
    "repo": "abrignoni/ewfprobe",
@@ -219,17 +219,17 @@
    },
    "window": {
     "views": {
-     "count": 29,
-     "uniques": 17,
-     "as_of": "2026-12-20"
+     "count": 26,
+     "uniques": 14,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 434,
-     "uniques": 87,
-     "as_of": "2026-12-20"
+     "count": 429,
+     "uniques": 83,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "exoprobe": {
    "repo": "abrignoni/exoprobe",
@@ -242,17 +242,17 @@
    },
    "window": {
     "views": {
-     "count": 29,
-     "uniques": 12,
-     "as_of": "2026-12-20"
+     "count": 27,
+     "uniques": 11,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 276,
-     "uniques": 57,
-     "as_of": "2026-12-20"
+     "count": 273,
+     "uniques": 55,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "chromiumcacheprobe": {
    "repo": "abrignoni/chromiumcacheprobe",
@@ -265,17 +265,17 @@
    },
    "window": {
     "views": {
-     "count": 5,
-     "uniques": 4,
-     "as_of": "2026-12-20"
+     "count": 4,
+     "uniques": 3,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 75,
-     "uniques": 19,
-     "as_of": "2026-12-20"
+     "count": 85,
+     "uniques": 23,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "mediacarve": {
    "repo": "abrignoni/mediacarve",
@@ -289,16 +289,16 @@
    "window": {
     "views": {
      "count": 11,
-     "uniques": 7,
-     "as_of": "2026-12-20"
+     "uniques": 8,
+     "as_of": "2026-12-21"
     },
     "clones": {
      "count": 89,
-     "uniques": 33,
-     "as_of": "2026-12-20"
+     "uniques": 34,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "regfprobe": {
    "repo": "abrignoni/regfprobe",
@@ -311,17 +311,17 @@
    },
    "window": {
     "views": {
-     "count": 10,
-     "uniques": 4,
-     "as_of": "2026-12-20"
+     "count": 8,
+     "uniques": 5,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 171,
-     "uniques": 29,
-     "as_of": "2026-12-20"
+     "count": 197,
+     "uniques": 42,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "pstprobe": {
    "repo": "abrignoni/pstprobe",
@@ -334,17 +334,17 @@
    },
    "window": {
     "views": {
-     "count": 36,
-     "uniques": 17,
-     "as_of": "2026-12-20"
+     "count": 41,
+     "uniques": 21,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 166,
-     "uniques": 45,
-     "as_of": "2026-12-20"
+     "count": 194,
+     "uniques": 56,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   },
   "launcher": {
    "repo": "abrignoni/leapp-launcher",
@@ -357,17 +357,17 @@
    },
    "window": {
     "views": {
-     "count": 51,
-     "uniques": 25,
-     "as_of": "2026-12-20"
+     "count": 54,
+     "uniques": 28,
+     "as_of": "2026-12-21"
     },
     "clones": {
-     "count": 171,
-     "uniques": 41,
-     "as_of": "2026-12-20"
+     "count": 182,
+     "uniques": 47,
+     "as_of": "2026-12-21"
     }
    },
-   "last_success": "2026-12-20T10:37:18Z"
+   "last_success": "2026-12-21T12:41:36Z"
   }
  },
  "months": [
@@ -375,5 +375,5 @@
   "2026-11",
   "2026-12"
  ],
- "updated_at": "2026-12-20T10:37:18Z"
+ "updated_at": "2026-12-21T12:41:36Z"
 }
