@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="How a RAM dump becomes rows in an ALEAPP report">
+  <title>How a RAM dump becomes rows in an ALEAPP report</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect width="920" height="300" fill="#ffffff"/>
+  <text x="24" y="36" font-size="17" font-weight="600" fill="#1f2933">From a RAM dump to an ALEAPP report</text>
+
+  <!-- boxes: x = 24, 206, 388, 570, 752; width 150; y 70; height 120 -->
+  <g fill="none" stroke="#5b6472" stroke-width="1.3">
+    <rect x="24" y="70" width="150" height="120" rx="8"/>
+    <rect x="206" y="70" width="150" height="120" rx="8"/>
+    <rect x="388" y="70" width="150" height="120" rx="8"/>
+    <rect x="570" y="70" width="150" height="120" rx="8"/>
+  </g>
+  <rect x="752" y="70" width="150" height="120" rx="8" fill="#2f6fde" fill-opacity="0.12" stroke="#2f6fde" stroke-width="2"/>
+
+  <g stroke="#5b6472" stroke-width="1.3" fill="none">
+    <path d="M174 130H204" marker-end="url(#arrow)"/>
+    <path d="M356 130H386" marker-end="url(#arrow)"/>
+    <path d="M538 130H568" marker-end="url(#arrow)"/>
+    <path d="M720 130H750" marker-end="url(#arrow)"/>
+  </g>
+
+  <g font-size="14" font-weight="600" fill="#1f2933" text-anchor="middle">
+    <text x="99" y="100">RAM dump</text>
+    <text x="281" y="100">Map the memory</text>
+    <text x="463" y="100">Find known data</text>
+    <text x="645" y="100">Match to the app</text>
+    <text x="827" y="100">ALEAPP report</text>
+  </g>
+  <g font-size="12" fill="#4a5361" text-anchor="middle">
+    <text x="99" y="126">one large file</text>
+    <text x="99" y="144">from the phone,</text>
+    <text x="99" y="162">no file names</text>
+
+    <text x="281" y="126">use the kernel's</text>
+    <text x="281" y="144">page tables to put</text>
+    <text x="281" y="162">pages back in order</text>
+
+    <text x="463" y="126">database pages,</text>
+    <text x="463" y="144">logs, settings,</text>
+    <text x="463" y="162">images, kernel data</text>
+
+    <text x="645" y="126">compare rows with</text>
+    <text x="645" y="144">known table layouts;</text>
+    <text x="645" y="162">no fit, no label</text>
+
+    <text x="827" y="126">HTML and LAVA,</text>
+    <text x="827" y="144">each row with</text>
+    <text x="827" y="162">its place in the dump</text>
+  </g>
+
+  <!-- test and review loop -->
+  <rect x="206" y="224" width="514" height="44" rx="8" fill="#f1f3f6" stroke="#5b6472" stroke-width="1.3"/>
+  <text x="463" y="251" font-size="13" fill="#1f2933" text-anchor="middle">Tested on real RAM dumps and reviewed in the open</text>
+  <g stroke="#5b6472" stroke-width="1.3" fill="none" stroke-dasharray="5 4">
+    <path d="M827 190V246H722" marker-end="url(#arrow)"/>
+    <path d="M281 224V192" marker-end="url(#arrow)"/>
+  </g>
+  <text x="818" y="212" font-size="11.5" fill="#4a5361" text-anchor="end">check the report</text>
+  <text x="290" y="212" font-size="11.5" fill="#4a5361">fix and rerun</text>
+</svg>
