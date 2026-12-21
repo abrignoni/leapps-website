@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="A file system extraction gives ALEAPP named files; a RAM dump gives it one large file of unlabeled pages">
+  <title>A file system extraction gives ALEAPP named files; a RAM dump gives it one large file of unlabeled pages</title>
+  <rect width="920" height="360" fill="#ffffff"/>
+  <text x="24" y="36" font-size="17" font-weight="600" fill="#1f2933">Storage hands ALEAPP named files. Memory hands it raw pages.</text>
+
+  <!-- left panel: file system extraction -->
+  <rect x="24" y="60" width="400" height="276" rx="8" fill="none" stroke="#5b6472" stroke-width="1.3"/>
+  <text x="44" y="90" font-size="14" font-weight="600" fill="#1f2933">File system extraction</text>
+  <text x="44" y="110" font-size="12" fill="#4a5361">folders and file names tell ALEAPP what each file is</text>
+  <g font-size="13" fill="#1f2933" font-family="Consolas, Menlo, monospace">
+    <text x="52" y="146">data/</text>
+    <text x="76" y="172">data/</text>
+    <text x="100" y="198">com.example.messages/</text>
+    <text x="124" y="224">databases/</text>
+    <text x="148" y="250">messages.db</text>
+    <text x="124" y="276">shared_prefs/</text>
+    <text x="148" y="302">settings.xml</text>
+  </g>
+  <g stroke="#b7bec8" stroke-width="1" fill="none">
+    <path d="M60 152V168H72"/>
+    <path d="M84 178V194H96"/>
+    <path d="M108 204V272H120"/>
+    <path d="M108 220H120"/>
+    <path d="M132 230V246H144"/>
+    <path d="M132 282V298H144"/>
+  </g>
+
+  <!-- right panel: RAM dump -->
+  <rect x="456" y="60" width="440" height="276" rx="8" fill="none" stroke="#5b6472" stroke-width="1.3"/>
+  <text x="476" y="90" font-size="14" font-weight="600" fill="#1f2933">RAM dump</text>
+  <text x="476" y="110" font-size="12" fill="#4a5361">one file of memory pages, no names, not in order</text>
+
+  <!-- grid of pages: 12 columns x 5 rows, cell 30x22, gap 4, origin 476,126 -->
+  <g fill="#eef0f3" stroke="#c9ced6" stroke-width="1">
+    <rect x="476" y="126" width="30" height="22"/><rect x="510" y="126" width="30" height="22"/><rect x="544" y="126" width="30" height="22"/><rect x="578" y="126" width="30" height="22"/><rect x="612" y="126" width="30" height="22"/><rect x="646" y="126" width="30" height="22"/><rect x="680" y="126" width="30" height="22"/><rect x="714" y="126" width="30" height="22"/><rect x="748" y="126" width="30" height="22"/><rect x="782" y="126" width="30" height="22"/><rect x="816" y="126" width="30" height="22"/><rect x="850" y="126" width="30" height="22"/>
+    <rect x="476" y="152" width="30" height="22"/><rect x="510" y="152" width="30" height="22"/><rect x="544" y="152" width="30" height="22"/><rect x="578" y="152" width="30" height="22"/><rect x="612" y="152" width="30" height="22"/><rect x="646" y="152" width="30" height="22"/><rect x="680" y="152" width="30" height="22"/><rect x="714" y="152" width="30" height="22"/><rect x="748" y="152" width="30" height="22"/><rect x="782" y="152" width="30" height="22"/><rect x="816" y="152" width="30" height="22"/><rect x="850" y="152" width="30" height="22"/>
+    <rect x="476" y="178" width="30" height="22"/><rect x="510" y="178" width="30" height="22"/><rect x="544" y="178" width="30" height="22"/><rect x="578" y="178" width="30" height="22"/><rect x="612" y="178" width="30" height="22"/><rect x="646" y="178" width="30" height="22"/><rect x="680" y="178" width="30" height="22"/><rect x="714" y="178" width="30" height="22"/><rect x="748" y="178" width="30" height="22"/><rect x="782" y="178" width="30" height="22"/><rect x="816" y="178" width="30" height="22"/><rect x="850" y="178" width="30" height="22"/>
+    <rect x="476" y="204" width="30" height="22"/><rect x="510" y="204" width="30" height="22"/><rect x="544" y="204" width="30" height="22"/><rect x="578" y="204" width="30" height="22"/><rect x="612" y="204" width="30" height="22"/><rect x="646" y="204" width="30" height="22"/><rect x="680" y="204" width="30" height="22"/><rect x="714" y="204" width="30" height="22"/><rect x="748" y="204" width="30" height="22"/><rect x="782" y="204" width="30" height="22"/><rect x="816" y="204" width="30" height="22"/><rect x="850" y="204" width="30" height="22"/>
+    <rect x="476" y="230" width="30" height="22"/><rect x="510" y="230" width="30" height="22"/><rect x="544" y="230" width="30" height="22"/><rect x="578" y="230" width="30" height="22"/><rect x="612" y="230" width="30" height="22"/><rect x="646" y="230" width="30" height="22"/><rect x="680" y="230" width="30" height="22"/><rect x="714" y="230" width="30" height="22"/><rect x="748" y="230" width="30" height="22"/><rect x="782" y="230" width="30" height="22"/><rect x="816" y="230" width="30" height="22"/><rect x="850" y="230" width="30" height="22"/>
+  </g>
+  <!-- recognized pages -->
+  <g stroke-width="1.5">
+    <rect x="544" y="152" width="30" height="22" fill="#2f6fde" fill-opacity="0.35" stroke="#2f6fde"/>
+    <rect x="782" y="126" width="30" height="22" fill="#2f6fde" fill-opacity="0.35" stroke="#2f6fde"/>
+    <rect x="680" y="230" width="30" height="22" fill="#2f6fde" fill-opacity="0.35" stroke="#2f6fde"/>
+    <rect x="510" y="204" width="30" height="22" fill="#e08a1e" fill-opacity="0.35" stroke="#e08a1e"/>
+    <rect x="816" y="178" width="30" height="22" fill="#e08a1e" fill-opacity="0.35" stroke="#e08a1e"/>
+    <rect x="646" y="126" width="30" height="22" fill="#2a9d6f" fill-opacity="0.35" stroke="#2a9d6f"/>
+    <rect x="748" y="204" width="30" height="22" fill="#9b5de5" fill-opacity="0.35" stroke="#9b5de5"/>
+    <rect x="782" y="204" width="30" height="22" fill="#9b5de5" fill-opacity="0.35" stroke="#9b5de5"/>
+  </g>
+  <!-- letters, so the categories do not rely on color alone -->
+  <g font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">
+    <text x="559" y="168">D</text>
+    <text x="797" y="142">D</text>
+    <text x="695" y="246">D</text>
+    <text x="525" y="220">L</text>
+    <text x="831" y="194">L</text>
+    <text x="661" y="142">S</text>
+    <text x="763" y="220">I</text>
+    <text x="797" y="220">I</text>
+  </g>
+  <!-- key -->
+  <g font-size="12" fill="#1f2933">
+    <rect x="476" y="272" width="14" height="14" fill="#2f6fde" fill-opacity="0.35" stroke="#2f6fde" stroke-width="1.5"/>
+    <text x="496" y="284">database page</text>
+    <rect x="600" y="272" width="14" height="14" fill="#e08a1e" fill-opacity="0.35" stroke="#e08a1e" stroke-width="1.5"/>
+    <text x="620" y="284">log record</text>
+    <rect x="708" y="272" width="14" height="14" fill="#2a9d6f" fill-opacity="0.35" stroke="#2a9d6f" stroke-width="1.5"/>
+    <text x="728" y="284">settings text</text>
+    <rect x="476" y="298" width="14" height="14" fill="#9b5de5" fill-opacity="0.35" stroke="#9b5de5" stroke-width="1.5"/>
+    <text x="496" y="310">image</text>
+    <rect x="600" y="298" width="14" height="14" fill="#eef0f3" stroke="#c9ced6" stroke-width="1"/>
+    <text x="620" y="310">everything else the parser does not recognize</text>
+  </g>
+  <g font-size="10.5" font-weight="700" fill="#1f2933" text-anchor="middle">
+    <text x="483" y="283">D</text>
+    <text x="607" y="283">L</text>
+    <text x="715" y="283">S</text>
+    <text x="483" y="309">I</text>
+  </g>
+</svg>
