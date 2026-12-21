@@ -58,6 +58,8 @@ There are 118 Android Memory artifacts. They fall into the following groups:
 
 Every row includes the offset in the dump where it was found. Go to that offset and look!
 
+There are two exceptions. Anything read back from zram is compressed in the dump, and a record that was put back together from more than one page won't all be in one place. If you don't see the whole record at the offset, that alone does not make the row wrong.
+
 If a record in the report is damaged or cut short, the report says so. It does not fill in the gap.
 
 Don't expect every artifact to have results. What you get depends on the phone and what it was doing when the memory was captured, and several of the artifacts are for apps found only on Samsung phones.
@@ -100,7 +102,7 @@ Thank you, Alexis! These artifacts are so much better because of the time you pu
 - **Column names are not made up.** They come from the app's own table definitions, found in the same dump. A row that fits no known table is not given column names.
 - **Read the notes for each artifact.** They explain what the values mean and where that information came from. If a meaning was not confirmed, the notes aim to say so.
 - **A missing record does not mean it never existed.** Memory is a snapshot, not a full history.
-- **Verify it.** Check the row at its offset in the dump, and compare it with other evidence when you can. The testing is still on you.
+- **Verify it.** Check the row at its offset in the dump (keeping those two exceptions in mind), and compare it with other evidence when you can. The testing is still on you.
 
 ## What still needs work
 
