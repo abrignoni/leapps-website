@@ -169,6 +169,10 @@ def validate_art(path: Path, slugs: set, errors: list) -> None:
     if path.stem not in slugs:
         errors.append(f"{path.name}: no post has this slug, so the drawing would never show.")
     source = path.read_text(encoding="utf-8")
+    # The parser drops comments, CDATA and processing instructions, but the page
+    # gets the file as written, so none of them may be there.
+    if "<!" in source or "<?" in source:
+        errors.append(f"{path.name}: comments, CDATA, doctypes and <? ?> instructions are not allowed in a drawing.")
     try:
         root = ET.fromstring(source)
     except ET.ParseError as exc:
@@ -181,7 +185,9 @@ def validate_art(path: Path, slugs: set, errors: list) -> None:
         if tag not in ART_TAGS:
             errors.append(f"{path.name}: <{tag}> is not allowed in a drawing.")
         for name in el.attrib:
-            if name.lower().startswith("on") or name.lower().endswith("href") or name == "style":
+            low = name.lower()  # HTML reads attribute names in any case
+            if low.startswith("on") or low.endswith("href") or low in ("style", "class", "id") and not (
+                    low == "id" and tag in ("pattern", "clipPath")):
                 errors.append(f"{path.name}: the {name} attribute is not allowed in a drawing.")
 
 
