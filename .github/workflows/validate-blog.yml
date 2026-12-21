@@ -10,6 +10,7 @@ on:
     paths:
       - 'blog/posts/**'
       - 'scripts/generate_blog_index.py'
+      - 'tools/field-art/stories/*.svg'
       - '.github/workflows/validate-blog.yml'
   workflow_dispatch:
 

@@ -161,9 +161,9 @@ Blog content is **not** served by the Worker — `index.json` and each `<slug>.m
 
 Every page loads `css/field.css` and `js/field.js`. Colors are variables at the top of `field.css`, once for light and once for dark. Use the variables, not fixed colors, so both themes keep working.
 
-**Featured blog post.** The story at the top of the blog is a marked block in `blog.html` (`FEATURED STORY`). The comment there lists what to change.
+**Featured blog post.** The newest post takes the top of the blog when it merges. `scripts/generate_blog_index.py` writes the block, so do not edit it by hand. In a post's frontmatter, `feature: false` keeps it out of the top spot and `pinned: true` holds it there (and at the top of the list) until you remove the line.
 
-**Featured drawings.** `tools/field-art/kit.py` holds the rules and the parts. Each drawing is one short script in `tools/field-art/stories/`. Run it to write the SVG, then paste the SVG inside the `coverart` link in `blog.html`. It has to be inline for the dark theme to recolor it.
+**Featured drawings.** `tools/field-art/kit.py` holds the rules and the parts. Each drawing is one short script in `tools/field-art/stories/`, named for the post's slug. Run it to write `<slug>.svg` next to it and commit both. The generator puts the SVG in the page. A post with no drawing is featured as text only, and a drawing added later shows up when it merges.
 
 **Posts that explain a parser.** Add a line to `RESEARCH` in `js/field.js`. The catalog record then links to the post, and the post links back to the record.
 

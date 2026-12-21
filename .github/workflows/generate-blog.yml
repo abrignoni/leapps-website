@@ -19,6 +19,7 @@ on:
     paths:
       - 'blog/posts/*.md'
       - 'scripts/generate_blog_index.py'
+      - 'tools/field-art/stories/*.svg'
       - 'tools/og-cards/**'
       - '.github/workflows/generate-blog.yml'
   workflow_dispatch:
