@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "window_days": 45,
   "items": [
     {
-      "name": "chromiumExtensions",
-      "query": "chromiumExtensions",
+      "name": "samsungEwlogd",
+      "query": "samsungEwlogd",
       "tool": "ALEAPP",
-      "date": "2026-12-18"
+      "date": "2026-12-21"
     },
     {
       "name": "grindrReturn",
@@ -21,10 +21,10 @@
       "date": "2026-12-13"
     },
     {
-      "name": "firefoxAddons",
-      "query": "firefoxAddons",
+      "name": "chromiumExtensions",
+      "query": "chromiumExtensions",
       "tool": "ALEAPP",
-      "date": "2026-12-17"
+      "date": "2026-12-18"
     },
     {
       "name": "applePrivacyExport",
@@ -39,8 +39,8 @@
       "date": "2026-12-13"
     },
     {
-      "name": "vivoFileManagerRecycleBin",
-      "query": "vivoFileManagerRecycleBin",
+      "name": "firefoxAddons",
+      "query": "firefoxAddons",
       "tool": "ALEAPP",
       "date": "2026-12-17"
     },
@@ -57,8 +57,8 @@
       "date": "2026-12-11"
     },
     {
-      "name": "tonkeeper",
-      "query": "tonkeeper",
+      "name": "vivoFileManagerRecycleBin",
+      "query": "vivoFileManagerRecycleBin",
       "tool": "ALEAPP",
       "date": "2026-12-17"
     },
