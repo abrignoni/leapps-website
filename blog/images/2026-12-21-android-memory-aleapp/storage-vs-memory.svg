@@ -49,6 +49,17 @@
     <rect x="748" y="204" width="30" height="22" fill="#9b5de5" fill-opacity="0.35" stroke="#9b5de5"/>
     <rect x="782" y="204" width="30" height="22" fill="#9b5de5" fill-opacity="0.35" stroke="#9b5de5"/>
   </g>
+  <!-- letters, so the categories do not rely on color alone -->
+  <g font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">
+    <text x="559" y="168">D</text>
+    <text x="797" y="142">D</text>
+    <text x="695" y="246">D</text>
+    <text x="525" y="220">L</text>
+    <text x="831" y="194">L</text>
+    <text x="661" y="142">S</text>
+    <text x="763" y="220">I</text>
+    <text x="797" y="220">I</text>
+  </g>
   <!-- key -->
   <g font-size="12" fill="#1f2933">
     <rect x="476" y="272" width="14" height="14" fill="#2f6fde" fill-opacity="0.35" stroke="#2f6fde" stroke-width="1.5"/>
@@ -61,5 +72,11 @@
     <text x="496" y="310">image</text>
     <rect x="600" y="298" width="14" height="14" fill="#eef0f3" stroke="#c9ced6" stroke-width="1"/>
     <text x="620" y="310">everything else the parser does not recognize</text>
+  </g>
+  <g font-size="10.5" font-weight="700" fill="#1f2933" text-anchor="middle">
+    <text x="483" y="283">D</text>
+    <text x="607" y="283">L</text>
+    <text x="715" y="283">S</text>
+    <text x="483" y="309">I</text>
   </g>
 </svg>
