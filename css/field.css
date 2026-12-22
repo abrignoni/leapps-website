@@ -138,29 +138,20 @@ em { font-style: italic; }
 .lavasec img, .film video { display: block; width: 100%; height: auto; border: 1px solid var(--stroke); border-radius: 4px; }
 .film video { aspect-ratio: 16 / 9; background: #000; }
 .film figcaption { color: var(--muted); font-size: .94rem; margin-top: .8rem; max-width: 46rem; }
-.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2.5rem; margin-top: 2rem; }
-.traits div { border-top: 1px solid var(--stroke); padding: 1.15rem 0 1.5rem; }
-.traits h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .35rem; }
-.traits p { color: var(--muted); font-size: .97rem; line-height: 1.55; }
 .faq-item { border-top: 1px solid var(--stroke); }
 .faq-item:last-child { border-bottom: 1px solid var(--stroke); }
-/* Hidden until Find opens them, but their borders would still stack up as a thick line. */
-.faq-item[hidden] { border: 0; }
-.faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1.5rem; text-align: left; padding: 1.05rem 0; font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; }
-.faq-trigger::after, .entry summary::after { content: ''; flex: none; width: 16px; height: 16px; background: linear-gradient(var(--accent), var(--accent)) center / 16px 1.6px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 1.6px 16px no-repeat; }
-.faq-trigger[aria-expanded=true]::after, .entry[open] > summary::after { background-size: 16px 1.6px, 0 0; }
-.faq-answer { display: none; color: var(--soft); line-height: 1.65; padding: 0 2.5rem 1.4rem 0; max-width: 48rem; }
-.faq-trigger[aria-expanded=true] + .faq-answer { display: block; }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; text-align: left; padding: 1.05rem 0; font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; }
+.faq-item summary::after, .entry summary::after { content: ''; flex: none; width: 16px; height: 16px; background: linear-gradient(var(--accent), var(--accent)) center / 16px 1.6px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 1.6px 16px no-repeat; }
+.faq-item[open] > summary::after, .entry[open] > summary::after { background-size: 16px 1.6px, 0 0; }
+.faq-answer { color: var(--soft); line-height: 1.65; padding: 0 2.5rem 1.4rem 0; max-width: 48rem; }
 .faq-answer a, .people a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.more { color: var(--accent); font-weight: 600; margin-top: 1.4rem; }
-.seen a { display: grid; grid-template-columns: 9rem 1fr; gap: .1rem 1.5rem; align-items: baseline; border-top: 1px solid var(--stroke); padding: 1.1rem 0; }
-.seen b { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
-.seen b + span { grid-column: 2; color: var(--muted); font-size: .96rem; }
 .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 0; }
 .numbers div { border-top: 1px solid var(--rule); padding-top: 1rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .numbers dd { font: 400 clamp(2.2rem, 3.5vw, 3.3rem)/1.05 var(--serif); letter-spacing: -.03em; }
 .numbers dt { color: var(--muted); font-size: .94rem; margin-top: .3rem; }
 .people .note { margin-top: 1.5rem; max-width: 46rem; }
+.faq { margin-bottom: 3.5rem; scroll-margin-top: 2rem; }
+.faq h2 { margin-bottom: 1.25rem; }
 .linkrow { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
 .mailing .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding-block: 3.2rem; align-items: start; }
 .mailing p { color: var(--muted); margin-top: .7rem; max-width: 24rem; text-wrap: pretty; }
@@ -430,8 +421,6 @@ summary::-webkit-details-marker { display: none; }
   .split { padding-block: 2.2rem; } .split > div:first-child { margin-bottom: 1.3rem; } .split h2 { margin-bottom: .5rem; }
   .blogteaser > div:first-child { display: flex; align-items: baseline; justify-content: space-between; }
   .posts span { font-size: 1.18rem; } .posts small { font-size: .78rem; }
-  .traits { grid-template-columns: 1fr; }
-  .seen a { grid-template-columns: 1fr; gap: .15rem; } .seen b + span { grid-column: 1; }
   .mailing .wrap { padding-block: 2.2rem; }
   .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1rem; }
   .fcols div { gap: .25rem; } .fcols a { padding: .3rem 0; }
