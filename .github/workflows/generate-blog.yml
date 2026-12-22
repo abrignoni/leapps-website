@@ -1,7 +1,7 @@
 name: Generate blog index and cards
 
 # Regenerates blog/posts/index.json (from post frontmatter) AND the OG social
-# cards, then commits both in one push. This is a single job on purpose:
+# cards and the PNG copies of the drawings, then commits them in one push. This is a single job on purpose:
 #
 # GitHub does not trigger workflows from pushes made with the default
 # GITHUB_TOKEN, so an index-generating job that pushed index.json could NOT
@@ -65,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add blog/posts/index.json blog/og sitemap.xml blog.html
+          git add blog/posts/index.json blog/og blog/art sitemap.xml blog.html
           if git diff --cached --quiet; then
             echo "Nothing to update."
           else

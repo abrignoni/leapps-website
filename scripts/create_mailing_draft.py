@@ -9,7 +9,11 @@ the Mailjet dashboard (Campaigns) and send it from there.
 Usage:
     python3 scripts/create_mailing_draft.py [--dry-run] [--subject "..."] blog/posts/<slug>.md ...
 
---subject overrides the default "New on the LEAPPs Blog: <title>" line. Use it when
+The picture is the post's drawing (tools/field-art/stories/<slug>.svg), served as
+blog/art/<slug>.png. A post without one gets no picture. The link card is not used
+here: it repeats the logo, title, author and date that the email already prints.
+
+--subject overrides the default subject, which is the post's title. Use it when
 announcing an update to a post subscribers were already told about, so the second
 email does not arrive wearing the first one's subject.
 
@@ -29,11 +33,12 @@ import os
 import sys
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from generate_blog_index import parse_frontmatter  # noqa: E402
-from mail_style import (INK, MONO, MUTED, SANS, SERIF, SITE, SOFT, STROKE,  # noqa: E402
+from generate_blog_index import ART_DIR, parse_frontmatter  # noqa: E402
+from mail_style import (INK, MONO, MUTED, SANS, SERIF, SITE, SOFT,  # noqa: E402
                         button, long_date, page, tool_for)
 
 API_BASE = "https://api.mailjet.com/v3/REST"
@@ -59,6 +64,21 @@ def mailjet_post(path: str, payload: dict, key: str, secret: str) -> dict:
         raise SystemExit(1) from err
 
 
+def drawing_row(slug: str, post_url: str) -> str:
+    """The post's drawing, linked to the post, or nothing if it has none."""
+    svg = ART_DIR / f"{slug}.svg"
+    if not svg.exists():
+        return ""
+    alt = html.escape(ET.parse(svg).getroot().get("aria-label", ""))
+    return f"""
+  <tr><td style="padding:22px 0 0;">
+    <a href="{post_url}" style="text-decoration:none;">
+      <img src="{SITE}/blog/art/{slug}.png" alt="{alt}" width="600"
+           style="display:block; width:100%; height:auto; border:0;" />
+    </a>
+  </td></tr>"""
+
+
 def build_email(meta: dict, slug: str) -> tuple[str, str]:
     """Return (html_part, text_part) for the announcement email."""
     title = html.escape(meta["title"])
@@ -66,22 +86,15 @@ def build_email(meta: dict, slug: str) -> tuple[str, str]:
     excerpt = html.escape(meta["excerpt"])
     date = meta["date"]
     post_url = f"{SITE}/blog-post?post={slug}"
-    card_url = f"{SITE}/blog/og/{slug}.png"
 
     label = "New on the blog" + (f" · {tool}" if (tool := tool_for(meta.get("tags"))) else "")
-    body = f"""
-  <tr><td style="padding:26px 0 0;">
-    <a href="{post_url}" style="text-decoration:none;">
-      <img src="{card_url}" alt="{title}" width="600"
-           style="display:block; width:100%; height:auto; border:1px solid {STROKE};" />
-    </a>
-  </td></tr>
+    body = f"""{drawing_row(slug, post_url)}
   <tr><td style="padding:28px 0 36px;">
     <h1 style="margin:0 0 14px; font-family:{SERIF}; font-size:36px; font-weight:400; line-height:1.08; letter-spacing:-0.5px;">
       <a href="{post_url}" style="color:{INK}; text-decoration:none;">{title}</a>
     </h1>
-    <p style="margin:0 0 20px; font-family:{SANS}; font-size:17px; line-height:1.55; color:{SOFT};">{excerpt}</p>
-    <p style="margin:0 0 26px; padding:12px 0 0; border-top:1px solid {INK}; font-family:{MONO}; font-size:13px; line-height:1.5; color:{MUTED};">
+    <p style="margin:0 0 14px; font-family:{SANS}; font-size:17px; line-height:1.55; color:{SOFT};">{excerpt}</p>
+    <p style="margin:0 0 24px; font-family:{MONO}; font-size:13px; line-height:1.5; color:{MUTED};">
       {author} &middot; {html.escape(long_date(date))}
     </p>
     {button(post_url, "Read the post")}
@@ -140,7 +153,7 @@ def main() -> int:
             continue
 
         slug = path.stem
-        subject = custom_subject or f"New on the LEAPPs Blog: {meta['title']}"
+        subject = custom_subject or meta["title"]
         html_part, text_part = build_email(meta, slug)
 
         if dry_run:
