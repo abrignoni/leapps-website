@@ -1,6 +1,8 @@
 // Generates 1200x630 Open Graph social cards for the LEAPPs blog.
 // Reads blog/posts/index.json and writes blog/og/<slug>.png (+ default.png).
-// Run: node generate.mjs   (CI runs this on push; see .github/workflows/og-cards.yml)
+// Also writes each featured drawing as blog/art/<slug>.png, because email clients
+// do not show SVG and the blog mailer uses the drawing as its picture.
+// Run: node generate.mjs   (CI runs this on push; see .github/workflows/generate-blog.yml)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +15,8 @@ const repo = path.resolve(here, '..', '..');
 const fontsDir = path.join(here, 'fonts');
 const indexPath = path.join(repo, 'blog', 'posts', 'index.json');
 const outDir = path.join(repo, 'blog', 'og');
+const storiesDir = path.join(repo, 'tools', 'field-art', 'stories');
+const artDir = path.join(repo, 'blog', 'art');
 
 // Field guide palette and type, taken from css/field.css (light theme).
 const PAPER = '#faf9f4';
@@ -118,6 +122,22 @@ async function render(vdom, outPath) {
   fs.writeFileSync(outPath, png);
 }
 
+// The drawing on paper, 1200 wide. Its labels use IBM Plex Mono only, as a ttf
+// because resvg cannot read woff. No system fonts, so every machine draws the same.
+function renderArt(svgPath, outPath) {
+  const png = new Resvg(fs.readFileSync(svgPath, 'utf8'), {
+    background: PAPER,
+    fitTo: { mode: 'width', value: 1200 },
+    font: {
+      fontFiles: [path.join(fontsDir, 'IBMPlexMono-Regular.ttf')],
+      loadSystemFonts: false,
+      defaultFontFamily: 'IBM Plex Mono',
+      monospaceFamily: 'IBM Plex Mono',
+    },
+  }).render().asPng();
+  fs.writeFileSync(outPath, png);
+}
+
 async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const posts = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
@@ -147,7 +167,14 @@ async function main() {
   }), path.join(outDir, 'default.png'));
   console.log('  card: default.png');
 
-  console.log(`\nGenerated ${made} post cards + default.`);
+  fs.mkdirSync(artDir, { recursive: true });
+  const drawings = fs.readdirSync(storiesDir).filter(f => f.endsWith('.svg')).sort();
+  for (const f of drawings) {
+    renderArt(path.join(storiesDir, f), path.join(artDir, f.replace(/\.svg$/, '.png')));
+    console.log(`  drawing: ${f.replace(/\.svg$/, '.png')}`);
+  }
+
+  console.log(`\nGenerated ${made} post cards + default, ${drawings.length} drawings.`);
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
