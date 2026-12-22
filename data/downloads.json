@@ -2895,26 +2895,26 @@
     {
       "date": "2026-12-22",
       "totals": {
-        "ileapp": 113394,
-        "aleapp": 90998,
-        "rleapp": 8736,
-        "vleapp": 4991,
-        "lava": 7644,
-        "dleapp": 4053,
-        "gleapp": 2657,
-        "batchleapp": 1365
+        "ileapp": 113484,
+        "aleapp": 91114,
+        "rleapp": 8813,
+        "vleapp": 5007,
+        "lava": 7675,
+        "dleapp": 4083,
+        "gleapp": 2677,
+        "batchleapp": 1366
       },
       "probes": {
         "qnxprobe": 1441,
         "ewfprobe": 711,
-        "exoprobe": 253,
+        "exoprobe": 256,
         "chromiumcacheprobe": 99,
         "mediacarve": 146,
         "regfprobe": 179,
         "pstprobe": 260
       },
       "launcher": {
-        "launcher": 358
+        "launcher": 380
       }
     }
   ]

@@ -3,9 +3,15 @@
   "window_days": 45,
   "items": [
     {
-      "name": "biomeScreenSharing",
-      "query": "biomeScreenSharing",
+      "name": "spotlightStore",
+      "query": "spotlightStore",
       "tool": "iLEAPP",
+      "date": "2026-12-22"
+    },
+    {
+      "name": "deviceHealthServices Events",
+      "query": "deviceHealthServices_Events",
+      "tool": "ALEAPP",
       "date": "2026-12-22"
     },
     {
@@ -15,21 +21,21 @@
       "date": "2026-12-22"
     },
     {
-      "name": "androidStorageVolumeRecords",
-      "query": "androidStorageVolumeRecords",
-      "tool": "ALEAPP",
-      "date": "2026-12-21"
-    },
-    {
       "name": "grindrReturn",
       "query": "grindrReturn",
       "tool": "RLEAPP",
       "date": "2026-12-15"
     },
     {
-      "name": "tikTokTako",
-      "query": "tikTokTako",
+      "name": "biomeLocationHashedCoordinates",
+      "query": "biomeLocationHashedCoordinates",
       "tool": "iLEAPP",
+      "date": "2026-12-22"
+    },
+    {
+      "name": "discordAccounts",
+      "query": "discordAccounts",
+      "tool": "ALEAPP",
       "date": "2026-12-22"
     },
     {
@@ -39,21 +45,21 @@
       "date": "2026-12-22"
     },
     {
-      "name": "telegramX",
-      "query": "telegramX",
-      "tool": "ALEAPP",
-      "date": "2026-12-21"
-    },
-    {
       "name": "applePrivacyExport",
       "query": "applePrivacyExport",
       "tool": "RLEAPP",
       "date": "2026-12-14"
     },
     {
-      "name": "appleWatchApps",
-      "query": "appleWatchApps",
+      "name": "biomeScreenSharing",
+      "query": "biomeScreenSharing",
       "tool": "iLEAPP",
+      "date": "2026-12-22"
+    },
+    {
+      "name": "discordActivity",
+      "query": "discordActivity",
+      "tool": "ALEAPP",
       "date": "2026-12-22"
     },
     {
@@ -67,12 +73,6 @@
       "query": "rocketChatServerArchive",
       "tool": "RLEAPP",
       "date": "2026-12-01"
-    },
-    {
-      "name": "appleWatchQueuedNotifications",
-      "query": "appleWatchQueuedNotifications",
-      "tool": "iLEAPP",
-      "date": "2026-12-22"
     }
   ]
 }
