@@ -73,7 +73,7 @@
 .lp-cl-entry::before { content: ''; position: absolute; left: -1.57rem; top: .45rem; width: 8px; height: 8px; border-radius: 50%; background: #2C2C2C; border: 1px solid var(--rule); transition: background .2s; }
 .lp-cl-entry.latest::before { background: var(--gold); border-color: var(--gold); }
 .lp-cl-entry.hidden { display: none; }
-.lp-cl-entry:focus { outline: none; }
+.lp-cl-entry:focus:not(:focus-visible) { outline: none; }
 .lp-cl-more { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.5rem; }
 .lp-cl-more[hidden] { display: none; }
 .lp-cl-more p { margin-right: .6rem; color: var(--muted); }

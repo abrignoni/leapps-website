@@ -177,9 +177,14 @@ def check(all_pages: dict) -> list:
             errors.append(f"{name}: uses icons but does not load css/icons.css")
 
     for style in sorted((ROOT / "css").glob("*.css")):
-        for font in re.findall(r"url\([\"']?(/[^\"')?#]+)", style.read_text(encoding="utf-8")):
-            if not (ROOT / font.lstrip("/")).is_file():
-                errors.append(f"css/{style.name}: {font} does not exist")
+        rules = re.sub(r"/\*.*?\*/", "", style.read_text(encoding="utf-8"), flags=re.S)
+        for quoted, bare in re.findall(r"url\(\s*(?:[\"']([^\"']*)|([^\"')\s]+))", rules):
+            parts = urlsplit(quoted or bare)
+            if parts.scheme or parts.netloc or not parts.path:
+                continue
+            base = ROOT if parts.path.startswith("/") else style.parent
+            if not (base / unquote(parts.path).lstrip("/")).is_file():
+                errors.append(f"css/{style.name}: {parts.path} does not exist")
 
     full = questions(all_pages.get("docs.html", ""))
     for question, answer in questions(all_pages.get("index.html", "")).items():

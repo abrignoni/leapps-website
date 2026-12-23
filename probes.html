@@ -835,9 +835,10 @@
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-mediacarve"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-mediacarve"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/mediacarve" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a><a href="/videos/mediacarve-intro.mp4?v=20261017" class="lp-gh-link lp-video-open" data-video="mediacarve" data-v="20261017" data-title="mediacarve in under a minute"><i class="ti ti-player-play"></i>Watch</a></div>
       </div>
       <div class="lp-about-box lp-about-short lp-brief">
-        <p>Finds pictures, video, audio, databases, archives and PDFs by their signature when no filesystem can name them. It counts what is recoverable, or writes it to a folder or a zip.</p>
+        <p>Finds pictures, video and audio by their signature when no filesystem can name them. It counts what is recoverable, or writes it to a folder or a zip.</p>
         <h3>Know before you use it</h3>
         <ul>
+          <li>It looks for icons, SQLite databases, binary plists, ZIP archives and PDFs only when you ask with <code>-k</code>.</li>
           <li>Carved files have no names, paths or timestamps.</li>
           <li>A fragmented file comes back only as far as its first fragment.</li>
         </ul>
