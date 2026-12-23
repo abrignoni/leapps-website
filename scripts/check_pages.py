@@ -7,7 +7,8 @@ This reads the files only. It makes no network requests, so it says nothing
 about links to other sites.
 
     1. Every link, image and script on this site points at a file that exists,
-       and a link to part of a page (#name) names something on that page.
+       and a link to part of a page (#name) names something on that page. Every
+       file a stylesheet loads exists too.
     2. The menu and the footer are the same on every page.
     3. Every page asks for the same version of each shared stylesheet and script.
     4. Every icon a page uses is in css/icons.css.
@@ -22,10 +23,10 @@ Usage:
 
 from __future__ import annotations
 
-import html
 import re
 import sys
 from collections import defaultdict
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
@@ -46,10 +47,27 @@ def icons_used() -> set:
     return {name for p in sources for name in ICON_RE.findall(p.read_text(encoding="utf-8"))}
 
 
-def markup(source: str) -> str:
-    """The page without comments, styles and scripts, whose text only looks like markup."""
-    source = re.sub(r"<!--.*?-->", "", source, flags=re.S)
-    return re.sub(r"(<(script|style)\b[^>]*>).*?</\2>", r"\1", source, flags=re.S)
+class Page(HTMLParser):
+    """What the checks need from one page. Text inside scripts and styles is not markup."""
+
+    def __init__(self, source: str):
+        super().__init__()
+        self.links: list = []
+        self.ids: list = []
+        self.no_alt: list = []
+        self.h1 = 0
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        self.links += [values[k].strip() for k in ("href", "src", "poster") if values.get(k)]
+        if values.get("id"):
+            self.ids.append(values["id"])
+        if tag == "img" and "alt" not in values:
+            self.no_alt.append(values.get("src", ""))
+        if tag == "h1":
+            self.h1 += 1
 
 
 def target_file(path: str):
@@ -64,15 +82,14 @@ def target_file(path: str):
     return None
 
 
-def check_links(name: str, body: str, ids: dict, errors: list) -> None:
-    for raw in re.findall(r"\b(?:href|src|poster)=\"([^\"]*)\"", body):
-        link = html.unescape(raw).strip()
+def check_links(name: str, links: list, ids: dict, errors: list) -> None:
+    for link in links:
         parts = urlsplit(link)
-        if parts.scheme not in ("", "http", "https") or not link:
+        if parts.scheme not in ("", "http", "https"):
             continue
         if parts.netloc and parts.netloc != SITE_HOST:
             continue
-        if not parts.path:
+        if not parts.path and not parts.netloc:
             target = ROOT / name
         else:
             if not parts.netloc and not parts.path.startswith("/"):
@@ -123,22 +140,18 @@ def questions(source: str) -> dict:
 
 def check(all_pages: dict) -> list:
     errors: list = []
-    bodies = {name: markup(source) for name, source in all_pages.items()}
-    id_lists = {name: re.findall(r'\sid="([^"]+)"', body) for name, body in bodies.items()}
-    ids = {name: set(found) for name, found in id_lists.items()}
+    parsed = {name: Page(source) for name, source in all_pages.items()}
+    ids = {name: set(page.ids) for name, page in parsed.items()}
 
-    for name, body in bodies.items():
-        check_links(name, body, ids, errors)
-        for value in sorted({i for i in id_lists[name] if id_lists[name].count(i) > 1}):
+    for name, page in parsed.items():
+        check_links(name, page.links, ids, errors)
+        for value in sorted({i for i in page.ids if page.ids.count(i) > 1}):
             errors.append(f"{name}: id {value!r} is used more than once")
-        for tag in re.findall(r"<img\b[^>]*>", body):
-            if not re.search(r"\salt=", tag):
-                errors.append(f"{name}: image without alt text: {tag[:90]}")
-        count = len(re.findall(r"<h1\b", body))
-        if not count and "<h1" in all_pages[name]:
-            count = 1  # the page's script writes the heading
-        if count != 1:
-            errors.append(f"{name}: has {count} h1 headings, should have 1")
+        for src in page.no_alt:
+            errors.append(f"{name}: image without alt text: {src}")
+        # A page whose script writes the heading has none in its markup.
+        if page.h1 != 1 and (page.h1 or "<h1" not in all_pages[name]):
+            errors.append(f"{name}: has {page.h1} h1 headings, should have 1")
         for loose in re.findall(r"https://[^\"'\s]*@latest[^\"'\s]*", all_pages[name]):
             errors.append(f"{name}: {loose} has no fixed version")
 
@@ -155,12 +168,23 @@ def check(all_pages: dict) -> list:
             errors.append(f"{path}: pages ask for different versions: {detail}")
 
     icon_css = ROOT / "css" / "icons.css"
-    defined = set(re.findall(r"\.ti-([a-z0-9-]+):before", icon_css.read_text(encoding="utf-8"))) if icon_css.is_file() else set()
+    icon_rules = icon_css.read_text(encoding="utf-8") if icon_css.is_file() else ""
+    defined = set(re.findall(r"\.ti-([a-z0-9-]+):before", icon_rules))
     for name in sorted(icons_used() - defined):
         errors.append(f"css/icons.css: no icon {name!r}. Run tools/icons/build.py")
     for name, source in all_pages.items():
         if re.search(r'class="[^"]*\bti ti-', source) and "/css/icons.css" not in source:
             errors.append(f"{name}: uses icons but does not load css/icons.css")
+
+    for style in sorted((ROOT / "css").glob("*.css")):
+        rules = re.sub(r"/\*.*?\*/", "", style.read_text(encoding="utf-8"), flags=re.S)
+        for quoted, bare in re.findall(r"url\(\s*(?:[\"']([^\"']*)|([^\"')\s]+))", rules):
+            parts = urlsplit(quoted or bare)
+            if parts.scheme or parts.netloc or not parts.path:
+                continue
+            base = ROOT if parts.path.startswith("/") else style.parent
+            if not (base / unquote(parts.path).lstrip("/")).is_file():
+                errors.append(f"css/{style.name}: {parts.path} does not exist")
 
     full = questions(all_pages.get("docs.html", ""))
     for question, answer in questions(all_pages.get("index.html", "")).items():

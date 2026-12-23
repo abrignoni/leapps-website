@@ -8,6 +8,13 @@
 @font-face { font-family: 'Newsreader'; src: url(/fonts/Newsreader-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Newsreader'; src: url(/fonts/Newsreader-Italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: 'IBM Plex Mono'; src: url(/fonts/IBMPlexMono-Regular.woff) format('woff'); font-weight: 400; font-display: swap; }
+/* Until those arrive, or if they never do, the page uses these. Each is a font the computer already
+   has, scaled to take the same room, so the page does not move when the real one replaces it. */
+@font-face { font-family: 'DM Sans Stand-in'; src: local('Arial'); font-weight: 400; size-adjust: 104.23%; ascent-override: 95.17%; descent-override: 29.74%; line-gap-override: 0%; }
+@font-face { font-family: 'DM Sans Stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 500 699; size-adjust: 100.62%; ascent-override: 98.59%; descent-override: 30.81%; line-gap-override: 0%; }
+@font-face { font-family: 'DM Sans Stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 700 900; size-adjust: 102.69%; ascent-override: 96.6%; descent-override: 30.19%; line-gap-override: 0%; }
+@font-face { font-family: 'Newsreader Stand-in'; src: local('Georgia'); font-weight: 400; size-adjust: 96.44%; ascent-override: 76.21%; descent-override: 27.48%; line-gap-override: 0%; }
+@font-face { font-family: 'Newsreader Stand-in'; src: local('Georgia Italic'), local('Georgia-Italic'); font-weight: 400; font-style: italic; size-adjust: 88.55%; ascent-override: 83.01%; descent-override: 29.93%; line-gap-override: 0%; }
 
 /* Color */
 :root {
@@ -17,8 +24,8 @@
   --panel: #f1f1ea; --field: #fff; --input-line: #88918f; --over: #efefe8; --code: #ebede8;
   --backdrop: #07142088;
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23152633' stroke-width='1.6'/%3E%3C/svg%3E");
-  --sans: 'DM Sans', Arial, sans-serif;
-  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'DM Sans', 'DM Sans Stand-in', Arial, sans-serif;
+  --serif: 'Newsreader', 'Newsreader Stand-in', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   /* Older names that the consent banner, some posts and the pages' inline styles use. */
   --surface: var(--panel); --surface2: var(--over); --border: var(--stroke); --text: var(--ink);

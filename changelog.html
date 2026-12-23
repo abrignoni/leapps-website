@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="/css/icons.css?v=20261223" />
   <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/field.css?v=20261222" />
+  <link rel="stylesheet" href="/css/field.css?v=20261223" />
   <style>
 .lp-header { padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
 .lp-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 100% at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent) 0%, transparent 70%); pointer-events: none; }
@@ -73,6 +73,10 @@
 .lp-cl-entry::before { content: ''; position: absolute; left: -1.57rem; top: .45rem; width: 8px; height: 8px; border-radius: 50%; background: #2C2C2C; border: 1px solid var(--rule); transition: background .2s; }
 .lp-cl-entry.latest::before { background: var(--gold); border-color: var(--gold); }
 .lp-cl-entry.hidden { display: none; }
+.lp-cl-entry:focus:not(:focus-visible) { outline: none; }
+.lp-cl-more { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.5rem; }
+.lp-cl-more[hidden] { display: none; }
+.lp-cl-more p { margin-right: .6rem; color: var(--muted); }
 .lp-cl-meta { display: flex; align-items: center; gap: .6rem; margin-bottom: .35rem; flex-wrap: wrap; }
 .lp-cl-date { font-family: var(--font-mono); font-size: 0.84rem; color: var(--muted);  }
 .lp-cl-tool {  font-size: 0.84rem;   padding: .15rem .5rem; border: 1px solid var(--border); color: var(--muted); }
@@ -159,7 +163,7 @@
     "isPartOf": { "@type": "WebSite", "name": "LEAPPs", "url": "https://leapps.org" }
   }
   </script>
-  <link rel="stylesheet" href="/css/field-pages.css?v=20261217" />
+  <link rel="stylesheet" href="/css/field-pages.css?v=20261223" />
   <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
 </head>
 <body>
@@ -245,6 +249,11 @@
       <div class="lp-skel-entry"><span class="lp-skel" style="height:.65rem;width:80px;margin-bottom:.6rem"></span><span class="lp-skel" style="height:1.1rem;width:115px;margin-bottom:.5rem"></span><span class="lp-skel" style="height:.8rem;width:92%"></span></div>
     </div>
   </div>
+  <div class="lp-cl-more" id="cl-more" hidden>
+    <p id="cl-count" role="status"></p>
+    <button type="button" class="lp-filter-btn" id="cl-next" onclick="showMore(false)">Show more</button>
+    <button type="button" class="lp-filter-btn" id="cl-all" onclick="showMore(true)">Show all</button>
+  </div>
 
 </div>
 </main>
@@ -322,12 +331,24 @@
 
     let allEntries = [];
     let currentFilter = 'all';
+    const STEP = 25; // releases shown at first, and added by each "Show more"
+    let limit = STEP;
 
     // Show the entries a filter keeps: 'all', a group ('g:probe') or one tool id.
-    function applyFilter(f) {
+    // Only the newest of them, up to the limit, are on the page at first.
+    function applyFilter(f, keepLimit) {
+      if (!keepLimit) limit = STEP;
       currentFilter = f;
       const keep = e => f === 'all' || (f.startsWith('g:') ? groupOf[e.dataset.tool] === f.slice(2) : e.dataset.tool === f);
-      document.querySelectorAll('.lp-cl-entry').forEach(e => e.classList.toggle('hidden', !keep(e)));
+      let kept = 0;
+      document.querySelectorAll('.lp-cl-entry').forEach(e => e.classList.toggle('hidden', !keep(e) || ++kept > limit));
+      const more = document.getElementById('cl-more'), left = kept - limit;
+      more.hidden = left <= 0;
+      if (left > 0) {
+        document.getElementById('cl-count').textContent = `Showing the newest ${limit} of ${kept} releases`;
+        document.getElementById('cl-next').textContent = `Show ${Math.min(STEP, left)} more`;
+        document.getElementById('cl-all').hidden = left <= STEP;
+      }
       document.querySelectorAll('.lp-year-marker').forEach(m => {
         let hasVisible = false;
         let el = m.nextElementSibling;
@@ -337,6 +358,15 @@
         }
         m.style.display = hasVisible ? '' : 'none';
       });
+    }
+
+    // Reveal more, and move the keyboard to the first one revealed.
+    function showMore(all) {
+      const shown = document.querySelectorAll('.lp-cl-entry:not(.hidden)').length;
+      limit = all ? Infinity : limit + STEP;
+      applyFilter(currentFilter, true);
+      const first = document.querySelectorAll('.lp-cl-entry:not(.hidden)')[shown];
+      if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
     }
 
     function filterGroup(group, btn) {
@@ -395,6 +425,7 @@
 
       html += '</div>';
       container.innerHTML = html;
+      applyFilter(currentFilter);
     }
 
     function renderLatestRow(entries) {
