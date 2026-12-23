@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/css/icons.css?v=20261223" />
   <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/field.css?v=20261222" />
+  <link rel="stylesheet" href="/css/field.css?v=20261223" />
   <style>
 .lp-page-header {
       padding: 3.5rem 2rem 3rem; border-bottom: 1px solid var(--border);
@@ -181,6 +181,11 @@
 .lp-asset-row-label { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .3rem;  font-size: 0.84rem;   color: var(--text); min-width: 108px; width: 108px; padding-top: .45rem; flex-shrink: 0; }
 .lp-asset-row-label .lp-os-name { display: inline-flex; align-items: center; gap: .4rem; }
 .lp-asset-row-label i { color: var(--muted); }
+.lp-other-files { border-top: 1px solid var(--stroke); padding-top: .7rem; }
+.lp-other-files summary { cursor: pointer; width: fit-content; color: var(--accent); font-size: 0.9rem; }
+.lp-other-files summary::after { content: ' +'; }
+.lp-other-files[open] summary::after { content: ' \2212'; }
+.lp-other-files .lp-asset-row-btns { padding-top: .7rem; }
 .lp-asset-row-btns { display: flex; flex-wrap: wrap; gap: .45rem; }
 .lp-your-os {  font-size: 0.84rem;   color: var(--gold-text); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); padding: .08rem .4rem; border-radius: 4px; }
 @media (max-width: 640px) {
@@ -326,9 +331,6 @@
   @page { margin: 1.5cm; }
 }
 
-  .lp-video { margin: 1.75rem 0 0; max-width: 760px; }
-.lp-video video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--border); border-radius: 4px; }
-.lp-video figcaption { margin-top: .6rem; font-size: 0.96rem; color: var(--muted); }
 .lp-video-dialog { margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); width: min(960px, 94vw); max-width: 94vw; }
 .lp-tool-logo-inline { width: 1.1em; height: 1.1em; vertical-align: -0.15em; margin-right: .4rem; border-radius: 22%; }
 .lp-video-dialog::backdrop { background: rgba(0,0,0,.75); }
@@ -562,7 +564,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/css/field-pages.css?v=20261217" />
+  <link rel="stylesheet" href="/css/field-pages.css?v=20261223" />
   <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
 </head>
 <body>
@@ -591,13 +593,7 @@
       <a href="#section-pstprobe" class="lp-tool-pill">pstprobe</a>
       <a href="#readers" class="lp-tool-pill">Readers</a>
     </div>
-    <figure class="lp-video">
-      <video controls preload="none" playsinline poster="/videos/probes-intro.jpg?v=20261113" width="1280" height="720" aria-label="The probe family in about a minute">
-        <source src="/videos/probes-intro.mp4?v=20261113" type="video/mp4">
-        <a href="/videos/probes-intro.mp4?v=20261113">Watch the probe family video (MP4)</a>
-      </video>
-      <figcaption>The probe family in about a minute: what each one opens, and what it hands back.</figcaption>
-    </figure>
+    <a href="/videos/probes-intro.mp4?v=20261113" class="lp-gh-link lp-video-open" data-video="probes" data-v="20261113" data-title="The probe family in about a minute" style="margin-top:1.25rem"><i class="ti ti-player-play"></i>Watch: the probes in about a minute</a>
   </div>
 </header>
 
@@ -644,26 +640,13 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-qnxprobe"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-qnxprobe"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/qnxprobe" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a><a href="/videos/qnxprobe-intro.mp4?v=20261015b" class="lp-gh-link lp-video-open" data-video="qnxprobe" data-v="20261015b" data-title="qnxprobe in under a minute"><i class="ti ti-player-play"></i>Watch</a></div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What it does</h3>
-          <p>Tells you which filesystems are in a raw image, lists what they hold, and extracts files to a zip with a provenance manifest. It checks the structure on disk, because a partition table can call a QNX6 volume Linux.</p>
-          <ul>
-            <li><strong>QNX:</strong> QNX6, QNX4, ETFS, EFS and IFS boot images</li>
-            <li><strong>Phones and computers:</strong> ext2/3/4, F2FS, FAT32, exFAT, NTFS, HFS+ and APFS</li>
-            <li><strong>Embedded Linux:</strong> SquashFS, JFFS2, UBIFS, YAFFS1 and YAFFS2</li>
-            <li><strong>Starts from:</strong> raw images, and every disk image ewfprobe opens</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li>It never writes to the image.</li>
-            <li><strong>Locked volumes:</strong> it opens BitLocker and encrypted APFS with the password or recovery key. Without one, it reports the volume as locked.</li>
-            <li>It can recover deleted files from YAFFS2, JFFS2 and UBIFS. If part of a file is gone, it refuses that file.</li>
-            <li>It does not read Lx01.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Tells you which filesystems are in a raw image, lists what they hold, and extracts files to a zip with a provenance manifest. It reads the QNX filesystems found in cars, the ones phones and computers use, and the flash filesystems of routers, cameras and drones.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li><strong>Locked volumes:</strong> it opens BitLocker and encrypted APFS with the password or recovery key. Without one, it reports the volume as locked.</li>
+          <li>It can recover deleted files from YAFFS2, JFFS2 and UBIFS. If part of a file is gone, it refuses that file.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for qnxprobe">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -706,24 +689,13 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-ewfprobe"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-ewfprobe"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/ewfprobe" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a><a href="/videos/ewfprobe-intro.mp4?v=20261015" class="lp-gh-link lp-video-open" data-video="ewfprobe" data-title="ewfprobe in under a minute"><i class="ti ti-player-play"></i>Watch</a></div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What it does</h3>
-          <p>Opens forensic images, Apple disk images and virtual disks as if each were one raw disk. A tool that reads raw images can then read these too.</p>
-          <ul>
-            <li><strong>Forensic images:</strong> E01, Ex01, SMART, AFF, AFD, AFM and AFF4</li>
-            <li><strong>Apple and virtual disks:</strong> DMG, sparse images, VHD, VHDX, VMDK and QCOW</li>
-            <li><strong>Logical evidence:</strong> L01 and AD1, checked against their stored hashes</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li><strong>Encrypted images:</strong> it opens Apple disk images, FTK Imager AD encryption and AFF with the password or key. It does not read encrypted Ex01, AFF4 or QCOW.</li>
-            <li>It does not read Lx01.</li>
-            <li>An AFD set missing its last file can still open. Run info or verify to see if pages are missing.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Opens forensic images (E01, Ex01, AFF, AFF4), Apple disk images and virtual disks as if each were one raw disk, and lists and exports the files in L01 and AD1. A tool that reads raw images can then read these too.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>It does not read Lx01, or encrypted Ex01, AFF4 or QCOW.</li>
+          <li>An AFD set missing its last file can still open. Run info or verify to see if pages are missing.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for ewfprobe">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -766,25 +738,13 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-exoprobe"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-exoprobe"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/exoprobe" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a><a href="/videos/exoprobe-intro.mp4?v=20261015" class="lp-gh-link lp-video-open" data-video="exoprobe" data-title="exoprobe in under a minute"><i class="ti ti-player-play"></i>Watch</a></div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What it does</h3>
-          <p>Android apps that play video with ExoPlayer cache it in pieces. exoprobe joins the pieces back into the file the app downloaded.</p>
-          <ul>
-            <li>Joins DASH and HLS streams in the order their playlist gives</li>
-            <li>Puts a video and its audio into one MP4 without re-encoding</li>
-            <li>Reports each item, with how many pieces were joined and whether it is complete</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li>It does not join <code>SegmentTemplate</code> DASH streams, encrypted media tracks, or items from an encrypted index without its key.</li>
-            <li>A joined file can be incomplete. Check the result reported for each item.</li>
-            <li>A video the app already cleared from the cache is gone.</li>
-            <li>It writes only to your output folder and a temporary copy of the index database.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Android apps that play video with ExoPlayer cache it in pieces. exoprobe joins the pieces back into the file the app downloaded, and puts a video and its audio into one MP4 without re-encoding.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>A joined file can be incomplete. Check the result reported for each item.</li>
+          <li>It does not join encrypted media tracks or <code>SegmentTemplate</code> DASH streams. A video the app already cleared from the cache is gone.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for exoprobe">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -825,25 +785,13 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-chromiumcacheprobe"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-chromiumcacheprobe"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/chromiumcacheprobe" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a><a href="/videos/chromiumcacheprobe-intro.mp4?v=20261015" class="lp-gh-link lp-video-open" data-video="chromiumcacheprobe" data-title="chromiumcacheprobe in under a minute"><i class="ti ti-player-play"></i>Watch</a></div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What it does</h3>
-          <p>Chrome on Android can cache video in pieces that will not play on their own. This lists every cache entry and rebuilds what it can of that video as regular MP4 files.</p>
-          <ul>
-            <li>Shows each entry's URL, HTTP status, content type and times</li>
-            <li>Copies the video and audio samples exactly as stored</li>
-            <li>Writes a provenance file with the source hashes and what was skipped</li>
-            <li>Recovery engine written by Forensik.IT GmbH. Thank you for the work</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li><strong>Cached video does not show that anyone watched it.</strong> The times describe the web request and the cache entry, not playback.</li>
-            <li>A gap starts a new clip, and nothing is filled in. A clip with a rebuilt header is marked.</li>
-            <li>H.264 video and AAC audio only. It does not handle encrypted media, or audio without its original header.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Chrome on Android can cache video in pieces that will not play on their own. This lists every cache entry and rebuilds what it can of that video as regular MP4 files. Recovery engine written by Forensik.IT GmbH.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li><strong>Cached video does not show that anyone watched it.</strong> The times describe the web request and the cache entry, not playback.</li>
+          <li>H.264 video and AAC audio only. A gap starts a new clip, and nothing is filled in.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for chromiumcacheprobe">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -886,25 +834,13 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-mediacarve"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-mediacarve"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/mediacarve" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a><a href="/videos/mediacarve-intro.mp4?v=20261017" class="lp-gh-link lp-video-open" data-video="mediacarve" data-v="20261017" data-title="mediacarve in under a minute"><i class="ti ti-player-play"></i>Watch</a></div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What it does</h3>
-          <p>Finds files by their signature when no filesystem can name them. It counts what is recoverable, or writes it to a folder or a zip.</p>
-          <ul>
-            <li><strong>By default:</strong> images, video and audio</li>
-            <li><strong>With <code>-k</code>:</strong> icons, SQLite databases, binary plists, ZIP archives and PDFs</li>
-            <li><strong>Reads:</strong> raw images, disks and, in the release executables, E01</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li>Carved files have no names, paths or timestamps.</li>
-            <li>A fragmented file comes back only as far as its first fragment.</li>
-            <li>Each hit says where its length came from: the header, the file's structure, or a size limit.</li>
-            <li>It finds encrypted databases but does not decrypt them. It never writes to what it reads.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Finds pictures, video, audio, databases, archives and PDFs by their signature when no filesystem can name them. It counts what is recoverable, or writes it to a folder or a zip.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>Carved files have no names, paths or timestamps.</li>
+          <li>A fragmented file comes back only as far as its first fragment.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for mediacarve">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -947,26 +883,14 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-regfprobe"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-regfprobe"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/regfprobe" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a><a href="/videos/regfprobe-intro.mp4?v=20261105" class="lp-gh-link lp-video-open" data-video="regfprobe" data-v="20261105" data-title="regfprobe in under a minute"><i class="ti ti-player-play"></i>Watch</a><a href="https://leapps-api.4n6-198.workers.dev/downloads/regfprobe-user-manual.pdf" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-book"></i>Manual</a></div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What it does</h3>
-          <p>Reads registry hives such as SYSTEM, SOFTWARE, SAM and NTUSER.DAT. When a hive is dirty, it replays the transaction logs in memory first.</p>
-          <ul>
-            <li>Lists, searches and shows a timeline of last-written times</li>
-            <li>Exports to JSON, CSV or a <code>.reg</code> file</li>
-            <li>Finds hives inside an E01 or raw image, with nothing to extract first</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li>Read the banner first. It says if the hive was clean, replayed, read dirty or damaged.</li>
-            <li>It skips a damaged entry, counts it, and reads the rest.</li>
-            <li>It does not recover deleted keys or values.</li>
-            <li>It never writes to the hive or its logs.</li>
-            <li>The window does not work with a screen reader. The command line prints the same keys and values as text.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Reads registry hives such as SYSTEM, SOFTWARE, SAM and NTUSER.DAT, on their own or inside an E01 or raw image. When a hive is dirty, it replays the transaction logs in memory first.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>Read the banner first. It says if the hive was clean, replayed, read dirty or damaged.</li>
+          <li>It does not recover deleted keys or values.</li>
+          <li>The window does not work with a screen reader. The command line prints the same keys and values as text.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for regfprobe">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -1008,25 +932,13 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><span class="lp-star-badge loading" id="stars-releases-pstprobe"><i class="ti ti-star"></i>&hellip;</span><span class="lp-dl-count-badge loading" id="dlcount-releases-pstprobe"><i class="ti ti-download"></i>&hellip;</span><a href="https://github.com/abrignoni/pstprobe" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a><a href="/videos/pstprobe-intro.mp4?v=20261113" class="lp-gh-link lp-video-open" data-video="pstprobe" data-v="20261113" data-title="pstprobe in under a minute"><i class="ti ti-player-play"></i>Watch</a></div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What it does</h3>
-          <p>Reads Outlook mailboxes: folders, mail, contacts, appointments, tasks, notes, recipients and attachments. It opens the file read-only.</p>
-          <ul>
-            <li>Exports one folder or all of them as JSON lines</li>
-            <li>Extracts every file attachment</li>
-            <li>Gives times in UTC, and shows message bodies as text</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li><strong>No recovery:</strong> it does not look for items no longer linked from a folder, or for data in free space.</li>
-            <li>Only <code>verify</code> checks the file's stored CRCs. A file that fails can still open in the other commands.</li>
-            <li>Of the older ANSI files, only Western ones have been read. Cyclic encoding has been read only in test files.</li>
-            <li>It refuses files encrypted with Windows Information Protection.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Reads Outlook mailboxes: folders, mail, contacts, appointments, tasks, notes, recipients and attachments. It exports items as JSON lines and extracts attachments. Times are in UTC.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li><strong>No recovery:</strong> it does not look for items no longer linked from a folder, or for data in free space.</li>
+          <li>Only <code>verify</code> checks the file's stored CRCs. A file that fails can still open in the other commands.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for pstprobe">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -1067,21 +979,13 @@
           <div class="lp-tool-fullname">What each release carries</div>
         </div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What you can download</h3>
-          <p>Current releases have programs for Windows, macOS and Linux, on x64 and arm64. Each probe comes as a command line tool and a window.</p>
-          <p>You can also run the Python file: <code>python3 &lt;probe&gt;.py</code>.</p>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li>Current releases are not code signed, so Windows SmartScreen and macOS Gatekeeper will each ask once. The Windows programs are signed from each probe's next release.</li>
-            <li>Unzip to a local folder. Do not run from a network share.</li>
-            <li>Each release lists SHA-256 checksums for its programs.</li>
-            <li>Run as Python, some features need another file or package. The details say which.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Current releases have programs for Windows, macOS and Linux, on x64 and arm64. Each probe comes as a command line tool and a window. You can also run the Python file.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>Current releases are not code signed, so Windows SmartScreen and macOS Gatekeeper will each ask once. The Windows programs are signed from each probe's next release.</li>
+          <li>Unzip to a local folder. Do not run from a network share.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for the builds">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -1107,23 +1011,8 @@
           <div class="lp-tool-fullname">The format readers the LEAPPs carry, and cblite-parser, which runs on its own</div>
         </div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What they are</h3>
-          <p>Each reader decodes one kind of data store. The LEAPPs already carry all of them except cblite-parser, so you only need one to run it on its own.</p>
-          <ul>
-            <li>Run them from the command line. They have no window.</li>
-            <li>Each is read-only, free and open source.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li>heicreader comes as a package for each platform. The rest are Python only, with no programs to download.</li>
-            <li>Most need nothing but Python. dpapiprobe needs PyCryptodome, and mmkv-parser needs PyCryptodome or cryptography to decrypt a store.</li>
-            <li>cblite-parser is not in the LEAPPs. Get it from its own repository.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Each reader decodes one kind of data store, read-only, from the command line. The LEAPPs already carry all of them except cblite-parser, so you only need one to run it on its own.</p>
         <details class="lp-more"><summary aria-label="Details and limits for the readers">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -1150,20 +1039,29 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/c2pareader/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/c2pareader" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
-        <div>
-          <h3>What it reads</h3>
-          <p>The C2PA manifest store and the XMP packet a picture or video carries: claim generator, actions, stated digital source types, ingredients, and the signature's stated signer, issuer and time-stamp. JPEG, PNG, HEIC, HEIF, AVIF, MP4, MOV, WebP, AVI, WAV, GIF, TIFF, DNG and JPEG XL.</p>
-          <p>It reports what the file declares. It does not verify a signature. It was called c2paprobe up to v0.1.1.</p>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Reads the Content Credentials (C2PA) and XMP a picture or video carries: what made it, what was done to it, and who the signature says signed it.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>It reports what the file declares. It does not verify a signature.</li>
+        </ul>
+        <details class="lp-more"><summary aria-label="Details and limits for c2pareader">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What it reads</h4>
+            <p>The C2PA manifest store and the XMP packet a picture or video carries: claim generator, actions, stated digital source types, ingredients, and the signature's stated signer, issuer and time-stamp. JPEG, PNG, HEIC, HEIF, AVIF, MP4, MOV, WebP, AVI, WAV, GIF, TIFF, DNG and JPEG XL.</p>
+            <p>It reports what the file declares. It does not verify a signature. It was called c2paprobe up to v0.1.1.</p>
+          </div>
+          <div>
+            <h4>Where it runs</h4>
+            <ul>
+              <li>GLEAPP, for the CR and AI badges and the Content Credentials artifact</li>
+              <li>iLEAPP and ALEAPP</li>
+              <li><code>python -m c2pareader photo.jpg</code> prints JSON</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Where it runs</h3>
-          <ul>
-            <li>GLEAPP, for the CR and AI badges and the Content Credentials artifact</li>
-            <li>iLEAPP and ALEAPP</li>
-            <li><code>python -m c2pareader photo.jpg</code> prints JSON</li>
-          </ul>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1177,18 +1075,23 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/cblite-parser/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/cblite-parser" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
-        <div>
-          <h3>What it reads</h3>
-          <p>Every document of every collection with its field names restored from the database's own key table, the revision tree, deleted documents, the database's own records, blob references checked against their files, and rows that exist only in the <code>-wal</code>. It copies the database and its sidecars to a temporary folder and reads the copy.</p>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Reads every document in a Couchbase Lite database, deleted documents and rows that exist only in the <code>-wal</code> included, and writes an HTML report and CSV files. It works on a temporary copy.</p>
+        <details class="lp-more"><summary aria-label="Details and limits for cblite-parser">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What it reads</h4>
+            <p>Every document of every collection with its field names restored from the database's own key table, the revision tree, deleted documents, the database's own records, blob references checked against their files, and rows that exist only in the <code>-wal</code>. It copies the database and its sidecars to a temporary folder and reads the copy.</p>
+          </div>
+          <div>
+            <h4>Where it runs</h4>
+            <ul>
+              <li>On its own, for any app that keeps its data in Couchbase Lite</li>
+              <li><code>python -m cblite_parser export</code> writes an HTML report that opens with no network, plus CSV files</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Where it runs</h3>
-          <ul>
-            <li>On its own, for any app that keeps its data in Couchbase Lite</li>
-            <li><code>python -m cblite_parser export</code> writes an HTML report that opens with no network, plus CSV files</li>
-          </ul>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1202,18 +1105,23 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/hive-parser/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/hive-parser" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
-        <div>
-          <h3>What it reads</h3>
-          <p>A box is an append-only log: a write adds a frame instead of editing the old one, and a deletion adds a frame with no value. hive-parser reads every frame in file order, so earlier values and deleted keys stay visible, and separately what the app itself reads back.</p>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Reads every entry in a Hive box in file order, so earlier values and deleted keys stay visible, and separately what the app itself reads back.</p>
+        <details class="lp-more"><summary aria-label="Details and limits for hive-parser">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What it reads</h4>
+            <p>A box is an append-only log: a write adds a frame instead of editing the old one, and a deletion adds a frame with no value. hive-parser reads every frame in file order, so earlier values and deleted keys stay visible, and separately what the app itself reads back.</p>
+          </div>
+          <div>
+            <h4>Where it runs</h4>
+            <ul>
+              <li>iLEAPP and ALEAPP</li>
+              <li><code>python -m hive_parser dump BOX.hive</code>, with <code>--live</code>, <code>--json</code> and <code>--carve</code></li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Where it runs</h3>
-          <ul>
-            <li>iLEAPP and ALEAPP</li>
-            <li><code>python -m hive_parser dump BOX.hive</code>, with <code>--live</code>, <code>--json</code> and <code>--carve</code></li>
-          </ul>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1227,18 +1135,27 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/mmkv-parser/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/mmkv-parser" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
-        <div>
-          <h3>What it reads</h3>
-          <p>Apps use MMKV in place of SharedPreferences and NSUserDefaults. mmkv-parser reads every entry in file order, superseded writes and removals included, and the view the app itself sees. On request it reads the records of a store whose recorded size is zero, and carves earlier generations from past the recorded data, reported as inferences.</p>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Reads every entry in an MMKV file in order, replaced values and removals included, and the view the app itself sees.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>Entries it carves from past the recorded data are reported as inferences.</li>
+        </ul>
+        <details class="lp-more"><summary aria-label="Details and limits for mmkv-parser">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What it reads</h4>
+            <p>Apps use MMKV in place of SharedPreferences and NSUserDefaults. mmkv-parser reads every entry in file order, superseded writes and removals included, and the view the app itself sees. On request it reads the records of a store whose recorded size is zero, and carves earlier generations from past the recorded data, reported as inferences.</p>
+          </div>
+          <div>
+            <h4>Where it runs</h4>
+            <ul>
+              <li>iLEAPP and ALEAPP</li>
+              <li><code>python -m mmkv_parser dump</code>, with <code>--live</code> and <code>--key</code> for an encrypted store</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Where it runs</h3>
-          <ul>
-            <li>iLEAPP and ALEAPP</li>
-            <li><code>python -m mmkv_parser dump</code>, with <code>--live</code> and <code>--key</code> for an encrypted store</li>
-          </ul>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1252,19 +1169,28 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/sqlite-wal/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/sqlite-wal" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
-        <div>
-          <h3>What it reads</h3>
-          <p>A database in WAL mode keeps each committed transaction in its <code>-wal</code> until the log is reset, so the log can hold every committed state since then, not just the newest. sqlite-wal cuts a scratch copy of the log at each commit and lets SQLite read it, so every row comes from SQLite itself. On request it also reads the previous log generation and an uncommitted transaction.</p>
-          <p>A row it reports was in an earlier state and is not in the current one. That alone does not say a user deleted it, and an empty result does not say nothing was deleted.</p>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Reads the earlier committed states a SQLite <code>-wal</code> still holds, so you can see rows that are no longer in the current database.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>A row it reports was in an earlier state and is not in the current one. That alone does not say a user deleted it, and an empty result does not say nothing was deleted.</li>
+        </ul>
+        <details class="lp-more"><summary aria-label="Details and limits for sqlite-wal">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What it reads</h4>
+            <p>A database in WAL mode keeps each committed transaction in its <code>-wal</code> until the log is reset, so the log can hold every committed state since then, not just the newest. sqlite-wal cuts a scratch copy of the log at each commit and lets SQLite read it, so every row comes from SQLite itself. On request it also reads the previous log generation and an uncommitted transaction.</p>
+            <p>A row it reports was in an earlier state and is not in the current one. That alone does not say a user deleted it, and an empty result does not say nothing was deleted.</p>
+          </div>
+          <div>
+            <h4>Where it runs</h4>
+            <ul>
+              <li>iLEAPP and ALEAPP, for artifacts such as Snapchat, Discord and Google Chat, and a DLEAPP Bluetooth artifact. RLEAPP and VLEAPP carry it too</li>
+              <li><code>python -m sqlite_wal summary DB</code> and <code>rows DB --query</code>, with <code>--key</code> to label earlier versions of current rows</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Where it runs</h3>
-          <ul>
-            <li>iLEAPP and ALEAPP, for artifacts such as Snapchat, Discord and Google Chat, and a DLEAPP Bluetooth artifact. RLEAPP and VLEAPP carry it too</li>
-            <li><code>python -m sqlite_wal summary DB</code> and <code>rows DB --query</code>, with <code>--key</code> to label earlier versions of current rows</li>
-          </ul>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1278,20 +1204,29 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/cimreader/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/cimreader" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box">
-        <div>
-          <h3>What it reads</h3>
-          <p>The repository in <code>Windows\System32\wbem\Repository</code>: <code>OBJECTS.DATA</code>, <code>INDEX.BTR</code> and the <code>MAPPING</code> files. It resolves the active page mapping, walks the index and decodes namespaces, class definitions and instances against their classes. Its first job is listing WMI event subscriptions, the filters, consumers and bindings between them, a common persistence mechanism.</p>
-          <p>When an object cannot be decoded, <code>instances</code> and <code>subscriptions</code> exit with 2, so "nothing there" and "could not read" are never the same answer.</p>
-          <p>A port of python-cim from Mandiant's <a href="https://github.com/mandiant/flare-wmi" target="_blank" rel="noopener noreferrer">flare-wmi</a>, written by Willi Ballenthin with contributions from davidpany and fhouse. Apache License 2.0, like the original.</p>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Lists the WMI event subscriptions in a Windows repository, a common persistence mechanism, and decodes its namespaces, classes and instances. A port of Mandiant's python-cim, written by Willi Ballenthin with contributions from davidpany and fhouse.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>When an object cannot be decoded, <code>instances</code> and <code>subscriptions</code> exit with 2, so "nothing there" and "could not read" are never the same answer.</li>
+        </ul>
+        <details class="lp-more"><summary aria-label="Details and limits for cimreader">Details and limits</summary>
+        <div class="lp-about-full">
+          <div>
+            <h4>What it reads</h4>
+            <p>The repository in <code>Windows\System32\wbem\Repository</code>: <code>OBJECTS.DATA</code>, <code>INDEX.BTR</code> and the <code>MAPPING</code> files. It resolves the active page mapping, walks the index and decodes namespaces, class definitions and instances against their classes. Its first job is listing WMI event subscriptions, the filters, consumers and bindings between them, a common persistence mechanism.</p>
+            <p>When an object cannot be decoded, <code>instances</code> and <code>subscriptions</code> exit with 2, so "nothing there" and "could not read" are never the same answer.</p>
+            <p>A port of python-cim from Mandiant's <a href="https://github.com/mandiant/flare-wmi" target="_blank" rel="noopener noreferrer">flare-wmi</a>, written by Willi Ballenthin with contributions from davidpany and fhouse. Apache License 2.0, like the original.</p>
+          </div>
+          <div>
+            <h4>Where it runs</h4>
+            <ul>
+              <li>DLEAPP, for its WMI subscription artifacts</li>
+              <li><code>python3 cimreader.py subscriptions Repository</code> prints the subscriptions as JSON</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Where it runs</h3>
-          <ul>
-            <li>DLEAPP, for its WMI subscription artifacts</li>
-            <li><code>python3 cimreader.py subscriptions Repository</code> prints the subscriptions as JSON</li>
-          </ul>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1305,25 +1240,12 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/dpapiprobe/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/dpapiprobe" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What it does</h3>
-          <p>Decrypts data Windows protected with DPAPI, offline. Give it an E01 or raw image, or the registry hives and master key files pulled from one.</p>
-          <ul>
-            <li>With the boot key alone: LSA secrets, the SYSTEM master keys and what they protect</li>
-            <li>With the account’s password or its SHA-1 hash: that user’s master keys</li>
-            <li>Chromium saved passwords and cookies marked <code>v10</code></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li>Values marked <code>v20</code> (Chrome 127 and later) are reported as present and not decrypted.</li>
-            <li>By default the command line shows identifiers, lengths and fingerprints. Recovered values go only to a file you name.</li>
-            <li>It has no window or ready-made program yet.</li>
-            <li>DLEAPP already uses it.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Decrypts data Windows protected with DPAPI, offline, from an E01 or raw image, or from the registry hives and master key files pulled from one. What it opens depends on what you have: the boot key alone, or also the account's password or its SHA-1 hash.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>Values marked <code>v20</code> (Chrome 127 and later) are reported as present and not decrypted.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for dpapiprobe">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -1355,24 +1277,13 @@
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/heicreader/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/heicreader" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
-      <div class="lp-about-box lp-about-short">
-        <div>
-          <h3>What it does</h3>
-          <p>Decodes HEIC and HEIF images, the format iPhones save photos in.</p>
-          <ul>
-            <li>Applies the rotation, mirroring and crop the file asks for</li>
-            <li>Hands back the Exif block as stored</li>
-            <li>Lets iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP put HEIC photos in the report as JPEG, or PNG when the image has transparency</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Know before you use it</h3>
-          <ul>
-            <li>A damaged file raises an error and the next file carries on.</li>
-            <li>When a LEAPP cannot convert a file, it attaches it as it is.</li>
-            <li>The license is MIT. HEVC is covered by patents, and the license covers copyright only.</li>
-          </ul>
-        </div>
+      <div class="lp-about-box lp-about-short lp-brief">
+        <p>Decodes HEIC and HEIF images, the format iPhones save photos in. iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP use it to put those photos in the report.</p>
+        <h3>Know before you use it</h3>
+        <ul>
+          <li>When a LEAPP cannot convert a file, it attaches it as it is.</li>
+          <li>The license is MIT. HEVC is covered by patents, and the license covers copyright only.</li>
+        </ul>
         <details class="lp-more"><summary aria-label="Details and limits for heicreader">Details and limits</summary>
         <div class="lp-about-full">
           <div>
@@ -1563,7 +1474,7 @@
           }).join('');
           const leftover = parsed.filter(x => !x.p.os);
           const leftoverHtml = leftover.length
-            ? `<div class="lp-asset-row"><span class="lp-asset-row-label"><span class="lp-os-name"><i class="ti ti-package"></i>Other</span></span><div class="lp-asset-row-btns">${leftover.map(x => assetBtn(x.a, x.ai, null, false)).join('')}</div></div>`
+            ? `<details class="lp-other-files"><summary>${leftover.length} other file${leftover.length > 1 ? 's' : ''}</summary><div class="lp-asset-row-btns">${leftover.map(x => assetBtn(x.a, x.ai, null, false)).join('')}</div></details>`
             : '';
           assetBtns = `<div class="lp-asset-rows">${rows}${leftoverHtml}</div>`;
         } else {

@@ -193,6 +193,10 @@ main .lp-more summary { display: flex; justify-content: space-between; align-ite
 main .lp-more summary::-webkit-details-marker { display: none; }
 main .lp-more summary::after { content: '+'; font: 400 1.5rem/1 var(--sans, inherit); }
 main .lp-more[open] summary::after { content: '\2212'; }
+main .lp-brief { grid-template-columns: 1fr; gap: .8rem; padding: 1.1rem 1.25rem; }
+main .lp-brief > p { max-width: 48rem; }
+main .lp-brief > p + p { margin-top: 0; }
+main .lp-brief ul + p, main .lp-brief ul + h3 { margin-top: .9rem; }
 main .lp-about-full { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-top: 1.1rem; }
 main .lp-about-full h4 { margin-bottom: .6rem; }
 @media (max-width: 768px) { main .lp-about-full { grid-template-columns: 1fr; } }

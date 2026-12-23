@@ -8,7 +8,7 @@ Run it after using a new icon (a `ti-...` class) in a page:
 
 It fetches one fixed Tabler release, checks both files against the hashes below,
 keeps the icons the pages name, and writes the font under a name made from its
-content, so a changed font is never hidden by a cached one. Bump the ?v= on
+content, so a changed font is never hidden by a cached one. Commit both. Bump the ?v= on
 css/icons.css in the pages afterwards. scripts/check_pages.py fails if a page
 uses an icon this file did not include.
 """
@@ -73,8 +73,8 @@ def main():
     font.save(out)
     data = out.getvalue()
 
-    for old in (ROOT / "fonts").glob("tabler-icons-*.woff2"):
-        old.unlink()
+    # The old font stays: a browser can hold the old css/icons.css for an hour after
+    # a deploy and still ask for it. Remove it in a later change.
     file_name = f"tabler-icons-{hashlib.sha256(data).hexdigest()[:8]}.woff2"
     (ROOT / "fonts" / file_name).write_bytes(data)
 
