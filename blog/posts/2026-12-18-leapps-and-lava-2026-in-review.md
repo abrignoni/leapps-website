@@ -15,6 +15,12 @@ excerpt: 123 people opened a pull request this year, 97 of them for the first ti
 
 This post is a look back. Some numbers, the new tools, and the features I think made the most difference for examiners. None of it happens without the people who send pull requests, test builds, report bugs and share test data. Thank you.
 
+<video controls preload="none" playsinline poster="https://leapps.org/videos/leapps-2026-in-review.jpg?v=20261223" style="width:100%;height:auto;aspect-ratio:16/9;background:#faf9f4">
+  <source src="https://leapps.org/videos/leapps-2026-in-review.mp4?v=20261223" type="video/mp4">
+</video>
+
+*The year in 68 seconds, with music.*
+
 ## The year in numbers
 
 123 people opened a pull request in 2026, up from 82 in 2025 (50% more). 97 of them had never sent one to these projects before, up from 66 new contributors last year. From 2021 to 2023 it was about 20 people a year. Then 39 in 2024, 82 in 2025 and 123 this year.
