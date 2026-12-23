@@ -33,6 +33,7 @@ leapps-website/
 ├── scripts/             # generate_blog_index.py — builds blog/posts/index.json from frontmatter
 ├── tools/og-cards/      # OG-card generator (Satori + resvg); run by a GitHub Action
 ├── tools/build_hero_logo.py  # Redraws logos/LEAPPs_logo_with_icons.png when the tool set changes
+├── tools/icons/         # Builds css/icons.css and its font from the icons the pages use
 ├── tools/field-art/     # Parts and scripts for the blog's featured drawings
 ├── data/downloads.json  # Daily download-count snapshot (committed by an Action)
 ├── data/traffic/        # GitHub repository traffic, one file per month + index.json (Traffic Snapshot Action)
@@ -170,6 +171,14 @@ Every page loads `css/field.css` and `js/field.js`. Colors are variables at the 
 ---
 
 Long tool sections on Probes, Device tools and Releases open with short text (`lp-about-short`): "What it does" and "Know before you use it". The full text goes in the "Details and limits" block under it. Keep warnings, and what a tool cannot read, in the short text.
+
+## Icons
+
+The `ti-...` icons come from `css/icons.css` and a small font in `fonts/`, built from one fixed Tabler Icons release with only the icons the pages use. After using a new icon, run `python3 tools/icons/build.py` (needs `pip install fonttools brotli`) and bump `?v=` on `css/icons.css` in every page.
+
+## Page check
+
+`python3 scripts/check_pages.py` runs on every pull request. It reports links inside the site that lead nowhere, a menu or footer that differs on one page, mismatched `?v=` numbers, missing icons, and homepage questions whose answers differ from Docs. It does not check links to other sites.
 
 ## Search
 

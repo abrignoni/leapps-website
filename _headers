@@ -2,6 +2,21 @@
 # HTML, JSON and Markdown are intentionally left at the default
 # (revalidate) so deploys and content edits show immediately.
 
+# Browser security settings for every page and file.
+#   nosniff            read a file as the type we send, never guess another
+#   frame-ancestors    only our own pages may show a page of ours inside them
+#                      (X-Frame-Options says the same to older browsers)
+#   Referrer-Policy    other sites learn we sent the visitor, not from which page
+#   Permissions-Policy no page here needs the camera, microphone or location
+#   HSTS               for the next 180 days, always come back over https
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=15552000
+
 # Images rarely change — cache for 30 days.
 /img/*
   Cache-Control: public, max-age=2592000

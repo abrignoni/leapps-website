@@ -1,0 +1,24 @@
+name: Validate pages
+
+# Checks the HTML pages against each other and against the files they point at:
+# broken links inside the site, a menu or footer that differs on one page, an
+# icon that was never added. See scripts/check_pages.py for the full list. It
+# runs on every pull request because any file can be what a page points at.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the pages
+        run: python3 scripts/check_pages.py
