@@ -8,9 +8,10 @@ excerpt: PhonePe stores payment data in several places on an Android phone, not 
 
 # PhonePe for Android: Decoding Payments, Chats, Notifications and App Events
 
+
 ## What is UPI?
 
-UPI (Unified Payments Interface) is India's instant payment system. It moves money between bank accounts through a phone app, using a UPI ID, phone number or QR code. It makes up [85% of India's digital payments](https://pib.gov.in/PressReleasePage.aspx?PRID=2257087) and handled [24.72 billion payments](https://www.financeoutlookindia.com/news/upi-transactions-in-november-fall-294-to-2472-billion-npci-data-nwid-9217.html) in November 2026. PhonePe is the most used UPI app, with [about 45% of the volume](https://www.medianama.com/2026/11/223-phonepe-google-pay-upi-share-october-2026/).
+UPI (Unified Payments Interface) is India's instant payment system. It moves money between bank accounts through a phone app, using a UPI ID, phone number or QR code. It makes up [85% of India's digital payments](https://pib.gov.in/PressReleasePage.aspx?PRID=2257087) and handled [24.72 billion payments](https://www.financeoutlookindia.com/news/upi-transactions-in-november-fall-294-to-2472-billion-npci-data-nwid-9217.html) in November 2026. PhonePe is the most used UPI app, with [about 45% of the volume](https://www.medianama.com/2026/11/223-phonepe-google-pay-upi-share-october-2026/) in October 2026.
 
 People use UPI for shops, bills and sending money to each other, so a UPI app can show who a person paid, when and how much. It is also used in fraud, with [12.64 lakh (1.26 million) incidents](https://eparlib.sansad.in/bitstream/123456789/3018042/1/AU2481_5bIzKk.pdf) reported in 2024-25.
 
@@ -34,7 +35,7 @@ The main findings:
 
 ## Test data
 
-I used two of my own phones, both in daily use. Both were full file system extractions.
+I used two of my own phones, both in daily use. Phone A was a full file system extraction. For Phone B, I had only the PhonePe app folder.
 
 |  | Phone A | Phone B |
 | --- | --- | --- |
@@ -125,7 +126,7 @@ On Phone A:
 - A bill with a fee also had a `PRICING_APPLICABLE` row with the fee details.
 - An in-app purchase had a `SENT_PAYMENT` row and an `APP` row with the cart.
 - Two `P2P_ENRICHMENT` rows had no amount and did not match any statement row.
-- A cashback or refund had its own transaction ID, but its Global Payment ID was that of the original payment.
+- A cashback or refund had its own transaction ID, but its Global Payment ID was that of the original payment. The statement prints only the original ID.
 
 Counting rows gives the wrong number of payments. Group them by Global Payment ID.
 
@@ -158,7 +159,7 @@ The category is in the History Category column. The instrument codes are in the 
 
 Two limits apply:
 
-- I took the screenshots about eight months after the extraction, so the app version was newer.
+- I took the screenshots about eight months after the extraction and did not record the app version, which was probably newer.
 - A category does not mean the row has its own entry in History. A `SENT_PAYMENT` row that belongs to a bill has the category `CAT_MERCHANT`, but the app did not list it under Merchant payments.
 
 ## Encoded data
@@ -225,7 +226,7 @@ All nine artifacts are in the Finance & Payments category. I checked each row co
 
 ### PhonePe Transactions
 
-Each row shows the time, type, state, category, amount, other party, instruments used, UTR and transaction IDs. All 13 UTRs printed in the Phone A statement were in the UTR column.
+Each row shows the time, type, state, category, amount, other party, instruments used, UTR and transaction IDs. For the 18 statement rows found in this table, the statement printed 13 UTRs, and all 13 were in the UTR column.
 
 ![PhonePe Transactions table in LAVA with type, state, category and amounts](https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/blog/images/2026-12-22-phonepe-android-aleapp/lava-phonepe-transactions.webp)
 
@@ -259,7 +260,7 @@ Each row has coordinates, and an address if the app stored one. Phone B had coor
 
 ### PhonePe SMS Buffer
 
-Each row shows the sender, message text and time received. Phone A had 313 messages from 119 senders over about 29 days, so this is a recent set and not the full SMS history. I did not test whether a copy remains after the original SMS is deleted.
+Each row shows the address, message text and time. The table is not limited to payment messages. On Phone A it held 313 messages from about 29 days, and all of them matched the newest 313 messages in the phone's own SMS database (`mmssms.db`). OTP, delivery, promotional and personal messages were there too. Eight of them were sent from the phone. For a sent message, the Sender Address column shows the recipient, and nothing in the table marks it as sent, so compare with `mmssms.db`. Phone B had a similar mix, but its extraction had no SMS database to compare with. This is a recent set and not the full SMS history. I did not test whether a copy remains after the original SMS is deleted.
 
 ![PhonePe SMS Buffer table in LAVA with two AutoPay messages and one OTP message](https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/blog/images/2026-12-22-phonepe-android-aleapp/lava-phonepe-sms-buffer.webp)
 
@@ -275,7 +276,7 @@ Each row shows the user ID, name, phone number and verification flags. The data 
 
 ### PhonePe Transaction History Cache
 
-All 10 entries on Phone A were also in the transaction table, with the same payment data. The cache adds five contact fields that the table does not have. It does not add older payments.
+All 10 entries on Phone A were also in the transaction table, with the same payment data. This artifact has five columns that PhonePe Transactions does not, mostly contact names and details. It does not add older payments.
 
 ![PhonePe Transaction History Cache table in LAVA](https://cdn.jsdelivr.net/gh/abrignoni/leapps-website@main/blog/images/2026-12-22-phonepe-android-aleapp/lava-phonepe-transaction-history-cache.webp)
 
@@ -297,7 +298,7 @@ A row shows that the app had the message. It does not show that the user saw it.
 
 Each row shows the event time, type, network and whether the app was in the foreground or background. Phone A had 214 events from 6 to 18 April 2026.
 
-Some events are created when the app reads an SMS, for example when it detects a bill. Across both phones, 48 events had an SMS ID, and 41 of those matched a row in PhonePe SMS Buffer. This lets you find the bank SMS behind the event.
+Some events are created when the app reads an SMS, for example when it detects a bill. Across both phones, 48 events had an SMS ID, and 41 of those matched a row in PhonePe SMS Buffer. This lets you find the SMS behind the event.
 
 An event type is a label set by the app. On its own, it does not prove that the user did something.
 
@@ -309,16 +310,27 @@ An event type is a label set by the app. On its own, it does not prove that the 
 
 I exported the PhonePe statement for the account on Phone A and searched the extraction for each transaction ID. The statement had 43 rows dated before the extraction.
 
-| Where the row was found | Rows | Dates |
-| --- | --- | --- |
-| Transaction table | 18 | Feb 2025 to Mar 2026 |
-| Chat payment cards only | 7 | Apr to Dec 2024 |
-| Deleted database pages only | 4 | Sep to Dec 2024 |
-| Not found | 14 | May 2024 to Apr 2026 |
+| Where it was found | Statement rows | Transactions | Dates |
+| --- | --- | --- | --- |
+| Transaction table | 18 | 15 | Feb 2025 to Mar 2026 |
+| Chat payment cards only | 7 | 7 | Apr to Dec 2024 |
+| Deleted database pages only | 3 | 3 | Sep to Dec 2024 |
+| Not confirmed (one cashback) | 1 | Counted above | Sep 2024 |
+| Not found | 14 | 12 | May 2024 to Apr 2026 |
+| Total | 43 | 37 | Apr 2024 to Apr 2026 |
 
-PhonePe Transactions and PhonePe Chat Messages together report 25 of the 43 rows. The module does not read deleted pages.
+PhonePe Transactions and PhonePe Chat Messages together report 25 of the 43 rows, or 22 of the 37 transactions. The module does not read deleted pages.
 
-The 43 rows are 37 separate transactions, because the statement uses the same ID for a payment and its cashback or refund.
+### Rows that share an ID
+
+The statement prints one ID for a payment and for its cashback or refund. Six IDs have two rows each, so the 43 rows are 37 transactions. On the phone, a cashback or refund has its own Transaction ID, and its Global Payment ID links it to the original payment.
+
+Finding an ID does not show that both rows were on the phone. This is how I counted the rows that share one:
+
+- **Transaction table:** three IDs had two rows. Each cashback or refund has its own row in the table, and its amount matches the statement.
+- **Chat payment cards:** no shared IDs.
+- **Deleted database pages:** one ID had two rows, a bill payment and its cashback. Only the payment was found under that ID, so the table lists the cashback as not confirmed.
+- **Not found:** two IDs had two rows. Neither ID was on the phone, so all four rows count as missing.
 
 ### Rows that were not found
 
@@ -326,7 +338,7 @@ Of the 14 missing rows, 11 are from May to September 2024. They are older than a
 
 The other 3 are from April 2026, a few days before the extraction on 18 April:
 
-- **12 April, two rows:** a credit card bill payment failed with the message "Biller has updated the bill amount". It was refunded in the same minute with a new transaction ID and the same UTR.
+- **12 April, two rows:** a credit card bill payment failed with the message "Biller has updated the bill amount". It was refunded in the same minute. The app shows the refund with its own transaction ID and the same UTR. The statement lists both rows under the ID of the payment.
 - **16 April, one row:** a credit card bill payment that succeeded.
 
 All three used a bank account that appears in other stored transactions. I do not know why they were missing from the phone.
@@ -350,7 +362,7 @@ If you have PhonePe data with group chats or split payments, I would like to hea
 2. Count payments by Global Payment ID, not by row.
 3. Use the Amount (INR) column, or divide the stored amount by 100.
 4. Look for "Money Received" in PhonePe Notifications. It is a second record of incoming payments.
-5. Use the SMS ID in PhonePe App Events to find the related bank SMS.
+5. Use the SMS ID in PhonePe App Events to find the related SMS.
 6. Do not use PhonePe Locations to place the phone at a certain time.
 7. If a payment is missing, get the statement. A missing row does not mean there was no payment.
 
