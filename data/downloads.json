@@ -2941,6 +2941,31 @@
       "launcher": {
         "launcher": 412
       }
+    },
+    {
+      "date": "2026-12-24",
+      "totals": {
+        "ileapp": 113693,
+        "aleapp": 91366,
+        "rleapp": 8867,
+        "vleapp": 5071,
+        "lava": 7738,
+        "dleapp": 4149,
+        "gleapp": 2719,
+        "batchleapp": 1372
+      },
+      "probes": {
+        "qnxprobe": 1447,
+        "ewfprobe": 712,
+        "exoprobe": 259,
+        "chromiumcacheprobe": 101,
+        "mediacarve": 147,
+        "regfprobe": 182,
+        "pstprobe": 262
+      },
+      "launcher": {
+        "launcher": 416
+      }
     }
   ]
 }
