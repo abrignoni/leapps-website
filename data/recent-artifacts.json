@@ -15,12 +15,6 @@
       "date": "2026-12-23"
     },
     {
-      "name": "spotlightStore",
-      "query": "spotlightStore",
-      "tool": "iLEAPP",
-      "date": "2026-12-22"
-    },
-    {
       "name": "grindrReturn",
       "query": "grindrReturn",
       "tool": "RLEAPP",
@@ -72,6 +66,12 @@
       "name": "rustDesk",
       "query": "rustDesk",
       "tool": "DLEAPP",
+      "date": "2026-12-22"
+    },
+    {
+      "name": "discordAccounts",
+      "query": "discordAccounts",
+      "tool": "ALEAPP",
       "date": "2026-12-22"
     }
   ]
