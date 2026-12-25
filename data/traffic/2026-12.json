@@ -91,6 +91,14 @@
     "2026-12-22": {
      "count": 649,
      "uniques": 350
+    },
+    "2026-12-23": {
+     "count": 330,
+     "uniques": 165
+    },
+    "2026-12-24": {
+     "count": 283,
+     "uniques": 171
     }
    },
    "clones_daily": {
@@ -181,6 +189,14 @@
     "2026-12-22": {
      "count": 9058,
      "uniques": 560
+    },
+    "2026-12-23": {
+     "count": 5492,
+     "uniques": 443
+    },
+    "2026-12-24": {
+     "count": 11201,
+     "uniques": 507
     }
    },
    "views_weekly": {
@@ -216,13 +232,17 @@
      "count": 1902,
      "uniques": 918
     },
+    "2026-12-11": {
+     "count": 1261,
+     "uniques": 669
+    },
     "2026-12-14": {
      "count": 3420,
      "uniques": 1366
     },
     "2026-12-21": {
-     "count": 1073,
-     "uniques": 565
+     "count": 1686,
+     "uniques": 858
     }
    },
    "clones_weekly": {
@@ -258,13 +278,17 @@
      "count": 14006,
      "uniques": 1537
     },
+    "2026-12-11": {
+     "count": 10643,
+     "uniques": 985
+    },
     "2026-12-14": {
      "count": 19339,
      "uniques": 1702
     },
     "2026-12-21": {
-     "count": 16110,
-     "uniques": 893
+     "count": 32803,
+     "uniques": 1489
     }
    },
    "referrers": {
@@ -1462,6 +1486,58 @@
       "referrer": "youtube.com",
       "count": 11,
       "uniques": 11
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "Google",
+      "count": 1070,
+      "uniques": 807
+     },
+     {
+      "referrer": "github.com",
+      "count": 730,
+      "uniques": 494
+     },
+     {
+      "referrer": "Bing",
+      "count": 124,
+      "uniques": 91
+     },
+     {
+      "referrer": "chatgpt.com",
+      "count": 95,
+      "uniques": 77
+     },
+     {
+      "referrer": "leapps.org",
+      "count": 82,
+      "uniques": 76
+     },
+     {
+      "referrer": "search.brave.com",
+      "count": 45,
+      "uniques": 37
+     },
+     {
+      "referrer": "DuckDuckGo",
+      "count": 42,
+      "uniques": 32
+     },
+     {
+      "referrer": "yandex.ru",
+      "count": 17,
+      "uniques": 7
+     },
+     {
+      "referrer": "youtube.com",
+      "count": 11,
+      "uniques": 11
+     },
+     {
+      "referrer": "teams.public.onecdn.static.microsoft",
+      "count": 11,
+      "uniques": 8
      }
     ]
    },
@@ -2891,6 +2967,68 @@
       "count": 43,
       "uniques": 32
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/iLEAPP",
+      "title": "Overview",
+      "count": 1485,
+      "uniques": 900
+     },
+     {
+      "path": "/abrignoni/ILEAPP",
+      "title": "Overview",
+      "count": 963,
+      "uniques": 685
+     },
+     {
+      "path": "/abrignoni/iLEAPP/releases",
+      "title": "/releases",
+      "count": 671,
+      "uniques": 484
+     },
+     {
+      "path": "/abrignoni/iLEAPP/pulls",
+      "title": "/pulls",
+      "count": 244,
+      "uniques": 49
+     },
+     {
+      "path": "/abrignoni/iLEAPP/releases/tag/v2026.5.0",
+      "title": "/releases/tag/v2026.5.0",
+      "count": 234,
+      "uniques": 170
+     },
+     {
+      "path": "/abrignoni/iLEAPP/commits/main",
+      "title": "/commits/main",
+      "count": 122,
+      "uniques": 46
+     },
+     {
+      "path": "/abrignoni/iLEAPP/releases/tag/v2026.5.1",
+      "title": "/releases/tag/v2026.5.1",
+      "count": 112,
+      "uniques": 91
+     },
+     {
+      "path": "/abrignoni/iLEAPP/issues",
+      "title": "/issues",
+      "count": 95,
+      "uniques": 58
+     },
+     {
+      "path": "/abrignoni/iLEAPP/tree/main",
+      "title": "/tree/main",
+      "count": 54,
+      "uniques": 42
+     },
+     {
+      "path": "/abrignoni/iLEAPP/pull/3117",
+      "title": "/pull/3117",
+      "count": 40,
+      "uniques": 10
+     }
     ]
    }
   },
@@ -2983,6 +3121,14 @@
     "2026-12-22": {
      "count": 416,
      "uniques": 233
+    },
+    "2026-12-23": {
+     "count": 335,
+     "uniques": 139
+    },
+    "2026-12-24": {
+     "count": 259,
+     "uniques": 132
     }
    },
    "clones_daily": {
@@ -3073,6 +3219,14 @@
     "2026-12-22": {
      "count": 4649,
      "uniques": 323
+    },
+    "2026-12-23": {
+     "count": 4343,
+     "uniques": 360
+    },
+    "2026-12-24": {
+     "count": 2981,
+     "uniques": 329
     }
    },
    "views_weekly": {
@@ -3108,13 +3262,17 @@
      "count": 2255,
      "uniques": 926
     },
+    "2026-12-11": {
+     "count": 1362,
+     "uniques": 639
+    },
     "2026-12-14": {
      "count": 3052,
      "uniques": 1180
     },
     "2026-12-21": {
-     "count": 904,
-     "uniques": 492
+     "count": 1498,
+     "uniques": 717
     }
    },
    "clones_weekly": {
@@ -3150,13 +3308,17 @@
      "count": 11519,
      "uniques": 1370
     },
+    "2026-12-11": {
+     "count": 8480,
+     "uniques": 972
+    },
     "2026-12-14": {
      "count": 13421,
      "uniques": 1438
     },
     "2026-12-21": {
-     "count": 7328,
-     "uniques": 509
+     "count": 14652,
+     "uniques": 1026
     }
    },
    "referrers": {
@@ -4353,6 +4515,58 @@
      {
       "referrer": "my.kfueit.edu.pk",
       "count": 13,
+      "uniques": 12
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "Google",
+      "count": 908,
+      "uniques": 724
+     },
+     {
+      "referrer": "github.com",
+      "count": 715,
+      "uniques": 464
+     },
+     {
+      "referrer": "leapps.org",
+      "count": 190,
+      "uniques": 165
+     },
+     {
+      "referrer": "chatgpt.com",
+      "count": 112,
+      "uniques": 96
+     },
+     {
+      "referrer": "Bing",
+      "count": 88,
+      "uniques": 65
+     },
+     {
+      "referrer": "search.brave.com",
+      "count": 31,
+      "uniques": 26
+     },
+     {
+      "referrer": "DuckDuckGo",
+      "count": 29,
+      "uniques": 27
+     },
+     {
+      "referrer": "youtube.com",
+      "count": 22,
+      "uniques": 20
+     },
+     {
+      "referrer": "jwdfir.com",
+      "count": 20,
+      "uniques": 20
+     },
+     {
+      "referrer": "my.kfueit.edu.pk",
+      "count": 14,
       "uniques": 12
      }
     ]
@@ -5783,6 +5997,68 @@
       "count": 59,
       "uniques": 8
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/ALEAPP",
+      "title": "Overview",
+      "count": 1674,
+      "uniques": 1043
+     },
+     {
+      "path": "/abrignoni/ALEAPP/releases",
+      "title": "/releases",
+      "count": 581,
+      "uniques": 460
+     },
+     {
+      "path": "/abrignoni/ALEAPP/pulls",
+      "title": "/pulls",
+      "count": 278,
+      "uniques": 52
+     },
+     {
+      "path": "/abrignoni/ALEAPP/releases/tag/v2026.5.0",
+      "title": "/releases/tag/v2026.5.0",
+      "count": 188,
+      "uniques": 147
+     },
+     {
+      "path": "/abrignoni/ALEAPP/releases/tag/v2026.5.1",
+      "title": "/releases/tag/v2026.5.1",
+      "count": 114,
+      "uniques": 98
+     },
+     {
+      "path": "/abrignoni/ALEAPP/issues",
+      "title": "/issues",
+      "count": 101,
+      "uniques": 48
+     },
+     {
+      "path": "/abrignoni/ALEAPP/pull/2489",
+      "title": "/pull/2489",
+      "count": 89,
+      "uniques": 79
+     },
+     {
+      "path": "/abrignoni/ALEAPP/pull/2515",
+      "title": "/pull/2515",
+      "count": 77,
+      "uniques": 7
+     },
+     {
+      "path": "/abrignoni/ALEAPP/tree/main/scripts",
+      "title": "/tree/main/scripts",
+      "count": 65,
+      "uniques": 42
+     },
+     {
+      "path": "/abrignoni/ALEAPP/pull/2574",
+      "title": "/pull/2574",
+      "count": 60,
+      "uniques": 8
+     }
     ]
    }
   },
@@ -5875,6 +6151,14 @@
     "2026-12-22": {
      "count": 20,
      "uniques": 9
+    },
+    "2026-12-23": {
+     "count": 40,
+     "uniques": 23
+    },
+    "2026-12-24": {
+     "count": 60,
+     "uniques": 19
     }
    },
    "clones_daily": {
@@ -5965,6 +6249,14 @@
     "2026-12-22": {
      "count": 313,
      "uniques": 56
+    },
+    "2026-12-23": {
+     "count": 217,
+     "uniques": 72
+    },
+    "2026-12-24": {
+     "count": 483,
+     "uniques": 51
     }
    },
    "views_weekly": {
@@ -6000,13 +6292,17 @@
      "count": 207,
      "uniques": 58
     },
+    "2026-12-11": {
+     "count": 64,
+     "uniques": 27
+    },
     "2026-12-14": {
      "count": 184,
      "uniques": 83
     },
     "2026-12-21": {
-     "count": 94,
-     "uniques": 59
+     "count": 194,
+     "uniques": 96
     }
    },
    "clones_weekly": {
@@ -6042,13 +6338,17 @@
      "count": 1177,
      "uniques": 326
     },
+    "2026-12-11": {
+     "count": 312,
+     "uniques": 117
+    },
     "2026-12-14": {
      "count": 2171,
      "uniques": 517
     },
     "2026-12-21": {
-     "count": 487,
-     "uniques": 92
+     "count": 1187,
+     "uniques": 198
     }
    },
    "referrers": {
@@ -7009,6 +7309,43 @@
      },
      {
       "referrer": "vscode.dev",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "github.com",
+      "count": 50,
+      "uniques": 43
+     },
+     {
+      "referrer": "Google",
+      "count": 28,
+      "uniques": 26
+     },
+     {
+      "referrer": "Bing",
+      "count": 9,
+      "uniques": 7
+     },
+     {
+      "referrer": "search.brave.com",
+      "count": 3,
+      "uniques": 1
+     },
+     {
+      "referrer": "DuckDuckGo",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "referrer": "cybersectools.com",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "referrer": "leapps.org",
       "count": 1,
       "uniques": 1
      }
@@ -8440,6 +8777,68 @@
       "count": 8,
       "uniques": 8
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/RLEAPP",
+      "title": "Overview",
+      "count": 132,
+      "uniques": 100
+     },
+     {
+      "path": "/abrignoni/RLEAPP/releases",
+      "title": "/releases",
+      "count": 46,
+      "uniques": 32
+     },
+     {
+      "path": "/abrignoni/RLEAPP/pull/825",
+      "title": "/pull/825",
+      "count": 19,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/RLEAPP/issues",
+      "title": "/issues",
+      "count": 18,
+      "uniques": 7
+     },
+     {
+      "path": "/abrignoni/RLEAPP/releases/tag/v2026.5.0",
+      "title": "/releases/tag/v2026.5.0",
+      "count": 14,
+      "uniques": 14
+     },
+     {
+      "path": "/abrignoni/RLEAPP/pulls",
+      "title": "/pulls",
+      "count": 13,
+      "uniques": 8
+     },
+     {
+      "path": "/abrignoni/rleapp",
+      "title": "Overview",
+      "count": 12,
+      "uniques": 10
+     },
+     {
+      "path": "/abrignoni/RLEAPP/releases/tag/v2026.5.1",
+      "title": "/releases/tag/v2026.5.1",
+      "count": 11,
+      "uniques": 11
+     },
+     {
+      "path": "/abrignoni/RLEAPP/tree/main/scripts/artifacts",
+      "title": "/tree/main/scripts/artifacts",
+      "count": 9,
+      "uniques": 6
+     },
+     {
+      "path": "/abrignoni/RLEAPP/tree/main/scripts",
+      "title": "/tree/main/scripts",
+      "count": 8,
+      "uniques": 7
+     }
     ]
    }
   },
@@ -8532,6 +8931,14 @@
     "2026-12-22": {
      "count": 16,
      "uniques": 10
+    },
+    "2026-12-23": {
+     "count": 11,
+     "uniques": 7
+    },
+    "2026-12-24": {
+     "count": 12,
+     "uniques": 11
     }
    },
    "clones_daily": {
@@ -8622,6 +9029,14 @@
     "2026-12-22": {
      "count": 192,
      "uniques": 46
+    },
+    "2026-12-23": {
+     "count": 85,
+     "uniques": 32
+    },
+    "2026-12-24": {
+     "count": 73,
+     "uniques": 25
     }
    },
    "views_weekly": {
@@ -8657,13 +9072,17 @@
      "count": 56,
      "uniques": 36
     },
+    "2026-12-11": {
+     "count": 31,
+     "uniques": 19
+    },
     "2026-12-14": {
      "count": 137,
      "uniques": 64
     },
     "2026-12-21": {
-     "count": 26,
-     "uniques": 19
+     "count": 49,
+     "uniques": 37
     }
    },
    "clones_weekly": {
@@ -8699,13 +9118,17 @@
      "count": 1523,
      "uniques": 459
     },
+    "2026-12-11": {
+     "count": 1173,
+     "uniques": 321
+    },
     "2026-12-14": {
      "count": 1154,
      "uniques": 359
     },
     "2026-12-21": {
-     "count": 279,
-     "uniques": 67
+     "count": 437,
+     "uniques": 117
     }
    },
    "referrers": {
@@ -9476,6 +9899,33 @@
      },
      {
       "referrer": "chatgpt.com",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "referrer": "jwdfir.com",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "referrer": "search.brave.com",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "github.com",
+      "count": 34,
+      "uniques": 24
+     },
+     {
+      "referrer": "Google",
+      "count": 18,
+      "uniques": 16
+     },
+     {
+      "referrer": "Bing",
       "count": 1,
       "uniques": 1
      },
@@ -10917,6 +11367,68 @@
       "count": 3,
       "uniques": 3
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/VLEAPP",
+      "title": "Overview",
+      "count": 89,
+      "uniques": 65
+     },
+     {
+      "path": "/abrignoni/VLEAPP/releases",
+      "title": "/releases",
+      "count": 15,
+      "uniques": 15
+     },
+     {
+      "path": "/abrignoni/VLEAPP/releases/tag/v2026.5.0",
+      "title": "/releases/tag/v2026.5.0",
+      "count": 12,
+      "uniques": 8
+     },
+     {
+      "path": "/abrignoni/VLEAPP/releases/tag/v2026.5.1",
+      "title": "/releases/tag/v2026.5.1",
+      "count": 7,
+      "uniques": 6
+     },
+     {
+      "path": "/abrignoni/VLEAPP/blob/main/README.md",
+      "title": "/blob/main/README.md",
+      "count": 5,
+      "uniques": 5
+     },
+     {
+      "path": "/abrignoni/VLEAPP/tree/main/scripts/artifacts",
+      "title": "/tree/main/scripts/artifacts",
+      "count": 5,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/VLEAPP/blob/main/assets/VLEAPP_logo.png",
+      "title": "/blob/main/assets/VLEAPP_logo.png",
+      "count": 4,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/VLEAPP/blob/main/vleappGUI-file_version_info.txt",
+      "title": "/blob/main/vleappGUI-file_version_info.txt",
+      "count": 3,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/VLEAPP/issues",
+      "title": "/issues",
+      "count": 3,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/VLEAPP/issues/35",
+      "title": "/issues/35",
+      "count": 3,
+      "uniques": 3
+     }
     ]
    }
   },
@@ -11009,6 +11521,14 @@
     "2026-12-22": {
      "count": 7,
      "uniques": 5
+    },
+    "2026-12-23": {
+     "count": 19,
+     "uniques": 11
+    },
+    "2026-12-24": {
+     "count": 8,
+     "uniques": 6
     }
    },
    "clones_daily": {
@@ -11099,6 +11619,14 @@
     "2026-12-22": {
      "count": 1,
      "uniques": 1
+    },
+    "2026-12-23": {
+     "count": 0,
+     "uniques": 0
+    },
+    "2026-12-24": {
+     "count": 2,
+     "uniques": 1
     }
    },
    "views_weekly": {
@@ -11134,13 +11662,17 @@
      "count": 25,
      "uniques": 14
     },
+    "2026-12-11": {
+     "count": 18,
+     "uniques": 11
+    },
     "2026-12-14": {
      "count": 87,
      "uniques": 38
     },
     "2026-12-21": {
-     "count": 15,
-     "uniques": 11
+     "count": 42,
+     "uniques": 26
     }
    },
    "clones_weekly": {
@@ -11176,13 +11708,17 @@
      "count": 3,
      "uniques": 3
     },
+    "2026-12-11": {
+     "count": 2,
+     "uniques": 2
+    },
     "2026-12-14": {
      "count": 13,
      "uniques": 11
     },
     "2026-12-21": {
-     "count": 1,
-     "uniques": 1
+     "count": 3,
+     "uniques": 2
     }
    },
    "referrers": {
@@ -11688,6 +12224,33 @@
      },
      {
       "referrer": "leapps.org",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "Google",
+      "count": 6,
+      "uniques": 6
+     },
+     {
+      "referrer": "Bing",
+      "count": 4,
+      "uniques": 4
+     },
+     {
+      "referrer": "github.com",
+      "count": 4,
+      "uniques": 4
+     },
+     {
+      "referrer": "leapps.org",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "referrer": "teams.public.onecdn.static.microsoft",
       "count": 1,
       "uniques": 1
      }
@@ -13107,6 +13670,68 @@
       "count": 1,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/leapps-org/LAVA-releases/releases/tag/v2026.1.2",
+      "title": "/releases/tag/v2026.1.2",
+      "count": 49,
+      "uniques": 19
+     },
+     {
+      "path": "/leapps-org/LAVA-releases",
+      "title": "Overview",
+      "count": 35,
+      "uniques": 30
+     },
+     {
+      "path": "/leapps-org/LAVA-releases/releases",
+      "title": "/releases",
+      "count": 31,
+      "uniques": 29
+     },
+     {
+      "path": "/leapps-org/LAVA-releases/releases/tag/v2026.1.4",
+      "title": "/releases/tag/v2026.1.4",
+      "count": 15,
+      "uniques": 11
+     },
+     {
+      "path": "/leapps-org/LAVA-releases/blob/main/README.md",
+      "title": "/blob/main/README.md",
+      "count": 6,
+      "uniques": 4
+     },
+     {
+      "path": "/leapps-org/LAVA-releases/issues",
+      "title": "/issues",
+      "count": 3,
+      "uniques": 3
+     },
+     {
+      "path": "/leapps-org/LAVA-releases/releases/tag/v0.15.0",
+      "title": "/releases/tag/v0.15.0",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/leapps-org/LAVA-releases/tags",
+      "title": "/tags",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/leapps-org/LAVA-releases/actions",
+      "title": "/actions",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/leapps-org/LAVA-releases/blob/main/LICENSE",
+      "title": "/blob/main/LICENSE",
+      "count": 1,
+      "uniques": 1
+     }
     ]
    }
   },
@@ -13199,6 +13824,14 @@
     "2026-12-22": {
      "count": 27,
      "uniques": 14
+    },
+    "2026-12-23": {
+     "count": 16,
+     "uniques": 10
+    },
+    "2026-12-24": {
+     "count": 11,
+     "uniques": 8
     }
    },
    "clones_daily": {
@@ -13289,6 +13922,14 @@
     "2026-12-22": {
      "count": 816,
      "uniques": 81
+    },
+    "2026-12-23": {
+     "count": 524,
+     "uniques": 65
+    },
+    "2026-12-24": {
+     "count": 160,
+     "uniques": 59
     }
    },
    "views_weekly": {
@@ -13320,13 +13961,17 @@
      "count": 129,
      "uniques": 58
     },
+    "2026-12-11": {
+     "count": 81,
+     "uniques": 33
+    },
     "2026-12-14": {
      "count": 196,
      "uniques": 100
     },
     "2026-12-21": {
-     "count": 61,
-     "uniques": 28
+     "count": 88,
+     "uniques": 43
     }
    },
    "clones_weekly": {
@@ -13358,13 +14003,17 @@
      "count": 3642,
      "uniques": 526
     },
+    "2026-12-11": {
+     "count": 2556,
+     "uniques": 407
+    },
     "2026-12-14": {
      "count": 1720,
      "uniques": 288
     },
     "2026-12-21": {
-     "count": 998,
-     "uniques": 116
+     "count": 1682,
+     "uniques": 226
     }
    },
    "referrers": {
@@ -14401,6 +15050,48 @@
      {
       "referrer": "chatgpt.com",
       "count": 1,
+      "uniques": 1
+     },
+     {
+      "referrer": "newreleases.io",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "github.com",
+      "count": 45,
+      "uniques": 36
+     },
+     {
+      "referrer": "Google",
+      "count": 44,
+      "uniques": 33
+     },
+     {
+      "referrer": "search.brave.com",
+      "count": 6,
+      "uniques": 2
+     },
+     {
+      "referrer": "Bing",
+      "count": 4,
+      "uniques": 4
+     },
+     {
+      "referrer": "matthewplascencia.substack.com",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "referrer": "teams.public.onecdn.static.microsoft",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "referrer": "DuckDuckGo",
+      "count": 2,
       "uniques": 1
      },
      {
@@ -15836,6 +16527,68 @@
       "count": 2,
       "uniques": 2
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/DLEAPP",
+      "title": "Overview",
+      "count": 178,
+      "uniques": 125
+     },
+     {
+      "path": "/abrignoni/DLEAPP/releases/tag/v2026.5.0",
+      "title": "/releases/tag/v2026.5.0",
+      "count": 22,
+      "uniques": 18
+     },
+     {
+      "path": "/abrignoni/DLEAPP/commits/main",
+      "title": "/commits/main",
+      "count": 22,
+      "uniques": 10
+     },
+     {
+      "path": "/abrignoni/DLEAPP/releases",
+      "title": "/releases",
+      "count": 20,
+      "uniques": 19
+     },
+     {
+      "path": "/abrignoni/DLEAPP/pulls",
+      "title": "/pulls",
+      "count": 19,
+      "uniques": 4
+     },
+     {
+      "path": "/abrignoni/DLEAPP/issues",
+      "title": "/issues",
+      "count": 9,
+      "uniques": 7
+     },
+     {
+      "path": "/abrignoni/DLEAPP/releases/tag/v2026.5.1",
+      "title": "/releases/tag/v2026.5.1",
+      "count": 7,
+      "uniques": 7
+     },
+     {
+      "path": "/abrignoni/DLEAPP/tree/main/scripts",
+      "title": "/tree/main/scripts",
+      "count": 5,
+      "uniques": 5
+     },
+     {
+      "path": "/abrignoni/DLEAPP/compare/v2026.5.0...v2026.5.1",
+      "title": "/compare/v2026.5.0...v2026.5.1",
+      "count": 3,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/DLEAPP/tree/main/scripts/artifacts",
+      "title": "/tree/main/scripts/artifacts",
+      "count": 3,
+      "uniques": 3
+     }
     ]
    }
   },
@@ -15928,6 +16681,14 @@
     "2026-12-22": {
      "count": 14,
      "uniques": 9
+    },
+    "2026-12-23": {
+     "count": 10,
+     "uniques": 8
+    },
+    "2026-12-24": {
+     "count": 6,
+     "uniques": 3
     }
    },
    "clones_daily": {
@@ -16018,6 +16779,14 @@
     "2026-12-22": {
      "count": 13,
      "uniques": 6
+    },
+    "2026-12-23": {
+     "count": 10,
+     "uniques": 8
+    },
+    "2026-12-24": {
+     "count": 41,
+     "uniques": 21
     }
    },
    "views_weekly": {
@@ -16053,13 +16822,17 @@
      "count": 43,
      "uniques": 24
     },
+    "2026-12-11": {
+     "count": 19,
+     "uniques": 10
+    },
     "2026-12-14": {
      "count": 103,
      "uniques": 43
     },
     "2026-12-21": {
-     "count": 44,
-     "uniques": 19
+     "count": 60,
+     "uniques": 28
     }
    },
    "clones_weekly": {
@@ -16095,13 +16868,17 @@
      "count": 271,
      "uniques": 141
     },
+    "2026-12-11": {
+     "count": 212,
+     "uniques": 119
+    },
     "2026-12-14": {
      "count": 341,
      "uniques": 110
     },
     "2026-12-21": {
-     "count": 65,
-     "uniques": 17
+     "count": 116,
+     "uniques": 44
     }
    },
    "referrers": {
@@ -16834,6 +17611,33 @@
       "referrer": "search.brave.com",
       "count": 4,
       "uniques": 3
+     },
+     {
+      "referrer": "Bing",
+      "count": 2,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "github.com",
+      "count": 14,
+      "uniques": 13
+     },
+     {
+      "referrer": "Google",
+      "count": 10,
+      "uniques": 10
+     },
+     {
+      "referrer": "leapps.org",
+      "count": 6,
+      "uniques": 6
+     },
+     {
+      "referrer": "search.brave.com",
+      "count": 6,
+      "uniques": 4
      },
      {
       "referrer": "Bing",
@@ -18268,6 +19072,68 @@
       "count": 4,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/GLEAPP",
+      "title": "Overview",
+      "count": 63,
+      "uniques": 51
+     },
+     {
+      "path": "/abrignoni/GLEAPP/releases/tag/v2026.5.9",
+      "title": "/releases/tag/v2026.5.9",
+      "count": 19,
+      "uniques": 17
+     },
+     {
+      "path": "/abrignoni/GLEAPP/pulls",
+      "title": "/pulls",
+      "count": 18,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/GLEAPP/issues",
+      "title": "/issues",
+      "count": 10,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/GLEAPP/pull/383",
+      "title": "/pull/383",
+      "count": 10,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/GLEAPP/releases/tag/v2026.5.10",
+      "title": "/releases/tag/v2026.5.10",
+      "count": 9,
+      "uniques": 8
+     },
+     {
+      "path": "/abrignoni/GLEAPP/releases",
+      "title": "/releases",
+      "count": 5,
+      "uniques": 5
+     },
+     {
+      "path": "/abrignoni/GLEAPP/blob/main/docs/MANUAL.md",
+      "title": "/blob/main/docs/MANUAL.md",
+      "count": 4,
+      "uniques": 4
+     },
+     {
+      "path": "/abrignoni/GLEAPP/pull/373",
+      "title": "/pull/373",
+      "count": 4,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/GLEAPP/pull/306",
+      "title": "/pull/306",
+      "count": 3,
+      "uniques": 2
+     }
     ]
    }
   },
@@ -18360,6 +19226,14 @@
     "2026-12-22": {
      "count": 1,
      "uniques": 1
+    },
+    "2026-12-23": {
+     "count": 0,
+     "uniques": 0
+    },
+    "2026-12-24": {
+     "count": 4,
+     "uniques": 3
     }
    },
    "clones_daily": {
@@ -18450,6 +19324,14 @@
     "2026-12-22": {
      "count": 1,
      "uniques": 1
+    },
+    "2026-12-23": {
+     "count": 3,
+     "uniques": 3
+    },
+    "2026-12-24": {
+     "count": 2,
+     "uniques": 2
     }
    },
    "views_weekly": {
@@ -18485,13 +19367,17 @@
      "count": 9,
      "uniques": 4
     },
+    "2026-12-11": {
+     "count": 4,
+     "uniques": 1
+    },
     "2026-12-14": {
      "count": 26,
      "uniques": 17
     },
     "2026-12-21": {
-     "count": 2,
-     "uniques": 2
+     "count": 6,
+     "uniques": 5
     }
    },
    "clones_weekly": {
@@ -18527,13 +19413,17 @@
      "count": 32,
      "uniques": 17
     },
+    "2026-12-11": {
+     "count": 8,
+     "uniques": 8
+    },
     "2026-12-14": {
      "count": 126,
      "uniques": 63
     },
     "2026-12-21": {
-     "count": 8,
-     "uniques": 7
+     "count": 13,
+     "uniques": 12
     }
    },
    "referrers": {
@@ -18802,6 +19692,18 @@
      }
     ],
     "2026-12-24": [
+     {
+      "referrer": "github.com",
+      "count": 10,
+      "uniques": 7
+     },
+     {
+      "referrer": "Google",
+      "count": 3,
+      "uniques": 3
+     }
+    ],
+    "2026-12-25": [
      {
       "referrer": "github.com",
       "count": 10,
@@ -20240,6 +21142,68 @@
       "count": 1,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/batch-leapp",
+      "title": "Overview",
+      "count": 21,
+      "uniques": 18
+     },
+     {
+      "path": "/abrignoni/batch-leapp/releases/tag/v1.2.1",
+      "title": "/releases/tag/v1.2.1",
+      "count": 5,
+      "uniques": 5
+     },
+     {
+      "path": "/abrignoni/batch-leapp/releases",
+      "title": "/releases",
+      "count": 3,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/batch-leapp/blob/main/build_windows.bat",
+      "title": "/blob/main/build_windows.bat",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/batch-leapp/blob/main/docs/coverage-analysis-lava.md",
+      "title": "/blob/main/docs/coverage-analysis-lava.md",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/batch-leapp/blob/main/docs/gui.png",
+      "title": "/blob/main/docs/gui.png",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/batch-leapp/pull/18",
+      "title": "/pull/18",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/batch-leapp/pull/18/changes",
+      "title": "/pull/18/changes",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/batch-leapp/releases/tag/v1.2.0",
+      "title": "/releases/tag/v1.2.0",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/batch-leapp/tags",
+      "title": "/tags",
+      "count": 1,
+      "uniques": 1
+     }
     ]
    }
   },
@@ -20332,6 +21296,14 @@
     "2026-12-22": {
      "count": 17,
      "uniques": 9
+    },
+    "2026-12-23": {
+     "count": 2,
+     "uniques": 1
+    },
+    "2026-12-24": {
+     "count": 1,
+     "uniques": 1
     }
    },
    "clones_daily": {
@@ -20422,6 +21394,14 @@
     "2026-12-22": {
      "count": 27,
      "uniques": 25
+    },
+    "2026-12-23": {
+     "count": 10,
+     "uniques": 9
+    },
+    "2026-12-24": {
+     "count": 10,
+     "uniques": 9
     }
    },
    "views_weekly": {
@@ -20457,13 +21437,17 @@
      "count": 33,
      "uniques": 21
     },
+    "2026-12-11": {
+     "count": 17,
+     "uniques": 11
+    },
     "2026-12-14": {
      "count": 66,
      "uniques": 28
     },
     "2026-12-21": {
-     "count": 23,
-     "uniques": 12
+     "count": 26,
+     "uniques": 13
     }
    },
    "clones_weekly": {
@@ -20499,13 +21483,17 @@
      "count": 276,
      "uniques": 138
     },
+    "2026-12-11": {
+     "count": 261,
+     "uniques": 126
+    },
     "2026-12-14": {
      "count": 368,
      "uniques": 112
     },
     "2026-12-21": {
-     "count": 41,
-     "uniques": 38
+     "count": 61,
+     "uniques": 56
     }
    },
    "referrers": {
@@ -21251,6 +22239,38 @@
      },
      {
       "referrer": "teams.public.onecdn.static.microsoft",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "Google",
+      "count": 41,
+      "uniques": 14
+     },
+     {
+      "referrer": "github.com",
+      "count": 11,
+      "uniques": 8
+     },
+     {
+      "referrer": "Bing",
+      "count": 3,
+      "uniques": 1
+     },
+     {
+      "referrer": "DuckDuckGo",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "referrer": "l.meta.ai",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "referrer": "search.brave.com",
       "count": 1,
       "uniques": 1
      }
@@ -22682,6 +23702,68 @@
       "count": 1,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/qnxprobe",
+      "title": "Overview",
+      "count": 71,
+      "uniques": 40
+     },
+     {
+      "path": "/abrignoni/qnxprobe/tree/main",
+      "title": "/tree/main",
+      "count": 10,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/qnxprobe/releases",
+      "title": "/releases",
+      "count": 5,
+      "uniques": 5
+     },
+     {
+      "path": "/abrignoni/qnxprobe/releases/tag/v1.88",
+      "title": "/releases/tag/v1.88",
+      "count": 3,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/qnxprobe/tree/main/packaging",
+      "title": "/tree/main/packaging",
+      "count": 3,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/qnxprobe/blob/main/qnxprobe_gui.py",
+      "title": "/blob/main/qnxprobe_gui.py",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/qnxprobe/issues/155",
+      "title": "/issues/155",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/qnxprobe/tree/main/tools",
+      "title": "/tree/main/tools",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/qnxprobe/blob/main/ewfprobe.py",
+      "title": "/blob/main/ewfprobe.py",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/qnxprobe/blob/main/qnxprobe.py",
+      "title": "/blob/main/qnxprobe.py",
+      "count": 1,
+      "uniques": 1
+     }
     ]
    }
   },
@@ -22778,6 +23860,10 @@
     "2026-12-23": {
      "count": 0,
      "uniques": 0
+    },
+    "2026-12-24": {
+     "count": 3,
+     "uniques": 2
     }
    },
    "clones_daily": {
@@ -22872,6 +23958,10 @@
     "2026-12-23": {
      "count": 11,
      "uniques": 9
+    },
+    "2026-12-24": {
+     "count": 7,
+     "uniques": 7
     }
    },
    "views_weekly": {
@@ -22911,13 +24001,17 @@
      "count": 4,
      "uniques": 2
     },
+    "2026-12-11": {
+     "count": 2,
+     "uniques": 1
+    },
     "2026-12-14": {
      "count": 16,
      "uniques": 9
     },
     "2026-12-21": {
-     "count": 6,
-     "uniques": 5
+     "count": 9,
+     "uniques": 7
     }
    },
    "clones_weekly": {
@@ -22957,13 +24051,17 @@
      "count": 15,
      "uniques": 14
     },
+    "2026-12-11": {
+     "count": 15,
+     "uniques": 14
+    },
     "2026-12-14": {
      "count": 381,
      "uniques": 60
     },
     "2026-12-21": {
-     "count": 88,
-     "uniques": 21
+     "count": 95,
+     "uniques": 28
     }
    },
    "referrers": {
@@ -23376,6 +24474,18 @@
       "referrer": "Google",
       "count": 7,
       "uniques": 4
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "Google",
+      "count": 9,
+      "uniques": 5
+     },
+     {
+      "referrer": "github.com",
+      "count": 7,
+      "uniques": 6
      }
     ]
    },
@@ -24685,6 +25795,50 @@
       "count": 1,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/ewfprobe",
+      "title": "Overview",
+      "count": 18,
+      "uniques": 14
+     },
+     {
+      "path": "/abrignoni/ewfprobe/blob/main/ewfprobe.py",
+      "title": "/blob/main/ewfprobe.py",
+      "count": 3,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/ewfprobe/blob/main/README.md",
+      "title": "/blob/main/README.md",
+      "count": 2,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/ewfprobe/releases",
+      "title": "/releases",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/ewfprobe/tree/main",
+      "title": "/tree/main",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/ewfprobe/tree/main/packaging",
+      "title": "/tree/main/packaging",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/ewfprobe/tree/main/tools",
+      "title": "/tree/main/tools",
+      "count": 1,
+      "uniques": 1
+     }
     ]
    }
   },
@@ -24777,6 +25931,14 @@
     "2026-12-22": {
      "count": 6,
      "uniques": 1
+    },
+    "2026-12-23": {
+     "count": 6,
+     "uniques": 1
+    },
+    "2026-12-24": {
+     "count": 0,
+     "uniques": 0
     }
    },
    "clones_daily": {
@@ -24867,6 +26029,14 @@
     "2026-12-22": {
      "count": 0,
      "uniques": 0
+    },
+    "2026-12-23": {
+     "count": 2,
+     "uniques": 2
+    },
+    "2026-12-24": {
+     "count": 4,
+     "uniques": 4
     }
    },
    "views_weekly": {
@@ -24902,13 +26072,17 @@
      "count": 3,
      "uniques": 1
     },
+    "2026-12-11": {
+     "count": 3,
+     "uniques": 1
+    },
     "2026-12-14": {
      "count": 15,
      "uniques": 9
     },
     "2026-12-21": {
-     "count": 6,
-     "uniques": 1
+     "count": 12,
+     "uniques": 2
     }
    },
    "clones_weekly": {
@@ -24944,13 +26118,17 @@
      "count": 195,
      "uniques": 32
     },
+    "2026-12-11": {
+     "count": 44,
+     "uniques": 21
+    },
     "2026-12-14": {
      "count": 77,
      "uniques": 24
     },
     "2026-12-21": {
-     "count": 1,
-     "uniques": 1
+     "count": 7,
+     "uniques": 7
     }
    },
    "referrers": {
@@ -25264,6 +26442,18 @@
      }
     ],
     "2026-12-24": [
+     {
+      "referrer": "Google",
+      "count": 4,
+      "uniques": 4
+     },
+     {
+      "referrer": "chatgpt.com",
+      "count": 2,
+      "uniques": 2
+     }
+    ],
+    "2026-12-25": [
      {
       "referrer": "Google",
       "count": 4,
@@ -26642,6 +27832,56 @@
       "count": 1,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/exoprobe",
+      "title": "Overview",
+      "count": 14,
+      "uniques": 10
+     },
+     {
+      "path": "/abrignoni/exoprobe/releases/tag/v0.2.4",
+      "title": "/releases/tag/v0.2.4",
+      "count": 5,
+      "uniques": 5
+     },
+     {
+      "path": "/abrignoni/exoprobe/releases",
+      "title": "/releases",
+      "count": 4,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/exoprobe/issues",
+      "title": "/issues",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/exoprobe/pulse",
+      "title": "/pulse",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/exoprobe/graphs/contributors",
+      "title": "/graphs/contributors",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/exoprobe/pulls",
+      "title": "/pulls",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/exoprobe/security",
+      "title": "/security",
+      "count": 1,
+      "uniques": 1
+     }
     ]
    }
   },
@@ -26738,6 +27978,10 @@
     "2026-12-23": {
      "count": 0,
      "uniques": 0
+    },
+    "2026-12-24": {
+     "count": 2,
+     "uniques": 1
     }
    },
    "clones_daily": {
@@ -26832,6 +28076,10 @@
     "2026-12-23": {
      "count": 2,
      "uniques": 2
+    },
+    "2026-12-24": {
+     "count": 7,
+     "uniques": 5
     }
    },
    "views_weekly": {
@@ -26871,13 +28119,17 @@
      "count": 2,
      "uniques": 1
     },
+    "2026-12-11": {
+     "count": 2,
+     "uniques": 1
+    },
     "2026-12-14": {
      "count": 1,
      "uniques": 1
     },
     "2026-12-21": {
-     "count": 3,
-     "uniques": 1
+     "count": 5,
+     "uniques": 2
     }
    },
    "clones_weekly": {
@@ -26917,13 +28169,17 @@
      "count": 6,
      "uniques": 1
     },
+    "2026-12-11": {
+     "count": 6,
+     "uniques": 1
+    },
     "2026-12-14": {
      "count": 76,
      "uniques": 19
     },
     "2026-12-21": {
-     "count": 5,
-     "uniques": 5
+     "count": 12,
+     "uniques": 10
     }
    },
    "referrers": {
@@ -27082,6 +28338,13 @@
      }
     ],
     "2026-12-24": [
+     {
+      "referrer": "search.brave.com",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
      {
       "referrer": "search.brave.com",
       "count": 1,
@@ -28029,6 +29292,26 @@
       "count": 2,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/chromiumcacheprobe/releases/tag/v0.3.0",
+      "title": "/releases/tag/v0.3.0",
+      "count": 4,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/chromiumcacheprobe",
+      "title": "Overview",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/chromiumcacheprobe/blob/main/chromiumcacheprobe.py",
+      "title": "/blob/main/chromiumcacheprobe.py",
+      "count": 2,
+      "uniques": 1
+     }
     ]
    }
   },
@@ -28121,6 +29404,14 @@
     "2026-12-22": {
      "count": 1,
      "uniques": 1
+    },
+    "2026-12-23": {
+     "count": 0,
+     "uniques": 0
+    },
+    "2026-12-24": {
+     "count": 0,
+     "uniques": 0
     }
    },
    "clones_daily": {
@@ -28211,6 +29502,14 @@
     "2026-12-22": {
      "count": 0,
      "uniques": 0
+    },
+    "2026-12-23": {
+     "count": 0,
+     "uniques": 0
+    },
+    "2026-12-24": {
+     "count": 2,
+     "uniques": 2
     }
    },
    "views_weekly": {
@@ -28243,6 +29542,10 @@
      "uniques": 3
     },
     "2026-12-09": {
+     "count": 6,
+     "uniques": 3
+    },
+    "2026-12-11": {
      "count": 6,
      "uniques": 3
     },
@@ -28288,13 +29591,17 @@
      "count": 7,
      "uniques": 7
     },
+    "2026-12-11": {
+     "count": 1,
+     "uniques": 1
+    },
     "2026-12-14": {
      "count": 82,
      "uniques": 27
     },
     "2026-12-21": {
-     "count": 3,
-     "uniques": 3
+     "count": 5,
+     "uniques": 5
     }
    },
    "referrers": {
@@ -28475,6 +29782,18 @@
      }
     ],
     "2026-12-24": [
+     {
+      "referrer": "Google",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "referrer": "search.brave.com",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
      {
       "referrer": "Google",
       "count": 2,
@@ -29559,6 +30878,26 @@
       "count": 1,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/mediacarve",
+      "title": "Overview",
+      "count": 11,
+      "uniques": 9
+     },
+     {
+      "path": "/abrignoni/mediacarve/releases",
+      "title": "/releases",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/mediacarve/releases/tag/v0.14.1",
+      "title": "/releases/tag/v0.14.1",
+      "count": 1,
+      "uniques": 1
+     }
     ]
    }
   },
@@ -29651,6 +30990,14 @@
     "2026-12-22": {
      "count": 0,
      "uniques": 0
+    },
+    "2026-12-23": {
+     "count": 2,
+     "uniques": 1
+    },
+    "2026-12-24": {
+     "count": 1,
+     "uniques": 1
     }
    },
    "clones_daily": {
@@ -29741,6 +31088,14 @@
     "2026-12-22": {
      "count": 1,
      "uniques": 1
+    },
+    "2026-12-23": {
+     "count": 1,
+     "uniques": 1
+    },
+    "2026-12-24": {
+     "count": 2,
+     "uniques": 2
     }
    },
    "views_weekly": {
@@ -29776,13 +31131,17 @@
      "count": 5,
      "uniques": 2
     },
+    "2026-12-11": {
+     "count": 0,
+     "uniques": 0
+    },
     "2026-12-14": {
      "count": 2,
      "uniques": 2
     },
     "2026-12-21": {
-     "count": 0,
-     "uniques": 0
+     "count": 3,
+     "uniques": 2
     }
    },
    "clones_weekly": {
@@ -29818,13 +31177,17 @@
      "count": 32,
      "uniques": 10
     },
+    "2026-12-11": {
+     "count": 31,
+     "uniques": 9
+    },
     "2026-12-14": {
      "count": 163,
      "uniques": 30
     },
     "2026-12-21": {
-     "count": 9,
-     "uniques": 3
+     "count": 12,
+     "uniques": 6
     }
    },
    "referrers": {
@@ -30237,6 +31600,18 @@
       "referrer": "github.com",
       "count": 1,
       "uniques": 1
+     },
+     {
+      "referrer": "search.brave.com",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "github.com",
+      "count": 2,
+      "uniques": 2
      },
      {
       "referrer": "search.brave.com",
@@ -31467,6 +32842,20 @@
       "count": 1,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/regfprobe",
+      "title": "Overview",
+      "count": 4,
+      "uniques": 4
+     },
+     {
+      "path": "/abrignoni/regfprobe/releases/tag/v0.3.0",
+      "title": "/releases/tag/v0.3.0",
+      "count": 1,
+      "uniques": 1
+     }
     ]
    }
   },
@@ -31559,6 +32948,14 @@
     "2026-12-22": {
      "count": 9,
      "uniques": 2
+    },
+    "2026-12-23": {
+     "count": 4,
+     "uniques": 3
+    },
+    "2026-12-24": {
+     "count": 9,
+     "uniques": 6
     }
    },
    "clones_daily": {
@@ -31649,6 +33046,14 @@
     "2026-12-22": {
      "count": 0,
      "uniques": 0
+    },
+    "2026-12-23": {
+     "count": 0,
+     "uniques": 0
+    },
+    "2026-12-24": {
+     "count": 1,
+     "uniques": 1
     }
    },
    "views_weekly": {
@@ -31684,13 +33089,17 @@
      "count": 25,
      "uniques": 8
     },
+    "2026-12-11": {
+     "count": 7,
+     "uniques": 2
+    },
     "2026-12-14": {
      "count": 15,
      "uniques": 12
     },
     "2026-12-21": {
-     "count": 11,
-     "uniques": 3
+     "count": 24,
+     "uniques": 12
     }
    },
    "clones_weekly": {
@@ -31726,13 +33135,17 @@
      "count": 11,
      "uniques": 9
     },
+    "2026-12-11": {
+     "count": 8,
+     "uniques": 6
+    },
     "2026-12-14": {
      "count": 173,
      "uniques": 40
     },
     "2026-12-21": {
-     "count": 18,
-     "uniques": 8
+     "count": 19,
+     "uniques": 9
     }
    },
    "referrers": {
@@ -31813,6 +33226,18 @@
      }
     ],
     "2026-12-24": [
+     {
+      "referrer": "github.com",
+      "count": 5,
+      "uniques": 4
+     },
+     {
+      "referrer": "DuckDuckGo",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
      {
       "referrer": "github.com",
       "count": 5,
@@ -32445,6 +33870,68 @@
       "count": 1,
       "uniques": 1
      }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/pstprobe",
+      "title": "Overview",
+      "count": 19,
+      "uniques": 17
+     },
+     {
+      "path": "/abrignoni/pstprobe/blob/main/pstprobe.py",
+      "title": "/blob/main/pstprobe.py",
+      "count": 12,
+      "uniques": 9
+     },
+     {
+      "path": "/abrignoni/pstprobe/releases/tag/v0.1.1",
+      "title": "/releases/tag/v0.1.1",
+      "count": 4,
+      "uniques": 3
+     },
+     {
+      "path": "/abrignoni/pstprobe/blob/main/README.md",
+      "title": "/blob/main/README.md",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/pstprobe/blob/main/licenses/LICENSE-tcl.txt",
+      "title": "/blob/main/licenses/LICENSE-tcl.txt",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/pstprobe/blob/main/licenses/LICENSE-tk.txt",
+      "title": "/blob/main/licenses/LICENSE-tk.txt",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/pstprobe/blob/main/pstprobe_names.py",
+      "title": "/blob/main/pstprobe_names.py",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/pstprobe/blob/main/pstprobe_theme.py",
+      "title": "/blob/main/pstprobe_theme.py",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/pstprobe/blob/main/tools/gui_exercise.py",
+      "title": "/blob/main/tools/gui_exercise.py",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/pstprobe/blob/main/tools/read_all.py",
+      "title": "/blob/main/tools/read_all.py",
+      "count": 1,
+      "uniques": 1
+     }
     ]
    }
   },
@@ -32537,6 +34024,14 @@
     "2026-12-22": {
      "count": 8,
      "uniques": 5
+    },
+    "2026-12-23": {
+     "count": 6,
+     "uniques": 5
+    },
+    "2026-12-24": {
+     "count": 4,
+     "uniques": 3
     }
    },
    "clones_daily": {
@@ -32627,6 +34122,14 @@
     "2026-12-22": {
      "count": 2,
      "uniques": 2
+    },
+    "2026-12-23": {
+     "count": 2,
+     "uniques": 2
+    },
+    "2026-12-24": {
+     "count": 0,
+     "uniques": 0
     }
    },
    "views_weekly": {
@@ -32662,13 +34165,17 @@
      "count": 0,
      "uniques": 0
     },
+    "2026-12-11": {
+     "count": 0,
+     "uniques": 0
+    },
     "2026-12-14": {
      "count": 54,
      "uniques": 28
     },
     "2026-12-21": {
-     "count": 15,
-     "uniques": 9
+     "count": 25,
+     "uniques": 17
     }
    },
    "clones_weekly": {
@@ -32704,13 +34211,17 @@
      "count": 26,
      "uniques": 1
     },
+    "2026-12-11": {
+     "count": 26,
+     "uniques": 1
+    },
     "2026-12-14": {
      "count": 156,
      "uniques": 47
     },
     "2026-12-21": {
-     "count": 3,
-     "uniques": 3
+     "count": 5,
+     "uniques": 5
     }
    },
    "referrers": {
@@ -32836,6 +34347,28 @@
       "referrer": "leapps.org",
       "count": 2,
       "uniques": 2
+     },
+     {
+      "referrer": "forensicfocus.com",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
+     {
+      "referrer": "github.com",
+      "count": 14,
+      "uniques": 13
+     },
+     {
+      "referrer": "leapps.org",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "referrer": "Google",
+      "count": 1,
+      "uniques": 1
      },
      {
       "referrer": "forensicfocus.com",
@@ -33330,6 +34863,68 @@
       "title": "/releases",
       "count": 10,
       "uniques": 7
+     },
+     {
+      "path": "/abrignoni/leapp-launcher/releases/tag/v2026.1.0",
+      "title": "/releases/tag/v2026.1.0",
+      "count": 6,
+      "uniques": 6
+     },
+     {
+      "path": "/abrignoni/leapp-launcher/blob/main/launcher/images/launcher.png",
+      "title": "/blob/main/launcher/images/launcher.png",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/leapp-launcher/fork",
+      "title": "/fork",
+      "count": 2,
+      "uniques": 2
+     },
+     {
+      "path": "/abrignoni/LEAPP-Launcher",
+      "title": "Overview",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/leapp-launcher/blob/main/LICENSE",
+      "title": "/blob/main/LICENSE",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/leapp-launcher/blob/main/LICENSES/Python-included-software.txt",
+      "title": "/blob/main/LICENSES/Python-included-software.txt",
+      "count": 1,
+      "uniques": 1
+     },
+     {
+      "path": "/abrignoni/leapp-launcher/deployments/signing",
+      "title": "/deployments/signing",
+      "count": 1,
+      "uniques": 1
+     }
+    ],
+    "2026-12-25": [
+     {
+      "path": "/abrignoni/leapp-launcher",
+      "title": "Overview",
+      "count": 38,
+      "uniques": 29
+     },
+     {
+      "path": "/abrignoni/leapp-launcher/releases/tag/v2026.1.1",
+      "title": "/releases/tag/v2026.1.1",
+      "count": 13,
+      "uniques": 12
+     },
+     {
+      "path": "/abrignoni/leapp-launcher/releases",
+      "title": "/releases",
+      "count": 11,
+      "uniques": 8
      },
      {
       "path": "/abrignoni/leapp-launcher/releases/tag/v2026.1.0",

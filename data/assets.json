@@ -5353,6 +5353,95 @@
     "macos": 58,
     "windows": 369
    }
+  },
+  "2026-12-25": {
+   "ileapp": {
+    "linux": 5163,
+    "macos": 8288,
+    "windows": 99271
+   },
+   "aleapp": {
+    "linux": 5839,
+    "macos": 4401,
+    "windows": 80309
+   },
+   "rleapp": {
+    "linux": 755,
+    "macos": 1224,
+    "windows": 6611
+   },
+   "vleapp": {
+    "linux": 668,
+    "macos": 1001,
+    "windows": 3185
+   },
+   "lava": {
+    "linux": 811,
+    "macos": 891,
+    "other": 26,
+    "windows": 5954
+   },
+   "dleapp": {
+    "linux": 568,
+    "macos": 547,
+    "windows": 2772
+   },
+   "gleapp": {
+    "linux": 229,
+    "macos": 337,
+    "windows": 2041
+   },
+   "batchleapp": {
+    "macos": 262,
+    "windows": 1116
+   },
+   "qnxprobe": {
+    "linux": 445,
+    "macos": 287,
+    "windows": 474
+   },
+   "ewfprobe": {
+    "linux": 176,
+    "macos": 130,
+    "script": 118,
+    "windows": 193
+   },
+   "exoprobe": {
+    "linux": 38,
+    "macos": 33,
+    "script": 44,
+    "windows": 124
+   },
+   "chromiumcacheprobe": {
+    "linux": 17,
+    "macos": 17,
+    "script": 22,
+    "windows": 36
+   },
+   "mediacarve": {
+    "linux": 22,
+    "macos": 21,
+    "script": 33,
+    "windows": 54
+   },
+   "regfprobe": {
+    "linux": 28,
+    "macos": 26,
+    "other": 15,
+    "script": 28,
+    "windows": 56
+   },
+   "pstprobe": {
+    "linux": 31,
+    "macos": 33,
+    "other": 52,
+    "script": 48,
+    "windows": 77
+   },
+   "launcher": {
+    "macos": 61,
+    "windows": 377
+   }
   }
  },
  "repos": {
@@ -5361,32 +5450,32 @@
    "group": "tool",
    "status": "ok",
    "by_os": {
-    "linux": 5156,
-    "macos": 8268,
-    "windows": 99161
+    "linux": 5163,
+    "macos": 8288,
+    "windows": 99271
    },
    "by_os_arch": {
     "linux/arch not stated": 1867,
-    "linux/arm64": 847,
-    "linux/x64": 2442,
-    "macos/arm64": 5353,
-    "macos/x64": 2915,
-    "windows/arch not stated": 79001,
-    "windows/arm64": 1969,
-    "windows/x64": 18191
+    "linux/arm64": 848,
+    "linux/x64": 2448,
+    "macos/arm64": 5371,
+    "macos/x64": 2917,
+    "windows/arch not stated": 79022,
+    "windows/arm64": 1973,
+    "windows/x64": 18276
    },
    "releases": [
     {
      "tag": "v2026.5.1",
      "published_at": "2026-12-19T03:23:39Z",
      "prerelease": false,
-     "downloads": 712
+     "downloads": 798
     },
     {
      "tag": "v2026.5.0",
      "published_at": "2026-11-27T00:15:50Z",
      "prerelease": false,
-     "downloads": 2992
+     "downloads": 2995
     },
     {
      "tag": "v2026.4.7",
@@ -5428,7 +5517,7 @@
      "tag": "v2026.4.1",
      "published_at": "2026-09-14T20:03:32Z",
      "prerelease": false,
-     "downloads": 938
+     "downloads": 940
     },
     {
      "tag": "v2026.4.0",
@@ -5482,25 +5571,25 @@
      "tag": "v2.5.0",
      "published_at": "2026-05-26T20:57:36Z",
      "prerelease": false,
-     "downloads": 4337
+     "downloads": 4356
     },
     {
      "tag": "v2.4.0",
      "published_at": "2026-05-18T20:58:27Z",
      "prerelease": false,
-     "downloads": 1461
+     "downloads": 1466
     },
     {
      "tag": "v2.3.1",
      "published_at": "2026-04-20T21:53:00Z",
      "prerelease": false,
-     "downloads": 2521
+     "downloads": 2527
     },
     {
      "tag": "v2.3.0",
      "published_at": "2025-08-31T20:55:01Z",
      "prerelease": false,
-     "downloads": 8922
+     "downloads": 8926
     },
     {
      "tag": "v2.2.0",
@@ -5524,7 +5613,7 @@
      "tag": "v2.1.0",
      "published_at": "2025-02-16T16:36:48Z",
      "prerelease": false,
-     "downloads": 5127
+     "downloads": 5131
     },
     {
      "tag": "v2.0.4",
@@ -5542,7 +5631,7 @@
      "tag": "v2.0.2",
      "published_at": "2024-12-15T20:34:36Z",
      "prerelease": false,
-     "downloads": 667
+     "downloads": 668
     },
     {
      "tag": "v2.0.1",
@@ -5590,7 +5679,7 @@
      "tag": "v1.18.7",
      "published_at": "2023-05-23T02:39:45Z",
      "prerelease": false,
-     "downloads": 15059
+     "downloads": 15064
     },
     {
      "tag": "v1.18.6",
@@ -5602,7 +5691,7 @@
      "tag": "v1.18.2",
      "published_at": "2023-02-06T02:07:34Z",
      "prerelease": false,
-     "downloads": 4067
+     "downloads": 4069
     },
     {
      "tag": "v.1.18.1",
@@ -5635,52 +5724,52 @@
      "downloads": 652
     }
    ],
-   "checksum_downloads_excluded": 1160
+   "checksum_downloads_excluded": 1177
   },
   "aleapp": {
    "repo": "abrignoni/ALEAPP",
    "group": "tool",
    "status": "ok",
    "by_os": {
-    "linux": 5824,
-    "macos": 4391,
-    "windows": 80140
+    "linux": 5839,
+    "macos": 4401,
+    "windows": 80309
    },
    "by_os_arch": {
     "linux/arch not stated": 2020,
-    "linux/arm64": 945,
-    "linux/x64": 2859,
+    "linux/arm64": 949,
+    "linux/x64": 2870,
     "macos/arch not stated": 21,
-    "macos/arm64": 2698,
-    "macos/x64": 1672,
-    "windows/arch not stated": 58765,
-    "windows/arm64": 2145,
-    "windows/x64": 19230
+    "macos/arm64": 2706,
+    "macos/x64": 1674,
+    "windows/arch not stated": 58789,
+    "windows/arm64": 2173,
+    "windows/x64": 19347
    },
    "releases": [
     {
      "tag": "v2026.5.1",
      "published_at": "2026-12-19T03:23:40Z",
      "prerelease": false,
-     "downloads": 1091
+     "downloads": 1229
     },
     {
      "tag": "v2026.5.0",
      "published_at": "2026-11-27T00:09:57Z",
      "prerelease": false,
-     "downloads": 3291
+     "downloads": 3302
     },
     {
      "tag": "v2026.4.6",
      "published_at": "2026-11-24T18:52:27Z",
      "prerelease": false,
-     "downloads": 976
+     "downloads": 980
     },
     {
      "tag": "v2026.4.5",
      "published_at": "2026-11-03T07:22:49Z",
      "prerelease": false,
-     "downloads": 3155
+     "downloads": 3157
     },
     {
      "tag": "v2026.4.4",
@@ -5692,7 +5781,7 @@
      "tag": "v2026.4.3",
      "published_at": "2026-10-02T00:35:36Z",
      "prerelease": false,
-     "downloads": 2809
+     "downloads": 2810
     },
     {
      "tag": "v2026.4.2",
@@ -5704,85 +5793,85 @@
      "tag": "v2026.4.1",
      "published_at": "2026-09-20T10:51:27Z",
      "prerelease": false,
-     "downloads": 2220
+     "downloads": 2221
     },
     {
      "tag": "v2026.4.0",
      "published_at": "2026-09-13T19:30:16Z",
      "prerelease": false,
-     "downloads": 1248
+     "downloads": 1249
     },
     {
      "tag": "v2026.3.3",
      "published_at": "2026-09-09T19:52:43Z",
      "prerelease": false,
-     "downloads": 855
+     "downloads": 856
     },
     {
      "tag": "v2026.3.2",
      "published_at": "2026-08-27T19:40:58Z",
      "prerelease": false,
-     "downloads": 1343
+     "downloads": 1344
     },
     {
      "tag": "v2026.3.1",
      "published_at": "2026-08-18T15:42:16Z",
      "prerelease": false,
-     "downloads": 1147
+     "downloads": 1148
     },
     {
      "tag": "v2026.3.0",
      "published_at": "2026-08-14T09:25:55Z",
      "prerelease": false,
-     "downloads": 705
+     "downloads": 706
     },
     {
      "tag": "v2026.2.0",
      "published_at": "2026-07-24T22:50:30Z",
      "prerelease": false,
-     "downloads": 1619
+     "downloads": 1620
     },
     {
      "tag": "v2026.1.0",
      "published_at": "2026-07-10T23:58:50Z",
      "prerelease": false,
-     "downloads": 1325
+     "downloads": 1326
     },
     {
      "tag": "v3.6.0",
      "published_at": "2026-05-26T21:04:28Z",
      "prerelease": false,
-     "downloads": 2857
+     "downloads": 2861
     },
     {
      "tag": "v3.5.0",
      "published_at": "2026-05-18T21:21:47Z",
      "prerelease": false,
-     "downloads": 1042
+     "downloads": 1043
     },
     {
      "tag": "v3.4.1",
      "published_at": "2026-04-21T21:08:29Z",
      "prerelease": false,
-     "downloads": 2091
+     "downloads": 2092
     },
     {
      "tag": "v3.4.0",
      "published_at": "2025-04-25T19:52:27Z",
      "prerelease": false,
-     "downloads": 12172
+     "downloads": 12174
     },
     {
      "tag": "v3.3.0",
      "published_at": "2025-02-22T11:04:46Z",
      "prerelease": false,
-     "downloads": 5081
+     "downloads": 5082
     },
     {
      "tag": "v3.2.5",
      "published_at": "2024-11-20T17:08:46Z",
      "prerelease": false,
-     "downloads": 2726
+     "downloads": 2728
     },
     {
      "tag": "v3.2.4",
@@ -5800,7 +5889,7 @@
      "tag": "v3.2.2",
      "published_at": "2024-05-02T21:09:35Z",
      "prerelease": false,
-     "downloads": 18461
+     "downloads": 18463
     },
     {
      "tag": "v3.2.1",
@@ -5818,13 +5907,13 @@
      "tag": "v3.1.8",
      "published_at": "2023-05-16T05:57:17Z",
      "prerelease": false,
-     "downloads": 4213
+     "downloads": 4214
     },
     {
      "tag": "v3.1.6",
      "published_at": "2023-02-06T02:01:36Z",
      "prerelease": false,
-     "downloads": 3517
+     "downloads": 3530
     },
     {
      "tag": "v3.1.5",
@@ -5854,7 +5943,7 @@
      "tag": "v2.0.05",
      "published_at": "2022-05-09T20:01:02Z",
      "prerelease": false,
-     "downloads": 356
+     "downloads": 359
     },
     {
      "tag": "v2.0.03",
@@ -5893,33 +5982,33 @@
      "downloads": 99
     }
    ],
-   "checksum_downloads_excluded": 1067
+   "checksum_downloads_excluded": 1087
   },
   "rleapp": {
    "repo": "abrignoni/RLEAPP",
    "group": "tool",
    "status": "ok",
    "by_os": {
-    "linux": 752,
-    "macos": 1219,
-    "windows": 6602
+    "linux": 755,
+    "macos": 1224,
+    "windows": 6611
    },
    "by_os_arch": {
     "linux/arch not stated": 100,
-    "linux/arm64": 151,
-    "linux/x64": 501,
-    "macos/arm64": 684,
-    "macos/x64": 535,
+    "linux/arm64": 152,
+    "linux/x64": 503,
+    "macos/arm64": 687,
+    "macos/x64": 537,
     "windows/arch not stated": 3127,
-    "windows/arm64": 321,
-    "windows/x64": 3154
+    "windows/arm64": 322,
+    "windows/x64": 3162
    },
    "releases": [
     {
      "tag": "v2026.5.1",
      "published_at": "2026-12-19T03:23:42Z",
      "prerelease": false,
-     "downloads": 214
+     "downloads": 230
     },
     {
      "tag": "v2026.5.0",
@@ -5997,7 +6086,7 @@
      "tag": "v1.1.2",
      "published_at": "2024-12-18T22:06:12Z",
      "prerelease": false,
-     "downloads": 1904
+     "downloads": 1905
     },
     {
      "tag": "v1.1.1",
@@ -6048,33 +6137,33 @@
      "downloads": 68
     }
    ],
-   "checksum_downloads_excluded": 304
+   "checksum_downloads_excluded": 305
   },
   "vleapp": {
    "repo": "abrignoni/VLEAPP",
    "group": "tool",
    "status": "ok",
    "by_os": {
-    "linux": 661,
-    "macos": 997,
-    "windows": 3176
+    "linux": 668,
+    "macos": 1001,
+    "windows": 3185
    },
    "by_os_arch": {
     "linux/arch not stated": 66,
-    "linux/arm64": 159,
-    "linux/x64": 436,
-    "macos/arm64": 542,
-    "macos/x64": 455,
+    "linux/arm64": 162,
+    "linux/x64": 440,
+    "macos/arm64": 545,
+    "macos/x64": 456,
     "windows/arch not stated": 843,
-    "windows/arm64": 222,
-    "windows/x64": 2111
+    "windows/arm64": 224,
+    "windows/x64": 2118
    },
    "releases": [
     {
      "tag": "v2026.5.1",
      "published_at": "2026-12-19T03:23:43Z",
      "prerelease": false,
-     "downloads": 221
+     "downloads": 240
     },
     {
      "tag": "v2026.5.0",
@@ -6158,7 +6247,7 @@
      "tag": "v2.1.2",
      "published_at": "2024-12-01T11:01:04Z",
      "prerelease": false,
-     "downloads": 782
+     "downloads": 783
     },
     {
      "tag": "v2.1.1",
@@ -6173,7 +6262,7 @@
      "downloads": 131
     }
    ],
-   "checksum_downloads_excluded": 248
+   "checksum_downloads_excluded": 249
   },
   "lava": {
    "repo": "leapps-org/LAVA-releases",
@@ -6181,25 +6270,25 @@
    "status": "ok",
    "by_os": {
     "linux": 811,
-    "macos": 887,
+    "macos": 891,
     "other": 26,
-    "windows": 5945
+    "windows": 5954
    },
    "by_os_arch": {
     "linux/arm64": 178,
     "linux/x64": 633,
-    "macos/arm64": 713,
+    "macos/arm64": 717,
     "macos/x64": 174,
     "other": 26,
-    "windows/arm64": 683,
-    "windows/x64": 5262
+    "windows/arm64": 684,
+    "windows/x64": 5270
    },
    "releases": [
     {
      "tag": "v2026.1.4",
      "published_at": "2026-12-19T05:47:44Z",
      "prerelease": false,
-     "downloads": 266
+     "downloads": 279
     },
     {
      "tag": "v2026.1.3",
@@ -6257,24 +6346,24 @@
    "group": "tool",
    "status": "ok",
    "by_os": {
-    "linux": 567,
-    "macos": 546,
-    "windows": 2766
+    "linux": 568,
+    "macos": 547,
+    "windows": 2772
    },
    "by_os_arch": {
     "linux/arm64": 143,
-    "linux/x64": 424,
-    "macos/arm64": 355,
+    "linux/x64": 425,
+    "macos/arm64": 356,
     "macos/x64": 191,
     "windows/arm64": 245,
-    "windows/x64": 2521
+    "windows/x64": 2527
    },
    "releases": [
     {
      "tag": "v2026.5.1",
      "published_at": "2026-12-19T03:23:44Z",
      "prerelease": false,
-     "downloads": 273
+     "downloads": 281
     },
     {
      "tag": "v2026.5.0",
@@ -6343,7 +6432,7 @@
      "downloads": 255
     }
    ],
-   "checksum_downloads_excluded": 280
+   "checksum_downloads_excluded": 281
   },
   "gleapp": {
    "repo": "abrignoni/GLEAPP",
@@ -6351,21 +6440,21 @@
    "status": "ok",
    "by_os": {
     "linux": 229,
-    "macos": 336,
-    "windows": 2037
+    "macos": 337,
+    "windows": 2041
    },
    "by_os_arch": {
     "linux/x64": 229,
-    "macos/arm64": 233,
+    "macos/arm64": 234,
     "macos/x64": 103,
-    "windows/x64": 2037
+    "windows/x64": 2041
    },
    "releases": [
     {
      "tag": "v2026.5.10",
      "published_at": "2026-12-19T03:23:46Z",
      "prerelease": false,
-     "downloads": 198
+     "downloads": 203
     },
     {
      "tag": "v2026.5.9",
@@ -6436,18 +6525,18 @@
    "status": "ok",
    "by_os": {
     "macos": 262,
-    "windows": 1112
+    "windows": 1116
    },
    "by_os_arch": {
     "macos/arm64": 262,
-    "windows/x64": 1112
+    "windows/x64": 1116
    },
    "releases": [
     {
      "tag": "v1.2.1",
      "published_at": "2026-12-14T17:31:26Z",
      "prerelease": false,
-     "downloads": 101
+     "downloads": 105
     },
     {
      "tag": "v1.2.0",
@@ -6489,7 +6578,7 @@
    "by_os": {
     "linux": 445,
     "macos": 287,
-    "windows": 473
+    "windows": 474
    },
    "by_os_arch": {
     "linux/arm64": 177,
@@ -6497,14 +6586,14 @@
     "macos/arm64": 150,
     "macos/x64": 137,
     "windows/arm64": 135,
-    "windows/x64": 338
+    "windows/x64": 339
    },
    "releases": [
     {
      "tag": "v1.88",
      "published_at": "2026-11-24T14:47:22Z",
      "prerelease": false,
-     "downloads": 66
+     "downloads": 67
     },
     {
      "tag": "v1.87",
@@ -6873,7 +6962,7 @@
      "downloads": 8
     }
    ],
-   "checksum_downloads_excluded": 243
+   "checksum_downloads_excluded": 245
   },
   "ewfprobe": {
    "repo": "abrignoni/ewfprobe",
@@ -7258,21 +7347,21 @@
    "group": "launcher",
    "status": "ok",
    "by_os": {
-    "macos": 58,
-    "windows": 369
+    "macos": 61,
+    "windows": 377
    },
    "by_os_arch": {
-    "macos/arm64": 44,
+    "macos/arm64": 47,
     "macos/x64": 14,
     "windows/arm64": 39,
-    "windows/x64": 330
+    "windows/x64": 338
    },
    "releases": [
     {
      "tag": "v2026.1.1",
      "published_at": "2026-12-19T06:09:24Z",
      "prerelease": false,
-     "downloads": 196
+     "downloads": 207
     },
     {
      "tag": "v2026.1.0",
@@ -7284,5 +7373,5 @@
    "checksum_downloads_excluded": 14
   }
  },
- "updated_at": "2026-12-24T12:10:39Z"
+ "updated_at": "2026-12-25T11:58:14Z"
 }
