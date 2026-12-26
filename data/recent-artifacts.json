@@ -3,10 +3,10 @@
   "window_days": 45,
   "items": [
     {
-      "name": "androidStorageVolumeRecords",
-      "query": "androidStorageVolumeRecords",
+      "name": "networkTrackingAreas",
+      "query": "networkTrackingAreas",
       "tool": "ALEAPP",
-      "date": "2026-12-23"
+      "date": "2026-12-26"
     },
     {
       "name": "windowsBootSettings",
@@ -21,10 +21,10 @@
       "date": "2026-12-15"
     },
     {
-      "name": "googleTimelineExport",
-      "query": "googleTimelineExport",
+      "name": "samsungTelephonyInfo",
+      "query": "samsungTelephonyInfo",
       "tool": "ALEAPP",
-      "date": "2026-12-23"
+      "date": "2026-12-26"
     },
     {
       "name": "clineAgent",
@@ -39,10 +39,10 @@
       "date": "2026-12-14"
     },
     {
-      "name": "fcmQueuedRecords",
-      "query": "fcmQueuedRecords",
+      "name": "samsungEsim",
+      "query": "samsungEsim",
       "tool": "ALEAPP",
-      "date": "2026-12-23"
+      "date": "2026-12-26"
     },
     {
       "name": "continueAgent",
@@ -57,22 +57,22 @@
       "date": "2026-12-01"
     },
     {
+      "name": "androidStorageVolumeRecords",
+      "query": "androidStorageVolumeRecords",
+      "tool": "ALEAPP",
+      "date": "2026-12-23"
+    },
+    {
       "name": "rustDesk",
       "query": "rustDesk",
       "tool": "DLEAPP",
       "date": "2026-12-22"
     },
     {
-      "name": "chromiumExtensionPolicies",
-      "query": "chromiumExtensionPolicies",
-      "tool": "DLEAPP",
-      "date": "2026-12-22"
-    },
-    {
-      "name": "gooseAgent",
-      "query": "gooseAgent",
-      "tool": "DLEAPP",
-      "date": "2026-12-22"
+      "name": "googleTimelineExport",
+      "query": "googleTimelineExport",
+      "tool": "ALEAPP",
+      "date": "2026-12-23"
     }
   ]
 }
