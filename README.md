@@ -172,6 +172,8 @@ Every page loads `css/field.css` and `js/field.js`. Colors are variables at the 
 
 Long tool sections on Probes, Device tools and Releases open with short text (`lp-about-short`): "What it does" and "Know before you use it". The full text goes in the "Details and limits" block under it. Keep warnings, and what a tool cannot read, in the short text.
 
+Releases lists every probe, reader and device tool, one line each, linking to its section on Probes or Device tools. When you add a tool to either page, add its row on Releases too. The line is the same text as the one under the tool's name, and `check_pages.py` fails if a row is missing or different.
+
 ## Icons
 
 The `ti-...` icons come from `css/icons.css` and a small font in `fonts/`, built from one fixed Tabler Icons release with only the icons the pages use. After using a new icon, run `python3 tools/icons/build.py` (needs `pip install fonttools brotli`) and bump `?v=` on `css/icons.css` in every page.
