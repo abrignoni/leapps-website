@@ -16,6 +16,7 @@ about links to other sites.
     6. No page repeats an id, leaves an image without alt text, or has other
        than one h1.
     7. The questions repeated on the homepage have the same answers as in Docs.
+    8. Releases lists every tool on Probes and Device tools, with the same line.
 
 Usage:
     python3 scripts/check_pages.py
@@ -138,6 +139,29 @@ def questions(source: str) -> dict:
     return dict(pairs)
 
 
+def tool_lines(source: str) -> dict:
+    """Section id -> the one-line description under each tool's name."""
+    return dict(re.findall(
+        r'<section class="lp-tool-section" id="(section-[^"]+)"(?:(?!</section>).)*?'
+        r'<div class="lp-tool-fullname">(.*?)</div>', source, re.S))
+
+
+def check_tool_lists(all_pages: dict, errors: list) -> None:
+    listed = dict(re.findall(
+        r'<li><a href="(/(?:probes|device-tools)#section-[^"]+)">.*?<span>(.*?)</span></a></li>',
+        all_pages.get("releases.html", "")))
+    for page in ("probes", "device-tools"):
+        lines = tool_lines(all_pages.get(f"{page}.html", ""))
+        if not lines:
+            errors.append(f"{page}.html: found no tools to compare with releases.html")
+        for section, line in lines.items():
+            link = f"/{page}#{section}"
+            if link not in listed:
+                errors.append(f"releases.html: {link} is not in the tool lists")
+            elif listed[link] != line:
+                errors.append(f"releases.html: the line for {link} is not the one in {page}.html")
+
+
 def check(all_pages: dict) -> list:
     errors: list = []
     parsed = {name: Page(source) for name, source in all_pages.items()}
@@ -185,6 +209,8 @@ def check(all_pages: dict) -> list:
             base = ROOT if parts.path.startswith("/") else style.parent
             if not (base / unquote(parts.path).lstrip("/")).is_file():
                 errors.append(f"css/{style.name}: {parts.path} does not exist")
+
+    check_tool_lists(all_pages, errors)
 
     full = questions(all_pages.get("docs.html", ""))
     for question, answer in questions(all_pages.get("index.html", "")).items():
