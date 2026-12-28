@@ -80,10 +80,9 @@ em { font-style: italic; }
 .logo { display: flex; align-items: center; gap: 8px; margin-right: auto; font: 800 2rem/1 var(--sans); letter-spacing: -.047em; }
 .logo img { width: 1.28em; height: 1.28em; margin-left: -.12em; }
 #mainnav { display: flex; align-items: center; gap: clamp(18px, 2.05vw, 36px); }
-#mainnav a[aria-current=page] { color: var(--accent); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+/* aria-current="location" marks Releases on Probes and Device tools, which are reached from it. */
+#mainnav a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
 #mainnav .menu-only { display: none; }
-/* Probes and Device tools are reached from Releases, so the header marks Releases for them. */
-@media (min-width: 881px) { #mainnav a.here { color: var(--accent); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; } }
 .gh { color: var(--muted); }
 .find { display: flex; align-items: center; gap: .55rem; font-weight: 600; border-left: 1px solid var(--stroke); padding-left: 2rem; }
 .theme-switch { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 40px; margin-left: -1.05rem; }

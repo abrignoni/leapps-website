@@ -115,7 +115,7 @@ def shared_block(source: str, pattern: str) -> str:
     found = re.search(pattern, source, re.S)
     if not found:
         return ""
-    block = re.sub(r' (?:aria-current="[^"]*"|class="here")', "", found.group(0))
+    block = re.sub(r' aria-current="[^"]*"', "", found.group(0))
     return block.replace('href="#', 'href="/#')
 
 
@@ -139,24 +139,69 @@ def questions(source: str) -> dict:
     return dict(pairs)
 
 
-def tool_lines(source: str) -> dict:
-    """Section id -> the one-line description under each tool's name."""
-    return dict(re.findall(
-        r'<section class="lp-tool-section" id="(section-[^"]+)"(?:(?!</section>).)*?'
-        r'<div class="lp-tool-fullname">(.*?)</div>', source, re.S))
+class ToolLines(HTMLParser):
+    """The tools a page describes, and the rows of the tool lists on Releases.
+
+    tools: (section id, the line under the tool's name) for each tool section.
+    rows:  (link, line) for each row of a tool list.
+    """
+
+    def __init__(self, source: str):
+        super().__init__()
+        self.tools: list = []
+        self.rows: list = []
+        self.tool = None  # the tool section being read, if this is one
+        self.open_lists = 0
+        self.reading = None  # (tag, the entry its text belongs to)
+        self.feed(source)
+        self.close()
+        self.tools = [(name, " ".join(line.split())) for name, line in self.tools]
+        self.rows = [(link, " ".join(line.split())) for link, line in self.rows]
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        classes = (values.get("class") or "").split()
+        name = values.get("id") or ""
+        if tag == "section":
+            self.tool = None
+            if "lp-tool-section" in classes and name.startswith("section-"):
+                self.tool = [name, ""]
+                self.tools.append(self.tool)
+        elif "lp-tool-fullname" in classes and self.tool:
+            self.reading = (tag, self.tool)
+        elif tag == "ul" and "lp-tool-list" in classes:
+            self.open_lists += 1
+        elif tag == "a" and self.open_lists:
+            self.rows.append([values.get("href") or "", ""])
+        elif tag == "span" and self.open_lists and self.rows:
+            self.reading = (tag, self.rows[-1])
+
+    def handle_endtag(self, tag):
+        if self.reading and tag == self.reading[0]:
+            self.reading = None
+        elif tag == "ul" and self.open_lists:
+            self.open_lists -= 1
+
+    def handle_data(self, data):
+        if self.reading:
+            self.reading[1][1] += data
 
 
 def check_tool_lists(all_pages: dict, errors: list) -> None:
-    listed = dict(re.findall(
-        r'<li><a href="(/(?:probes|device-tools)#section-[^"]+)">.*?<span>(.*?)</span></a></li>',
-        all_pages.get("releases.html", "")))
+    rows = ToolLines(all_pages.get("releases.html", "")).rows
+    listed = dict(rows)
+    links = [link for link, _ in rows]
+    for link in sorted({link for link in links if links.count(link) > 1}):
+        errors.append(f"releases.html: {link} is in the tool lists more than once")
     for page in ("probes", "device-tools"):
-        lines = tool_lines(all_pages.get(f"{page}.html", ""))
-        if not lines:
+        tools = ToolLines(all_pages.get(f"{page}.html", "")).tools
+        if not tools:
             errors.append(f"{page}.html: found no tools to compare with releases.html")
-        for section, line in lines.items():
+        for section, line in tools:
             link = f"/{page}#{section}"
-            if link not in listed:
+            if not line:
+                errors.append(f"{page}.html: {section} has no line under its name")
+            elif link not in listed:
                 errors.append(f"releases.html: {link} is not in the tool lists")
             elif listed[link] != line:
                 errors.append(f"releases.html: the line for {link} is not the one in {page}.html")
