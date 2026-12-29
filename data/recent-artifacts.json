@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "window_days": 45,
   "items": [
     {
@@ -51,12 +51,6 @@
       "date": "2026-12-23"
     },
     {
-      "name": "rocketChatServerArchive",
-      "query": "rocketChatServerArchive",
-      "tool": "RLEAPP",
-      "date": "2026-12-01"
-    },
-    {
       "name": "androidStorageVolumeRecords",
       "query": "androidStorageVolumeRecords",
       "tool": "ALEAPP",
@@ -73,6 +67,12 @@
       "query": "googleTimelineExport",
       "tool": "ALEAPP",
       "date": "2026-12-23"
+    },
+    {
+      "name": "chromiumExtensionPolicies",
+      "query": "chromiumExtensionPolicies",
+      "tool": "DLEAPP",
+      "date": "2026-12-22"
     }
   ]
 }
