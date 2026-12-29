@@ -442,6 +442,9 @@
   const images = {};                          // tool id -> Map(sample key -> manifest entry)
   // Addresses in a manifest that open an empty page. The image is named without a link.
   const EMPTY_PAGES = ['https://cfreds.nist.gov/all/VTO/DroneForensics'];
+  // The match between these keys and their image is an inference. Listed here as well as read from the
+  // notes, so that a rewording of the notes does not turn one into a confirmed match.
+  const PROBABLE = ['pixel7a_a14'];
   // Never fails: without the list, the page shows the keys alone.
   async function fetchImages(tool) {
     if (!IMAGE_LISTS.includes(tool.id)) return;
@@ -460,8 +463,7 @@
     const label = esc([image.author.name, known(info.device_model), os].filter(Boolean).join(', '));
     const url = String(image.download_url || '');
     const linked = url.startsWith('https://') && !EMPTY_PAGES.includes(url);
-    // The manifest says in its notes when the match between key and image is an inference.
-    const unsure = /\binferred\b/i.test(image.notes || '') ? '<span>Probable match, not confirmed</span>' : '';
+    const unsure = PROBABLE.includes(s.key) || /\binferred\b/i.test(image.notes || '') ? '<span>Probable match, not confirmed</span>' : '';
     return `<div class="sample">${linked ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label}${unsure}${
       image.published_file ? `<span>Published file: ${esc(image.published_file)}</span>` : ''}${sampleCode(s)}</div>`;
   }
@@ -471,7 +473,7 @@
     const others = a.sampleData.filter(s => !named(s)).map(sampleCode).join('');
     return a.sampleData.filter(named).map(s => namedSample(s, named(s))).join('')
       + (list && others ? `<div class="unnamed"><span>Image not named here</span>${others}</div>` : others)
-      + '<span class="samplenote">Results recorded by the artifact’s authors on the newest code, not on the version you have installed.</span>';
+      + '<span class="samplenote">Results the artifact’s authors recorded when they tested it. The version you have installed may give others.</span>';
   }
 
   // ── STATE ────────────────────────────────────────────────────────────────
