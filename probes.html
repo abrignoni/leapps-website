@@ -550,7 +550,7 @@
       {
         "@type": "SoftwareSourceCode",
         "name": "heicreader",
-        "description": "Reads HEIC and HEIF images with a bundled pure-Go decoder and no GPL or LGPL code: the pixels, oriented as the file asks, and the Exif block as stored.",
+        "description": "Reads HEIC and HEIF images with the decoder of the computer it runs on: the pixels, oriented as the file asks, and the Exif block as stored.",
         "url": "https://leapps.org/probes#section-heicreader",
         "codeRepository": "https://github.com/abrignoni/heicreader",
         "programmingLanguage": ["Python", "Go"],
@@ -1274,7 +1274,7 @@
         <div class="lp-tool-header-left">
           <div class="lp-tool-platform">Reader &middot; Pictures</div>
           <h2>heicreader</h2>
-          <div class="lp-tool-fullname">HEIC and HEIF images, decoded with no GPL or LGPL code</div>
+          <div class="lp-tool-fullname">HEIC and HEIF images, opened with your computer's own decoder</div>
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><a href="https://github.com/abrignoni/heicreader/releases" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-tag"></i>Releases</a><a href="https://github.com/abrignoni/heicreader" class="lp-gh-link" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i>GitHub</a></div>
       </div>
@@ -1282,21 +1282,28 @@
         <p>Decodes HEIC and HEIF images, the format iPhones save photos in. iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP use it to put those photos in the report.</p>
         <h3>Know before you use it</h3>
         <ul>
-          <li>When a LEAPP cannot convert a file, it attaches it as it is.</li>
-          <li>The license is MIT. HEVC is covered by patents, and the license covers copyright only.</li>
+          <li>macOS needs nothing. Windows and Linux may need something installed. The LEAPPs say so before the run and name what to install.</li>
+          <li>When a LEAPP cannot convert a photo, the report links the original.</li>
+          <li>The computer's decoder can return a damaged photo partly wrong with no error, above all on Linux and Windows. Go back to the original file when a picture matters.</li>
         </ul>
         <details class="lp-more"><summary aria-label="Details and limits for heicreader">Details and limits</summary>
         <div class="lp-about-full">
           <div>
             <h4>What it reads</h4>
-            <p>HEIC and HEIF images, the format iPhones save photos in. It hands back the pixels, with the rotation, mirroring and crop the file asks for already applied, and the Exif block as stored, Orientation tag included. A damaged file raises an error and the next file carries on.</p>
-            <p>A small Python package around a helper program written in Go. The decoder is <a href="https://github.com/abrignoni/h265" target="_blank" rel="noopener noreferrer">abrignoni/h265</a>, a fork of the pure-Go gen2brain/h265 with one fix for transparency stored as a grid of its own, the way Apple writes it, offered upstream as <a href="https://github.com/gen2brain/h265/pull/12" target="_blank" rel="noopener noreferrer">gen2brain/h265#12</a>. Nothing in it is GPL or LGPL, so the LEAPPs' packaged builds can carry it, and their current releases do.</p>
-            <p>MIT. HEVC is covered by patents, and the licence covers copyright only.</p>
+            <p>HEIC and HEIF images, the format iPhones save photos in. It hands back the pixels, with the rotation, mirroring and crop the file asks for already applied, and the Exif block as stored, Orientation tag included. A file that ends too early raises an error and the next file carries on. When a photo stored in tiles is damaged, it can hand back the tiles that can still be read.</p>
+            <p>A small Python package around a helper program written in Go. It has no decoder of its own. The helper asks the computer to decode: ImageIO on macOS, Windows Imaging Component on Windows, and libheif on Linux.</p>
+            <h4>What to install</h4>
+            <ul>
+              <li>macOS: nothing.</li>
+              <li>Windows: HEIF Image Extensions and HEVC Video Extensions, from the Microsoft Store.</li>
+              <li>Linux: libheif 1.x with its HEVC plugin. The <a href="https://github.com/abrignoni/heicreader#readme" target="_blank" rel="noopener noreferrer">README</a> has the command for Ubuntu, Debian and Fedora. It cannot decode on musl systems such as Alpine.</li>
+            </ul>
+            <p>MIT.</p>
           </div>
           <div>
             <h4>Where it runs</h4>
             <ul>
-              <li>iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP: HEIC media is attached to the report as a JPEG copy, or PNG when the image has transparency. A file it cannot convert is attached as it is.</li>
+              <li>iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP: HEIC media is attached to the report as a JPEG copy, or PNG when the image has transparency. When it cannot convert a photo, the report links the original.</li>
               <li><code>heicreader.to_pil("IMG_0001.HEIC")</code> in Python, with Pillow installed</li>
               <li><code>heicreader convert IMG_0001.HEIC IMG_0001.jpg</code> with the helper itself</li>
             </ul>
