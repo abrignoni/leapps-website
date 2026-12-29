@@ -32,6 +32,11 @@
   <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/field.css?v=20261228" />
+  <style>
+    .record .sample + .sample, .record .sample + .unnamed { margin-top: .8rem; }
+    .record .sample span, .record .unnamed span, .record .samplenote { display: block; font-size: .88rem; line-height: 1.55; color: var(--muted); }
+    .record .samplenote { margin-top: .8rem; }
+  </style>
   <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
   <script type="application/ld+json">
   {
@@ -428,6 +433,47 @@
     return found;
   }
 
+  // ── TEST IMAGES ──────────────────────────────────────────────────────────
+
+  // iLEAPP and ALEAPP list their public test images in admin/image_manifest.json. A sample key
+  // that is in its own tool's list gets the publisher, device and OS version, and a link.
+  // Any other key stays as written: never guess from a similar name, since some images are private.
+  const IMAGE_LISTS = ['ileapp', 'aleapp'];
+  const images = {};                          // tool id -> Map(sample key -> manifest entry)
+  // Addresses in a manifest that open an empty page. The image is named without a link.
+  const EMPTY_PAGES = ['https://cfreds.nist.gov/all/VTO/DroneForensics'];
+  // Never fails: without the list, the page shows the keys alone.
+  async function fetchImages(tool) {
+    if (!IMAGE_LISTS.includes(tool.id)) return;
+    try {
+      const res = await fetch(`https://raw.githubusercontent.com/${tool.repo}/main/admin/image_manifest.json`, { signal: AbortSignal.timeout(15000) });
+      if (!res.ok) return;
+      const named = (await res.json()).images.filter(i => i.sample_data_key && i.author?.name);
+      if (named.length) images[tool.id] = new Map(named.map(i => [i.sample_data_key, i]));
+    } catch (_) { /* keys alone */ }
+  }
+
+  const sampleCode = s => `<code>${esc(s.key)}: ${esc(s.value)}</code>`;
+  function namedSample(s, image) {
+    const info = image.image_info || {}, known = v => (v && v !== 'Unknown' ? String(v) : '');
+    const os = [known(info.os_name).replace('iPhone OS', 'iOS'), known(info.os_version)].filter(Boolean).join(' ');
+    const label = esc([image.author.name, known(info.device_model), os].filter(Boolean).join(', '));
+    const url = String(image.download_url || '');
+    const linked = url.startsWith('https://') && !EMPTY_PAGES.includes(url);
+    // The manifest says in its notes when the match between key and image is an inference.
+    const unsure = /\binferred\b/i.test(image.notes || '') ? '<span>Probable match, not confirmed</span>' : '';
+    return `<div class="sample">${linked ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label}${unsure}${
+      image.published_file ? `<span>Published file: ${esc(image.published_file)}</span>` : ''}${sampleCode(s)}</div>`;
+  }
+  function samplesHtml(a) {
+    if (!a.sampleData.length) return 'No test image is recorded';
+    const list = images[a.toolId], named = s => list?.get(s.key);
+    const others = a.sampleData.filter(s => !named(s)).map(sampleCode).join('');
+    return a.sampleData.filter(named).map(s => namedSample(s, named(s))).join('')
+      + (list && others ? `<div class="unnamed"><span>Image not named here</span>${others}</div>` : others)
+      + '<span class="samplenote">Results recorded by the artifact’s authors on the newest code, not on the version you have installed.</span>';
+  }
+
   // ── STATE ────────────────────────────────────────────────────────────────
 
   let all = [], finished = false, page = 1, results = [];
@@ -587,7 +633,7 @@
         a.platforms.length ? row('Platform', esc(a.platforms.join(', '))) : ''}${
         row('Output', a.outputTypes.length ? esc(a.outputTypes.join(', ').toUpperCase()) : 'No report output')}${
         row('Author', a.author ? authorHtml(a.author) : 'See the parser code')}${
-        a.sampleData.length ? row('Samples', a.sampleData.map(s => `<code>${esc(s.key)}: ${esc(s.value)}</code>`).join('')) : ''}</dl></div></details>`;
+        row('Samples', samplesHtml(a))}</dl></div></details>`;
   }
   function draw() {
     const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE)), pager = document.querySelector('.pager');
@@ -665,7 +711,8 @@
     const order = [...TOOLS].sort((a, b) => (b.id === state.tool) - (a.id === state.tool));
     await Promise.all(order.map(async tool => {
       try {
-        all.push(...(await fetchTool(tool)).map(prepare));
+        const [found] = await Promise.all([fetchTool(tool), fetchImages(tool)]);
+        all.push(...found.map(prepare));
         if (state.module && state.tool === tool.id) {
           const first = all.find(a => a.toolId === tool.id && a.mod.toLowerCase() === state.module.toLowerCase());
           if (first) open.add(first.id);

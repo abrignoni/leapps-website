@@ -174,6 +174,8 @@ Long tool sections on Probes, Device tools and Releases open with short text (`l
 
 Releases lists every probe, reader and device tool, one line each, linking to its section on Probes or Device tools. When you add a tool to either page, add its row on Releases too. The line is the same text as the one under the tool's name, and `check_pages.py` fails if a row is missing or different.
 
+In the artifact catalog, sample keys get their image's publisher, device and OS version from `admin/image_manifest.json` in iLEAPP and ALEAPP, read live and matched by the exact key. When another tool gets that file, add its id to `IMAGE_LISTS` in `artifacts.html`.
+
 ## Icons
 
 The `ti-...` icons come from `css/icons.css` and a small font in `fonts/`, built from one fixed Tabler Icons release with only the icons the pages use. After using a new icon, run `python3 tools/icons/build.py` (needs `pip install fonttools brotli`) and bump `?v=` on `css/icons.css` in every page.
