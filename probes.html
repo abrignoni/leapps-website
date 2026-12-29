@@ -1292,16 +1292,16 @@
             <h4>What it reads</h4>
             <p>HEIC and HEIF images, the format iPhones save photos in. It hands back the pixels, with the rotation, mirroring and crop the file asks for already applied, and the Exif block as stored, Orientation tag included. A file that ends too early raises an error and the next file carries on. When a photo stored in tiles is damaged, it can hand back the tiles that can still be read.</p>
             <p>A small Python package around a helper program written in Go. It has no decoder of its own. The helper asks the computer to decode: ImageIO on macOS, Windows Imaging Component on Windows, and libheif on Linux.</p>
+            <p>MIT.</p>
+          </div>
+          <div>
             <h4>What to install</h4>
             <ul>
               <li>macOS: nothing.</li>
               <li>Windows: HEIF Image Extensions and HEVC Video Extensions, from the Microsoft Store.</li>
               <li>Linux: libheif 1.x with its HEVC plugin. The <a href="https://github.com/abrignoni/heicreader#readme" target="_blank" rel="noopener noreferrer">README</a> has the command for Ubuntu, Debian and Fedora. It cannot decode on musl systems such as Alpine.</li>
             </ul>
-            <p>MIT.</p>
-          </div>
-          <div>
-            <h4>Where it runs</h4>
+            <h4 style="margin-top:1rem">Where it runs</h4>
             <ul>
               <li>iLEAPP, ALEAPP, RLEAPP, VLEAPP and DLEAPP: HEIC media is attached to the report as a JPEG copy, or PNG when the image has transparency. When it cannot convert a photo, the report links the original.</li>
               <li><code>heicreader.to_pil("IMG_0001.HEIC")</code> in Python, with Pillow installed</li>
