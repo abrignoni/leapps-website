@@ -109,6 +109,21 @@ class ReleaseNotes(unittest.TestCase):
         _, text = digest.render_notes(NOTES, True, URL)
         self.assertEqual(text, "- Security: files stay inside the report folder (reported by @someone).")
 
+    def test_items_under_a_security_heading_count_as_security(self):
+        notes = "## New\n\n- One.\n\n## Security\n\n- Fixed a path that left the folder.\n"
+        _, text = digest.render_notes(notes, False, URL)
+        self.assertEqual(text, "- Security: Fixed a path that left the folder.\n\nNew\n\n- One.")
+        self.assertEqual(digest.fallback_intro([release(notes)], "window"),
+                         digest.FALLBACK_INTRO + digest.SECURITY_INTRO)
+
+    def test_changes_in_a_table_point_to_the_full_notes(self):
+        _, text = digest.render_notes("## Changes\n\n| A | B |\n|---|---|\n| x | y |\n", False, URL)
+        self.assertEqual(text, f"See the full release notes: {URL}")
+
+    def test_current_mode_with_nothing_left_points_to_the_full_notes(self):
+        _, text = digest.render_notes("- Fixed a wrong time.\n", True, URL)
+        self.assertEqual(text, f"See the full release notes: {URL}")
+
 
 class Intro(unittest.TestCase):
     def intro(self, reply, notes=NOTES):
