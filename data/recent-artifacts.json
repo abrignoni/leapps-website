@@ -3,6 +3,12 @@
   "window_days": 45,
   "items": [
     {
+      "name": "takeoutContactsKeepHome",
+      "query": "takeoutContactsKeepHome",
+      "tool": "RLEAPP",
+      "date": "2026-12-29"
+    },
+    {
       "name": "networkTrackingAreas",
       "query": "networkTrackingAreas",
       "tool": "ALEAPP",
@@ -15,10 +21,10 @@
       "date": "2026-12-23"
     },
     {
-      "name": "grindrReturn",
-      "query": "grindrReturn",
+      "name": "takeoutGooglePhotos",
+      "query": "takeoutGooglePhotos",
       "tool": "RLEAPP",
-      "date": "2026-12-15"
+      "date": "2026-12-29"
     },
     {
       "name": "samsungTelephonyInfo",
@@ -33,10 +39,10 @@
       "date": "2026-12-23"
     },
     {
-      "name": "applePrivacyExport",
-      "query": "applePrivacyExport",
+      "name": "takeoutVoiceHangouts",
+      "query": "takeoutVoiceHangouts",
       "tool": "RLEAPP",
-      "date": "2026-12-14"
+      "date": "2026-12-29"
     },
     {
       "name": "samsungEsim",
@@ -51,6 +57,12 @@
       "date": "2026-12-23"
     },
     {
+      "name": "discordPackage",
+      "query": "discordPackage",
+      "tool": "RLEAPP",
+      "date": "2026-12-29"
+    },
+    {
       "name": "androidStorageVolumeRecords",
       "query": "androidStorageVolumeRecords",
       "tool": "ALEAPP",
@@ -59,18 +71,6 @@
     {
       "name": "rustDesk",
       "query": "rustDesk",
-      "tool": "DLEAPP",
-      "date": "2026-12-22"
-    },
-    {
-      "name": "googleTimelineExport",
-      "query": "googleTimelineExport",
-      "tool": "ALEAPP",
-      "date": "2026-12-23"
-    },
-    {
-      "name": "chromiumExtensionPolicies",
-      "query": "chromiumExtensionPolicies",
       "tool": "DLEAPP",
       "date": "2026-12-22"
     }
