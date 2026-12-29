@@ -12,6 +12,9 @@
 // engines drop it instead of reporting a page that says "Post not found".
 
 const ORIGIN = 'https://leapps.org';
+// Raise this when tools/og-cards draws the cards in a new design. The static pages carry
+// the same kind of version on default.png.
+const CARD_DESIGN = 2;
 
 export default {
   async fetch(request, env) {
@@ -63,7 +66,8 @@ async function injectOG(request, url, slug, env) {
   // Version the card URL by the post date. It's the same image, but the
   // distinct URL forces social platforms to fetch it fresh instead of serving
   // a previously-cached result (e.g. a 404 cached before the card deployed).
-  const image = `${ORIGIN}/blog/og/${encodeURIComponent(slug)}.png?v=${encodeURIComponent(post.date || '1')}`;
+  // CARD_DESIGN does the same for every post when the cards are redrawn.
+  const image = `${ORIGIN}/blog/og/${encodeURIComponent(slug)}.png?v=${encodeURIComponent(post.date || '1')}-${CARD_DESIGN}`;
   const postUrl = `${ORIGIN}/blog-post?post=${encodeURIComponent(slug)}`;
 
   const content = (val) => ({ element(el) { el.setAttribute('content', val); } });

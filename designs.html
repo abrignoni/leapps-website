@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Design Reviews — LEAPPs</title>
+  <title>Design Reviews | LEAPPs</title>
   <meta name="description" content="Cross-LEAPP design reviews for larger feature proposals, shared architecture, and community feedback." />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leapps.org/designs" />
-  <meta property="og:title" content="Design Reviews — LEAPPs" />
+  <meta property="og:title" content="Design Reviews | LEAPPs" />
   <meta property="og:description" content="Cross-LEAPP design reviews for larger feature proposals, shared architecture, and community feedback." />
-  <meta property="og:image" content="https://leapps.org/blog/og/default.png" />
+  <meta property="og:image" content="https://leapps.org/blog/og/default.png?v=20261214" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LEAPPs forensics tools: iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, GLEAPP and LAVA" />
   <meta property="og:site_name" content="LEAPPs" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Design Reviews — LEAPPs" />
+  <meta name="twitter:title" content="Design Reviews | LEAPPs" />
   <meta name="twitter:description" content="Cross-LEAPP design reviews for larger feature proposals and shared architecture." />
-  <meta name="twitter:image" content="https://leapps.org/blog/og/default.png" />
+  <meta name="twitter:image" content="https://leapps.org/blog/og/default.png?v=20261214" />
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/logos/leapps-favicon-512.png" />
   <link rel="apple-touch-icon" href="/logos/leapps-favicon-512.png" />
@@ -143,7 +143,7 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Design Reviews — LEAPPs",
+    "name": "Design Reviews | LEAPPs",
     "url": "https://leapps.org/designs",
     "description": "Cross-LEAPP design reviews for larger feature proposals, shared architecture, and community feedback.",
     "publisher": {
@@ -269,12 +269,12 @@
       const excerpt = meta.excerpt || '';
       const canonical = designUrl(slug);
 
-      document.title = `${title} — LEAPPs Design Reviews`;
+      document.title = `${title} | LEAPPs Design Reviews`;
       document.querySelector('meta[name="description"]').setAttribute('content', excerpt);
-      document.querySelector('meta[property="og:title"]').setAttribute('content', `${title} — LEAPPs Design Reviews`);
+      document.querySelector('meta[property="og:title"]').setAttribute('content', `${title} | LEAPPs Design Reviews`);
       document.querySelector('meta[property="og:description"]').setAttribute('content', excerpt);
       document.querySelector('meta[property="og:url"]').setAttribute('content', canonical);
-      document.querySelector('meta[name="twitter:title"]').setAttribute('content', `${title} — LEAPPs Design Reviews`);
+      document.querySelector('meta[name="twitter:title"]').setAttribute('content', `${title} | LEAPPs Design Reviews`);
       document.querySelector('meta[name="twitter:description"]').setAttribute('content', excerpt);
       document.querySelector('link[rel="canonical"]').setAttribute('href', canonical);
 
