@@ -3,11 +3,13 @@ name: Validate GitHub stats collector
 # Runs the merge-rule tests for scripts/collect_github_stats.py: overlapping 14-day windows,
 # duplicate runs, values that drop, 403 and 202 responses, empty referrer lists, the asset
 # classifier, and that the repo lists still come from the Download Snapshot workflow.
+# Also runs the release mailer tests, which sit in the same folder.
 
 on:
   pull_request:
     paths:
       - 'scripts/collect_github_stats.py'
+      - 'scripts/create_release_digest_draft.py'
       - 'scripts/tests/**'
       - '.github/workflows/download-snapshot.yml'
       - '.github/workflows/traffic-snapshot.yml'
@@ -25,5 +27,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Collector tests
+      - name: Collector and mailer tests
         run: python3 -m unittest discover -s scripts/tests -v

@@ -114,6 +114,7 @@ def recent_releases(hours: int) -> list:
                     "tag": release.get("tag_name", ""),
                     "name": release.get("name") or release.get("tag_name", ""),
                     "notes": release.get("body") or "",
+                    "url": release.get("html_url") or "",
                     "published": published,
                 })
     rank = {tool: i for i, (tool, _, _) in enumerate(TOOLS)}
@@ -151,6 +152,7 @@ def latest_release_per_tool() -> list:
             "tag": release.get("tag_name", ""),
             "name": release.get("name") or release.get("tag_name", ""),
             "notes": release.get("body") or "",
+            "url": release.get("html_url") or "",
             "published": published,
         })
     return found
@@ -175,6 +177,32 @@ _RULE = re.compile(r"^\s*([-*_])(\s*\1){2,}\s*$")
 _FIRST_CONTRIBUTION = re.compile(r"@([A-Za-z0-9-]+) made their first contribution")
 _BOLD_LEAD = re.compile(r"^\*\*(.+?)\*\*\s*(.*)$")
 _COLON_LEAD = re.compile(r"^([^:]{2,60}:)\s+(\S.*)$")
+_HTML_TAG_LINE = re.compile(r"^\s*(</?details\b[^>]*>|<summary\b.*|</summary>)\s*$", re.IGNORECASE)
+_TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
+# "...; before, only the log did" compares with the last version. The email
+# says what a release does now.
+_BEFORE_CLAUSE = re.compile(r"[;,]\s*before,.*$", re.IGNORECASE)
+# Sections the email leaves out whole: the list of cases to run again, the
+# summary that repeats it, sections about corrected output, and download help.
+_SKIPPED_SECTION = re.compile(
+    r"\brun again\b|^in short$|\b(?:were|was) (?:missing|wrong)\b|\bwho sent\b"
+    r"|\bvalues that changed\b|\bshow (?:it|them) right\b"
+    r"|^which file\b|^check the download\b|^first launch$|^assets$", re.IGNORECASE)
+# The email does not describe wrong or missing output. An item that reads that
+# way is left out, and the section links to the full notes. The list is broad on
+# purpose: leaving out a harmless item costs less than keeping one of these.
+_OUTPUT_PROBLEM = re.compile(
+    r"\b(?:no longer|missing|missed|misses|wrong|wrongly|incorrect(?:ly)?|correct(?:ly|ed)?|right"
+    r"|lost|lose[sd]?|dropped|skipped|passed over|left out|mixed|scrambled|blank|empty|emptie[sd]"
+    r"|damaged|corrupt(?:ed)?|broken|repeated|made-up|bug|fix(?:e[sd])?|used to"
+    r"|run (?:it |them |the case )?again|re-?run|older reports?|look again"
+    r"|(?:gave|give|returned|read) (?:no|few|nothing)|came out|cut short|counts? drop"
+    r"|(?:was|were|could|never) (?:shown|show|showed|stored)|stopped|did not|instead of"
+    r"|as UTC|previously|before)\b", re.IGNORECASE)
+# An item that opens like this leans on the item above it.
+_LEANS_ON_PREVIOUS = re.compile(r"^(?:this|these|those|they|it)\b", re.IGNORECASE)
+_PLAIN_HEADING = "Also in this release"
+_SECURITY = re.compile(r"^\W*security\b", re.IGNORECASE)
 # Headings that only announce the list below them.
 _QUIET_HEADINGS = {"what's changed", "what's new", "changes", "changelog"}
 
@@ -213,22 +241,29 @@ def notes_blocks(markdown: str) -> tuple[list, list]:
     """Split release notes into render blocks and first-time contributors.
 
     Blocks are ("item", label, text) for list items, ("para", "", text) for
-    prose and ("head", "", text) for subheadings. The leading "# Tool vX"
+    prose and ("head", "", text) for subheadings. A line under a list item that
+    has no blank line between them belongs to that item. The leading "# Tool vX"
     title repeats the section heading and the "Full Changelog" line only
     points at GitHub, so both are dropped, and "@user made their first
     contribution" lines become handles rather than items.
     """
     text = re.sub(r"```.*?```", "", markdown or "", flags=re.DOTALL)
-    blocks, contributors, para = [], [], []
+    blocks, contributors, para, item = [], [], [], []
 
     def flush():
+        if item:
+            label, body = split_label(" ".join(item))
+            if label or body:
+                blocks.append(("item", label, body))
+            item.clear()
         joined = clean_inline(" ".join(para))
         if joined:
             blocks.append(("para", "", joined))
         para.clear()
 
     for line in text.replace("\r\n", "\n").split("\n"):
-        if not line.strip() or _RULE.match(line) or "Full Changelog" in line:
+        if not line.strip() or _RULE.match(line) or "Full Changelog" in line \
+                or _HTML_TAG_LINE.match(line) or _TABLE_ROW.match(line):
             flush()
             continue
         handles = _FIRST_CONTRIBUTION.findall(line)
@@ -248,13 +283,63 @@ def notes_blocks(markdown: str) -> tuple[list, list]:
         bullet = _BULLET.match(line)
         if bullet:
             flush()
-            label, body = split_label(bullet.group(1))
-            if label or body:
-                blocks.append(("item", label, body))
+            item.append(bullet.group(1))
             continue
-        para.append(line.strip())
+        (item if item else para).append(line.strip())
     flush()
     return blocks, contributors
+
+
+def is_security(block: tuple) -> bool:
+    """Whether a block is a security item, which always leads its section."""
+    return block[0] != "head" and bool(_SECURITY.match(f"{block[1]} {block[2]}".strip()))
+
+
+def email_blocks(blocks: list) -> tuple[list, bool]:
+    """The blocks fit for the email, in its order, and whether any were left out.
+
+    Security items come first, then the sections about new things, then the
+    rest in the order of the notes. Text about wrong or missing output stays
+    in the full release notes.
+    """
+    sections, left_out = [("", [])], False
+    for block in blocks:
+        if block[0] == "head":
+            sections.append((block[2], []))
+        else:
+            sections[-1][1].append(block)
+    security, new, rest = [], [], []  # new and rest hold (heading, items)
+    for title, content in sections:
+        security += [(kind, label, _BEFORE_CLAUSE.sub(".", body))
+                     for kind, label, body in content if is_security((kind, label, body))]
+        others = [b for b in content if not is_security(b)]
+        if _SKIPPED_SECTION.search(title):
+            left_out = left_out or bool(others)
+            continue
+        kept, previous_out = [], False
+        for kind, label, body in others:
+            trimmed = _BEFORE_CLAUSE.sub(".", body)
+            text = f"{label} {trimmed}".strip()
+            previous_out = bool(_OUTPUT_PROBLEM.search(text)) or (
+                previous_out and bool(_LEANS_ON_PREVIOUS.match(text)))
+            if previous_out:
+                left_out = True
+            else:
+                kept.append((kind, label, trimmed))
+        if not kept:
+            continue
+        # The heading can describe items that are not in the email.
+        heading = "" if _OUTPUT_PROBLEM.search(title) else title
+        (new if re.match(r"new\b", title, re.IGNORECASE) else rest).append((heading, kept))
+    ordered, under = list(security), ""
+    for heading, kept in new + rest:
+        # Without a heading of its own, a section would read as part of the one above.
+        heading = heading or (_PLAIN_HEADING if under else "")
+        if heading and heading != under:
+            ordered.append(("head", "", heading))
+            under = heading
+        ordered += kept
+    return ordered, left_out
 
 
 def select_blocks(blocks: list, current: bool) -> tuple[list, bool]:
@@ -299,10 +384,12 @@ def welcome_line(handles: list) -> str:
     return f"A warm welcome to our first-time contributor{plural} {who}!"
 
 
-def render_notes(markdown: str, current: bool) -> tuple[str, str]:
+def render_notes(markdown: str, current: bool, notes_url: str = "") -> tuple[str, str]:
     """One tool's release notes as (html, text) for its section of the email."""
     blocks, contributors = notes_blocks(markdown)
+    blocks, left_out = email_blocks(blocks)
     chosen, cut = select_blocks(blocks, current)
+    cut = cut or left_out
     html_parts, text_parts, list_html, list_text = [], [], [], []
 
     def close_list():
@@ -333,13 +420,21 @@ def render_notes(markdown: str, current: bool) -> tuple[str, str]:
 
     extras = []
     if not current and cut:
-        extras.append("Plus more in the full release notes.")
+        line = "Plus more in the full release notes." if chosen else "See the full release notes."
+        linked, plain = html.escape(line), line
+        if notes_url:
+            linked = linked.replace(
+                "full release notes",
+                f'<a href="{html.escape(notes_url)}" style="color:{INK};">full release notes</a>')
+            plain = f"{line[:-1]}: {notes_url}"
+        extras.append((linked, plain))
     if not current and contributors:
-        extras.append(welcome_line(contributors))
-    for line in extras:
+        line = welcome_line(contributors)
+        extras.append((html.escape(line), line))
+    for linked, plain in extras:
         html_parts.append(f'<p style="margin:0 0 16px; font-family:{SANS}; font-size:14px; line-height:1.6; '
-                          f'color:{MUTED};">{html.escape(line)}</p>')
-        text_parts.append(line)
+                          f'color:{MUTED};">{linked}</p>')
+        text_parts.append(plain)
     return "\n        ".join(html_parts), "\n\n".join(text_parts)
 
 
@@ -347,6 +442,7 @@ FALLBACK_INTRO = (
     "New versions of the LEAPP tools are out. Each one below has its main "
     "changes and a download link."
 )
+SECURITY_INTRO = " They include a security fix, so please update."
 
 CURRENT_FALLBACK_INTRO = (
     "This is where every LEAPP tool stands right now: the current version of "
@@ -371,6 +467,14 @@ through iLEAPP one at a time, this is for you."
 """
 
 
+def fallback_intro(releases: list, mode: str) -> str:
+    """The static intro, which asks readers to update when there is a security fix."""
+    if mode == "current":
+        return CURRENT_FALLBACK_INTRO
+    secure = any(is_security(b) for r in releases for b in notes_blocks(r["notes"])[0])
+    return FALLBACK_INTRO + (SECURITY_INTRO if secure else "")
+
+
 def generate_intro(releases: list, mode: str = "window") -> str:
     """Ask Claude for a short intro in Alexis's voice; None-safe fallback.
 
@@ -385,7 +489,7 @@ def generate_intro(releases: list, mode: str = "window") -> str:
         cap = CURRENT_NOTES_MAX_CHARS if mode == "current" else NOTES_MAX_CHARS
         notes = "\n\n".join(
             f"### {r['tool']} {r['tag']}: {r['name']}\n"
-            f"{notes_excerpt(r['notes'], cap)}"
+            f"{notes_excerpt(render_notes(r['notes'], mode == 'current')[1], cap)}"
             for r in releases
         )
         if mode == "current":
@@ -427,7 +531,10 @@ def generate_intro(releases: list, mode: str = "window") -> str:
                 "coffee, to buckle up, or to hold on to their hat. Lead "
                 "with what shipped. "
                 "Occasionally a rhetorical hook or a light touch of humor. "
-                "Credit contributors by name when the release notes name them.\n\n"
+                "Credit contributors by name when the release notes name them. "
+                "If there is a security fix, say so and ask readers to update. "
+                "Never mention wrong, missing or corrected output, or running "
+                "a case again.\n\n"
                 "Style samples of his writing:\n" + VOICE_SAMPLES
             ),
             messages=[{"role": "user", "content": task + notes}],
@@ -435,19 +542,22 @@ def generate_intro(releases: list, mode: str = "window") -> str:
         if response.stop_reason in ("refusal", "max_tokens"):
             print(f"warning: intro not used (stop reason {response.stop_reason}); "
                   "using fallback.", file=sys.stderr)
-            return CURRENT_FALLBACK_INTRO if mode == "current" else FALLBACK_INTRO
+            return fallback_intro(releases, mode)
         intro = next(
             (b.text.strip() for b in response.content if b.type == "text"), "")
         if len(intro) > INTRO_MAX_CHARS:
             print(f"warning: generated intro is {len(intro)} characters, over "
                   f"{INTRO_MAX_CHARS}; using fallback.", file=sys.stderr)
             intro = ""
-        return intro or (CURRENT_FALLBACK_INTRO if mode == "current"
-                         else FALLBACK_INTRO)
+        if _OUTPUT_PROBLEM.search(re.sub(r"\bsecurity fix(?:es)?\b", "", intro, flags=re.IGNORECASE)):
+            print("warning: generated intro mentions an output problem; using fallback.",
+                  file=sys.stderr)
+            intro = ""
+        return intro or fallback_intro(releases, mode)
     except Exception as err:  # noqa: BLE001 — intro is best-effort by design
         print(f"warning: intro generation failed ({err}); using fallback.",
               file=sys.stderr)
-        return CURRENT_FALLBACK_INTRO if mode == "current" else FALLBACK_INTRO
+        return fallback_intro(releases, mode)
 
 
 def build_email(releases: list, mode: str = "window") -> tuple[str, str, str]:
@@ -471,7 +581,7 @@ def build_email(releases: list, mode: str = "window") -> tuple[str, str, str]:
     sections_html = []
     sections_text = []
     for r in releases:
-        notes_html, notes_text = render_notes(r["notes"], current)
+        notes_html, notes_text = render_notes(r["notes"], current, r["url"])
         # In current mode a tool may have shipped months ago, so the date is
         # part of the answer rather than noise.
         released = (f'<p style="margin:0 0 14px; font-family:{MONO}; font-size:13px; color:{MUTED};">'
