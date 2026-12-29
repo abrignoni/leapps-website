@@ -34,8 +34,7 @@
   <link rel="stylesheet" href="/css/field.css?v=20261228" />
   <style>
     .record .sample + .sample, .record .sample + .unnamed { margin-top: .8rem; }
-    .record .sample span, .record .unnamed span, .record .samplenote { display: block; font-size: .88rem; line-height: 1.55; color: var(--muted); }
-    .record .samplenote { margin-top: .8rem; }
+    .record .sample span, .record .unnamed span { display: block; font-size: .88rem; line-height: 1.55; color: var(--muted); }
   </style>
   <script>(function(){var t='dark';try{t=localStorage.getItem('lp-theme')||t}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=t==='light'?'#FAF9F4':'#11191F'})();</script>
   <script type="application/ld+json">
@@ -472,8 +471,7 @@
     const list = images[a.toolId], named = s => list?.get(s.key);
     const others = a.sampleData.filter(s => !named(s)).map(sampleCode).join('');
     return a.sampleData.filter(named).map(s => namedSample(s, named(s))).join('')
-      + (list && others ? `<div class="unnamed"><span>Image not named here</span>${others}</div>` : others)
-      + '<span class="samplenote">Results the artifact’s authors recorded when they tested it. The version you have installed may give others.</span>';
+      + (list && others ? `<div class="unnamed"><span>Image not named here</span>${others}</div>` : others);
   }
 
   // ── STATE ────────────────────────────────────────────────────────────────
