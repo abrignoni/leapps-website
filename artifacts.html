@@ -635,7 +635,15 @@
         a.platforms.length ? row('Platform', esc(a.platforms.join(', '))) : ''}${
         row('Output', a.outputTypes.length ? esc(a.outputTypes.join(', ').toUpperCase()) : 'No report output')}${
         row('Author', a.author ? authorHtml(a.author) : 'See the parser code')}${
-        row('Samples', samplesHtml(a))}</dl></div></details>`;
+        row('Samples', `<div class="samples">${samplesHtml(a)}</div>`)}</dl></div></details>`;
+  }
+  // The image list can arrive after its artifacts. Only the samples are redrawn, so open notes stay open.
+  function refreshSamples(tool) {
+    if (!images[tool.id]) return;
+    document.querySelectorAll('#records .entry').forEach(el => {
+      const a = results.find(r => r.id === el.dataset.id);
+      if (a?.toolId === tool.id) el.querySelector('.samples').innerHTML = samplesHtml(a);
+    });
   }
   function draw() {
     const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE)), pager = document.querySelector('.pager');
@@ -712,9 +720,9 @@
     // The tool named in the address loads first, so its records show up soonest.
     const order = [...TOOLS].sort((a, b) => (b.id === state.tool) - (a.id === state.tool));
     await Promise.all(order.map(async tool => {
+      fetchImages(tool).then(() => refreshSamples(tool));   // never holds up the artifacts
       try {
-        const [found] = await Promise.all([fetchTool(tool), fetchImages(tool)]);
-        all.push(...found.map(prepare));
+        all.push(...(await fetchTool(tool)).map(prepare));
         if (state.module && state.tool === tool.id) {
           const first = all.find(a => a.toolId === tool.id && a.mod.toLowerCase() === state.module.toLowerCase());
           if (first) open.add(first.id);
