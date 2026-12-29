@@ -203,6 +203,7 @@ _OUTPUT_PROBLEM = re.compile(
 _LEANS_ON_PREVIOUS = re.compile(r"^(?:this|these|those|they|it)\b", re.IGNORECASE)
 _PLAIN_HEADING = "Also in this release"
 _SECURITY = re.compile(r"^\W*security\b", re.IGNORECASE)
+_SECURITY_SECTION = re.compile(r"^\W*security(?: (?:fix(?:es)?|updates?))?\W*$", re.IGNORECASE)
 # Headings that only announce the list below them.
 _QUIET_HEADINGS = {"what's changed", "what's new", "changes", "changelog"}
 
@@ -241,7 +242,8 @@ def notes_blocks(markdown: str) -> tuple[list, list]:
     """Split release notes into render blocks and first-time contributors.
 
     Blocks are ("item", label, text) for list items, ("para", "", text) for
-    prose and ("head", "", text) for subheadings. A line under a list item that
+    prose, ("head", "", text) for subheadings and ("table", "", "") for a table
+    row, whose text the email does not carry. A line under a list item that
     has no blank line between them belongs to that item. The leading "# Tool vX"
     title repeats the section heading and the "Full Changelog" line only
     points at GitHub, so both are dropped, and "@user made their first
@@ -265,6 +267,8 @@ def notes_blocks(markdown: str) -> tuple[list, list]:
         if not line.strip() or _RULE.match(line) or "Full Changelog" in line \
                 or _HTML_TAG_LINE.match(line) or _TABLE_ROW.match(line):
             flush()
+            if _TABLE_ROW.match(line):
+                blocks.append(("table", "", ""))
             continue
         handles = _FIRST_CONTRIBUTION.findall(line)
         if handles:
@@ -292,7 +296,20 @@ def notes_blocks(markdown: str) -> tuple[list, list]:
 
 def is_security(block: tuple) -> bool:
     """Whether a block is a security item, which always leads its section."""
-    return block[0] != "head" and bool(_SECURITY.match(f"{block[1]} {block[2]}".strip()))
+    return block[0] in ("item", "para") and bool(
+        _SECURITY.match(f"{block[1]} {block[2]}".strip()))
+
+
+def label_security(blocks: list) -> list:
+    """Label the items under a "Security" heading, so they count as security items."""
+    labelled, inside = [], False
+    for kind, label, body in blocks:
+        if kind == "head":
+            inside = bool(_SECURITY_SECTION.match(body))
+        elif inside and kind != "table" and not is_security((kind, label, body)):
+            label = f"Security: {label}".strip()
+        labelled.append((kind, label, body))
+    return labelled
 
 
 def email_blocks(blocks: list) -> tuple[list, bool]:
@@ -303,8 +320,10 @@ def email_blocks(blocks: list) -> tuple[list, bool]:
     in the full release notes.
     """
     sections, left_out = [("", [])], False
-    for block in blocks:
-        if block[0] == "head":
+    for block in label_security(blocks):
+        if block[0] == "table":
+            left_out = True
+        elif block[0] == "head":
             sections.append((block[2], []))
         else:
             sections[-1][1].append(block)
@@ -419,7 +438,7 @@ def render_notes(markdown: str, current: bool, notes_url: str = "") -> tuple[str
     close_list()
 
     extras = []
-    if not current and cut:
+    if cut and (not current or not chosen):
         line = "Plus more in the full release notes." if chosen else "See the full release notes."
         linked, plain = html.escape(line), line
         if notes_url:
@@ -471,7 +490,7 @@ def fallback_intro(releases: list, mode: str) -> str:
     """The static intro, which asks readers to update when there is a security fix."""
     if mode == "current":
         return CURRENT_FALLBACK_INTRO
-    secure = any(is_security(b) for r in releases for b in notes_blocks(r["notes"])[0])
+    secure = any(is_security(b) for r in releases for b in label_security(notes_blocks(r["notes"])[0]))
     return FALLBACK_INTRO + (SECURITY_INTRO if secure else "")
 
 
