@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog — LEAPPs</title>
+  <title>Blog | LEAPPs</title>
   <meta name="description" content="News, updates and forensics insights from the LEAPPs project." />
 
   <!-- Open Graph (defaults overridden by JS once post loads) -->
@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://leapps.org/blog" />
   <meta property="og:title" content="LEAPPs Blog" />
   <meta property="og:description" content="News, updates and forensics insights from the LEAPPs project." />
-  <meta property="og:image" content="https://leapps.org/blog/og/default.png" />
+  <meta property="og:image" content="https://leapps.org/blog/og/default.png?v=20261214" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LEAPPs forensics tools: iLEAPP, ALEAPP, RLEAPP, VLEAPP, DLEAPP, GLEAPP and LAVA" />
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LEAPPs Blog" />
   <meta name="twitter:description" content="News, updates and forensics insights from the LEAPPs project." />
-  <meta name="twitter:image" content="https://leapps.org/blog/og/default.png" />
+  <meta name="twitter:image" content="https://leapps.org/blog/og/default.png?v=20261214" />
   <link rel="canonical" href="https://leapps.org/blog" />
   <link rel="alternate" type="application/rss+xml" title="LEAPPs Blog" href="https://leapps-api.4n6-198.workers.dev/blog/feed" />
   <!-- Favicon -->
@@ -159,7 +159,7 @@
         document.querySelector('meta[property="og:title"]').setAttribute('content', `${title} | LEAPPs Blog`);
         document.querySelector('meta[property="og:description"]').setAttribute('content', excerpt);
         document.querySelector('meta[property="og:url"]').setAttribute('content', postUrl);
-        const cardUrl = `https://leapps.org/blog/og/${encodeURIComponent(slug)}.png`;
+        const cardUrl = `https://leapps.org/blog/og/${encodeURIComponent(slug)}.png?v=2`;
         document.querySelector('meta[property="og:image"]').setAttribute('content', cardUrl);
         document.querySelector('meta[name="twitter:image"]').setAttribute('content', cardUrl);
         document.querySelector('meta[name="twitter:title"]').setAttribute('content', `${title} | LEAPPs Blog`);
